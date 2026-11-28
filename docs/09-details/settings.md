@@ -230,7 +230,9 @@ Move or close a Home box from the quiet controls on its heading; the small plus 
   Saved as `wisp_agent`, `wisp_account`, `wisp_folder`, `wisp_model` and `wisp_effort`
 - **Its chat** is its own console, started in front the first time you press its row on the chosen account in the chosen folder, and brought forward after that. Its agent is told it is your wisp, under the name you gave it, and that messages reach it from you there and from Slack and Discord.
 
-  Changing Runs on, Works in, Model or Effort starts a fresh console. Its chats are listed in **All chats** with the rest, each wearing the wisp's ✦ where others wear an agent's logo. Pressing one opens it as the wisp. Pressing it again while the wisp starts brings that start forward, rather than starting a second.
+  Pressing its row while the window shows a different folder moves **Works in** to that folder and starts the wisp there. The folder in its chat's head opens a folder menu in the page. Step through it and press **Move the wisp here** to move Works in and start its chat again in that folder.
+
+  Changing Runs on, Works in, Model or Effort starts a fresh console. Its chat tab and the mark under its message box wear the wisp's ✦, and so do its chats in **All chats**, where other chats wear an agent's logo. Pressing one opens it as the wisp. Pressing it again while the wisp starts brings that start forward, rather than starting a second.
 
   Your chat, Slack and Discord all reach that one conversation, each message labeled with where it came from. After a restart, or a closed console, the next message picks the same conversation up. It is kept in `wisp-conversation.json` in the app's data folder.
 - **Slack and Discord from its agent**: your wisp's agent can list the channels and direct messages it is in. It can read the recent messages in one, and post words or a file there as the wisp.
@@ -249,7 +251,10 @@ Move or close a Home box from the quiet controls on its heading; the small plus 
 
   **Add it to your server** then opens Discord's invite for that bot with the permissions it needs, so you only pick the server. Name yourself under **Who may talk** with your user ID, from **Copy User ID** on your profile with Developer Mode on.
 
+  An ID is kept as soon as it reads as one, with no Enter needed. A token and ID stay kept through a quit and relaunch.
+
   It then answers you in its direct messages and in every text channel of every server it is in, as a reply, with no @ needed. A channel named after one of your skills hands its messages to that skill. Saved as `wisp_discord_member`; the token stays in the system's credential store
+- **Whether it listens**: from launch, while it is lit, Slack, Discord and iMessage each write one line to the app's journal. It says the service is listening, or what it lacks, such as nobody named under **Who may talk**. It writes again only when that changes, and a Discord refusal that repeats every minute is written once until it changes or clears.
 - **Voice notes**: a voice note you send your wisp in Slack or Discord is turned into words by ElevenLabs' speech-to-text, using the key you gave **Read aloud**. The wisp answers *Heard:* and the words, then answers them. With no key kept it says so and runs nothing.
 
   The clip is fetched for that one request, at most 25 MB, and not kept; a Slack token needs `files:read` to fetch it

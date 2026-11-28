@@ -1768,8 +1768,10 @@ function chatHeadName(tab) {
   return String(tab.title || '');
 }
 
+let chatPayloadState = null;
+
 function renameChatHead() {
-  drawChatGroups(currentState);
+  drawChatGroups(chatPayloadState || currentState);
 }
 
 function chatGroupTabMarkup(tab, index, front) {
@@ -1779,7 +1781,9 @@ function chatGroupTabMarkup(tab, index, front) {
   const name = chatHeadName(tab);
   const marks = `${front ? ' is-front' : ''}${state === 'working' ? ' console-working' : ''}${state === 'done' ? ' console-done' : ''}`;
   const consoleMark = tab.kind === 'console' ? ` data-console-id="${tab.webId}"` : '';
-  return `<span class="chat-head-tab${marks}" data-chat-tab="${index}"${consoleMark}><button type="button" class="chat-head-tab-label" role="tab" aria-selected="${front}" data-chat-press="${index}" title="${escapeAttr(name)}"><span class="chat-head-tab-icon ${consoleIconClass(agent)}" aria-hidden="true"></span><span class="chat-head-tab-name">${escapeText(name)}</span></button><button type="button" class="chat-head-tab-close" data-chat-away="${index}" aria-label="Put this chat away" title="Put this chat away"><span class="lt-icon lt-icon-tab-close" aria-hidden="true"></span></button></span>`;
+  
+  const icon = tab.kind === 'console' && isWispConsole(tab.webId) ? '<span class="chat-head-tab-icon wisp-row-mark" aria-hidden="true">✦</span>' : `<span class="chat-head-tab-icon ${consoleIconClass(agent)}" aria-hidden="true"></span>`;
+  return `<span class="chat-head-tab${marks}" data-chat-tab="${index}"${consoleMark}><button type="button" class="chat-head-tab-label" role="tab" aria-selected="${front}" data-chat-press="${index}" title="${escapeAttr(name)}">${icon}<span class="chat-head-tab-name">${escapeText(name)}</span></button><button type="button" class="chat-head-tab-close" data-chat-away="${index}" aria-label="Put this chat away" title="Put this chat away"><span class="lt-icon lt-icon-tab-close" aria-hidden="true"></span></button></span>`;
 }
 
 function chatGroupMarkup(state, front) {
@@ -1823,6 +1827,9 @@ function pressChatGroup(event, holdsWindow) {
 }
 
 function applyChat(state) {
+  
+  if (!chatPayloadState) queueMicrotask(() => { chatPayloadState = null; });
+  chatPayloadState = state;
   const index = chatTabIndex(state);
   const wanted = index !== null;
   chatHoldsScreen = wanted && state.tabs[index].kind === 'console';
@@ -47084,6 +47091,12 @@ function consoleStatusFields(record) {
   return fields;
 }
 
+
+function consoleLogoFor(id, agent) {
+  if (isWispConsole(id)) return { className: 'wisp-row-mark', text: '✦' };
+  return { className: `lt-icon lt-icon-agent-${agent}`, text: '' };
+}
+
 function drawConsoleStatus(id, entry, reportedState) {
   if (entry.accountEditing) return;
   if (consoleFolderMenuOpen(entry)) cancelConsoleModel(entry);
@@ -47117,7 +47130,9 @@ function drawConsoleStatus(id, entry, reportedState) {
     const logo = Boolean(field.agent);
     if (logo) {
       const icon = document.createElement('span');
-      icon.className = `lt-icon lt-icon-agent-${field.agent}`;
+      const mark = consoleLogoFor(id, field.agent);
+      icon.className = mark.className;
+      icon.textContent = mark.text;
       icon.setAttribute('aria-hidden', 'true');
       item.appendChild(icon);
       const said = [field.text, ...field.notes].join(' · ');
@@ -50801,7 +50816,11 @@ function setWispFolder(path) {
 }
 
 window.leafWispFolderChosen = (path) => {
-  if (path) setWispFolder(path);
+  const fromHead = wisp.movingFromHead;
+  wisp.movingFromHead = false;
+  if (!path || path === wisp.folder) return;
+  if (fromHead) moveWispTo(path);
+  else setWispFolder(path);
 };
 
 function drawWispTabs() {
@@ -51013,6 +51032,7 @@ function wispServicesElement() {
     onWispServicePress(event);
   });
   box.addEventListener('keydown', onWispServiceKey);
+  box.addEventListener('input', onWispMemberTyped);
   askWispKeys();
   return box;
 }
@@ -51105,6 +51125,14 @@ function settleWispMember(field) {
   wisp.members[service] = member;
   wispKeys.error = '';
   send({ command: asks.command, member });
+}
+
+function onWispMemberTyped(event) {
+  const field = event.target.closest && event.target.closest('[data-wisp-member]');
+  const asks = field && WISP_MEMBERS[field.dataset.wispMember];
+  if (!asks) return;
+  const typed = String(field.value || '').trim();
+  if (typed && asks.shape.test(asks.upper ? typed.toUpperCase() : typed)) settleWispMember(field);
 }
 function onWispServiceKey(event) {
   const memberField = event.target.closest && event.target.closest('[data-wisp-member]');
@@ -51303,7 +51331,23 @@ function openWispChat() {
     return;
   }
   
+  if (wispFollowsWindowFolder()) return;
+  
   if (!wispConsoleRow()) wisp.asked = wisp.chats[0] || '';
+  send({ command: 'wispOpen' });
+}
+
+function wispFollowsWindowFolder() {
+  const here = typeof newMenuFolderPath === 'function' ? String(newMenuFolderPath() || '') : '';
+  if (!here || here === wisp.folder) return false;
+  moveWispTo(here);
+  return true;
+}
+
+function moveWispTo(path) {
+  closeWispConsole();
+  setWispFolder(path);
+  wisp.asked = '';
   send({ command: 'wispOpen' });
 }
 
@@ -51321,12 +51365,18 @@ function isWispConsole(id) {
   return wisp.console > 0 && Number(id) === wisp.console;
 }
 function wispChatHeadHtml() {
-  return `<span class="wisp-chat-mark" aria-hidden="true">✦</span><span class="wisp-chat-name">${escapeText(wispName())}</span><span class="wisp-chat-runs">${escapeText(wispRunsWords())}</span><button type="button" class="theme-mode-btn" data-wisp-new-chat="1" title="Start the wisp on a fresh conversation">New chat</button><button type="button" class="theme-mode-btn" data-wisp-close="1" title="Stop this chat; the wisp and its chats stay">Close</button><button type="button" class="theme-mode-btn" data-wisp-settings="1">Settings</button>`;
+  
+  const runs = wispRunsWords();
+  const folder = wisp.folder ? wispFolderWords(wisp.folder) : 'No folder chosen';
+  const before = runs.endsWith(` · ${folder}`) ? runs.slice(0, -folder.length) : `${runs} · `;
+  return `<span class="wisp-chat-mark" aria-hidden="true">✦</span><span class="wisp-chat-name">${escapeText(wispName())}</span><span class="wisp-chat-runs">${escapeText(before.replace(/ · $/, ''))}</span><button type="button" class="wisp-runs-pick" data-wisp-works-in="1" title="${escapeAttr(wisp.folder ? `Works in ${wisp.folder}: press to move it` : 'Choose the folder your wisp works in')}">${escapeText(folder)}</button><button type="button" class="theme-mode-btn" data-wisp-new-chat="1" title="Start the wisp on a fresh conversation">New chat</button><button type="button" class="theme-mode-btn" data-wisp-close="1" title="Stop this chat; the wisp and its chats stay">Close</button><button type="button" class="theme-mode-btn" data-wisp-settings="1">Settings</button>`;
 }
 
 function newWispChat() {
   closeWispConsole();
   wisp.asked = '';
+  const here = typeof newMenuFolderPath === 'function' ? String(newMenuFolderPath() || '') : '';
+  if (here && here !== wisp.folder) setWispFolder(here);
   send({ command: 'wispNewChat' });
 }
 
@@ -51342,8 +51392,20 @@ function drawWispChatHead(id, entry) {
   if (!entry.wispHead) {
     const head = document.createElement('div');
     head.className = 'wisp-chat-head is-over-console';
+    
+    head.addEventListener('pointerdown', (event) => {
+      const folder = event.button === 0 && event.target.closest('[data-wisp-works-in]');
+      if (!folder) return;
+      event.preventDefault();
+      event.stopPropagation();
+      openWispHeadFolder(id, folder);
+    });
     head.addEventListener('click', (event) => {
-      if (event.target.closest('[data-wisp-settings]')) openWispSheet();
+      const folder = event.target.closest('[data-wisp-works-in]');
+      if (folder) {
+        
+        if (event.detail === 0) openWispHeadFolder(id, folder);
+      } else if (event.target.closest('[data-wisp-settings]')) openWispSheet();
       else if (event.target.closest('[data-wisp-new-chat]')) newWispChat();
       else if (event.target.closest('[data-wisp-close]')) closeWispConsole();
     });
@@ -51356,6 +51418,20 @@ function drawWispChatHead(id, entry) {
     entry.wispHead.dataset.drawn = html;
   }
   layer.classList.add('is-wisp');
+}
+
+function openWispHeadFolder(id, anchor) {
+  const entry = consoleLayers.get(id);
+  if (entry && consoleFolderMenuOpen(entry) && entry.folderMenu.anchor === anchor) {
+    hideCrumbMenu();
+    return;
+  }
+  if (entry && CONSOLE_FOLDER_AGENTS[consoleControlRecord(entry)?.agent]) {
+    openConsoleFolder(id, entry, anchor, wisp.folder || '', false, { label: 'Move the wisp here', run: (path) => { if (path && path !== wisp.folder) moveWispTo(path); } });
+    return;
+  }
+  wisp.movingFromHead = true;
+  send({ command: 'wispChooseFolder' });
 }
 function drawWispChatHeads() {
   for (const [id, entry] of consoleLayers) {
@@ -51427,6 +51503,7 @@ if (wispSheet) {
   wispSheetBody.addEventListener('click', onWispServicePress);
   wispSheetBody.addEventListener('click', onWispPersonPress);
   wispSheetBody.addEventListener('keydown', onWispServiceKey);
+  wispSheetBody.addEventListener('input', onWispMemberTyped);
   wispSheetBody.addEventListener('change', (event) => {
     const field = event.target.closest && event.target.closest('[data-wisp-member]');
     if (field) settleWispMember(field);
@@ -56263,15 +56340,15 @@ function loadConsoleFolderMenu() {
 }
 
 
-function openConsoleFolder(id, entry, anchor, path = '', above = true) {
+function openConsoleFolder(id, entry, anchor, path = '', above = true, use = null) {
   if (consoleLayers.get(id) !== entry || !CONSOLE_FOLDER_AGENTS[consoleControlRecord(entry)?.agent]) return;
-  if (consoleFolderRuntime) return consoleFolderRuntime.open(id, entry, anchor, path, above);
-  const pending = { anchor, above, card: keyedColumn };
+  if (consoleFolderRuntime) return consoleFolderRuntime.open(id, entry, anchor, path, above, use);
+  const pending = { anchor, above, card: keyedColumn, use };
   entry.folderMenu = pending;
   entry.modelMenuCard = keyedColumn;
   drawConsoleFolderMenu(id, entry, [{ note: 'Reading the folder…' }]);
   loadConsoleFolderMenu().then(runtime => {
-    if (consoleLayers.get(id) === entry && entry.folderMenu === pending && consoleFolderMenuOpen(entry) && pending.anchor.isConnected && pending.card === keyedColumn && !document.hidden) runtime.open(id, entry, pending.anchor, path, above);
+    if (consoleLayers.get(id) === entry && entry.folderMenu === pending && consoleFolderMenuOpen(entry) && pending.anchor.isConnected && pending.card === keyedColumn && !document.hidden) runtime.open(id, entry, pending.anchor, path, above, use);
   }, () => {
     if (entry.folderMenu !== pending || !consoleFolderMenuOpen(entry)) return;
     hideCrumbMenu();
