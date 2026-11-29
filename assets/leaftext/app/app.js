@@ -45538,6 +45538,8 @@ function consoleClaudeFolderTrust(lines) {
 }
 
 function readConsoleAgent(id, entry) {
+  
+  if (entry.replayAwaited) return;
   consoleEngineRead(entry, () => readConsoleAgentScreen(id, entry));
 }
 
