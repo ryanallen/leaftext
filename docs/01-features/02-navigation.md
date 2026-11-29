@@ -67,6 +67,8 @@ See [the details →](../09-details/navigation.md#model)
 
 Tab cycling is `Ctrl`-based on every platform, including macOS. Mouse side buttons also trigger Back and Forward.
 
+Tab on its own never moves you to the next button or box. Where Tab has a job, it does that job: the next cell of a table, an indent in the source, or a suggestion in an agent's message box. Everywhere else it does nothing.
+
 ## The chrome
 
 ### The app bar

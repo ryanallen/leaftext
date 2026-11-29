@@ -138,7 +138,7 @@ At rest the two kinds of line color for different reasons, and the tree's headin
 
 Point at a reward, and its own lines stand out while every other line steps back. Those are the line it grows from, the lines growing from it, and its dotted branch to the trunk if any.
 
-The circles at the other ends of those lines get a light ring, and a small open circle marks each place a traced line meets a circle. Move away and the tree goes back to rest. Tab to a reward and the keyboard traces it the same way; pointing at another reward wins while the pointer is there.
+The circles at the other ends of those lines get a light ring, and a small open circle marks each place a traced line meets a circle. Move away and the tree goes back to rest.
 
 Tracing chooses nothing and spends nothing.
 

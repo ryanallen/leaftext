@@ -22685,6 +22685,11 @@ function stepThroughTabs(step) {
     }
   }
 }
+
+function cancelTabMove(event) {
+  if (event.key === 'Tab' && !event.ctrlKey && !event.altKey && !event.metaKey) event.preventDefault();
+}
+window.addEventListener('keydown', cancelTabMove, true);
 window.addEventListener('keydown', (event) => {
   if (event.isComposing || composing) {
     return;
@@ -29146,14 +29151,16 @@ function blockIsEditingHost(el) {
 
 function openEditableTableCell(table, cell, span) {
   if (!cell) return;
-  if (table.__editableCell && table.__editableCell !== cell) {
-    table.__editableCell.removeAttribute('contenteditable');
-    table.__editableCell.removeAttribute('spellcheck');
-  }
+  
+  const was = table.__editableCell;
   table.__editableCell = cell;
   cell.setAttribute('contenteditable', 'true');
   cell.setAttribute('spellcheck', 'false');
   cell.focus({ preventScroll: true });
+  if (was && was !== cell) {
+    was.removeAttribute('contenteditable');
+    was.removeAttribute('spellcheck');
+  }
   if (span) selectTextSpanInBlock(table, span);
 }
 
@@ -41819,6 +41826,8 @@ function siteFrameReady() {
     bindContainedPageLinks(page);
     bindContainedPageMenu(page);
     
+    page.addEventListener('keydown', cancelTabMove, true);
+    
     page.addEventListener('scroll', rememberSiteFrameScroll, { passive: true });
   }
   restoreSiteFrameScroll();
@@ -53518,6 +53527,10 @@ const CONSOLE_COMPOSER_FORKS = new Set(['claude', 'codex']);
 
 const CONSOLE_COMPOSER_QUEUED = 'Press up to edit queued messages';
 
+function consoleComposerSuggests(agent, words) {
+  return agent === 'claude' && words !== CONSOLE_COMPOSER_QUEUED && !/^Try "/.test(words);
+}
+
 
 const CONSOLE_AGENT_BUILT_INS = {
   "claude": [
@@ -54275,11 +54288,27 @@ function onConsoleComposerInput(id, entry) {
   drawConsoleComposer(id, entry);
 }
 
+
+function consoleComposerSuggestion(id, entry) {
+  const state = entry.composer;
+  const chat = entry.chat;
+  if (!chat || state.field.value || isWispConsole(id)) return '';
+  const words = chat.placeholder || '';
+  return words && consoleComposerSuggests(chat.agent, words) && state.field.placeholder === words ? words : '';
+}
+
 function onConsoleComposerKey(id, entry, event) {
   const state = entry.composer;
   if (!state.list.hidden && consoleFileListKey(id, entry, event)) return;
-  if (event.key === 'Tab' && !event.shiftKey && consoleComposerCommandWord(entry)) {
+  
+  if (event.key === 'Tab' && !event.shiftKey) {
     event.preventDefault();
+    const suggestion = consoleComposerSuggestion(id, entry);
+    if (suggestion) {
+      state.field.focus();
+      document.execCommand('insertText', false, suggestion);
+      drawConsoleComposer(id, entry);
+    }
     return;
   }
   if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {

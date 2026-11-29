@@ -108,6 +108,7 @@ flowchart LR
 | Forward | `Alt+Right` | `Cmd+Right` |
 | Next tab | `Ctrl+Tab` | `Ctrl+Tab` |
 | Previous tab | `Ctrl+Shift+Tab` | `Ctrl+Shift+Tab` |
+| Nothing: Tab and Shift+Tab on their own never move you to another button or box. Where a control has a Tab of its own — a table's cells, the source's indent, an agent's suggestion — it does that instead | `Tab` | `Tab` |
 | [Stand the next tab beside this one](#two-documents-side-by-side), or bring back the page closed last | `Ctrl+\` | `Cmd+\` |
 | [Full screen](../01-features/06-themes.md#windows), the window's own button at the top right | `F11` | Green dot at the top left |
 | Save (with [unsaved edits](../01-features/07-editing.md#save), your own typing included) | `Ctrl+S` | `Cmd+S` |

@@ -165,6 +165,8 @@ The settings button beside each row opens that account's own view in the same me
 - Slash commands and Codex skills carry attached files after their words.
 - The microphone starts the system's own dictation: Windows voice typing, or dictation on a Mac. The words land in the box unsent.
 - On Windows, dictation starts only while the Leaftext window is in front.
+- When Claude Code suggests your next prompt, the suggestion shows in gray in the empty box. Tab puts it in the box for you to send or change.
+- Tab never moves you out of the box. With words in it, or a hint such as Codex's `Ask Codex to do anything` or Claude Code's `Try` examples, it does nothing.
 - For Claude Code, the box shows its permission mode. Press it, or `Shift+Tab`, to step to the next mode.
 - Beside it sit the notes Claude Code shows under its own input line: a background shell still running, such as `1 shell`, and a stop hook that failed.
 - For Codex, the box shows its permissions, which opens Codex's own list.
