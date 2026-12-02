@@ -54620,6 +54620,8 @@ function consoleComposerMention(id, entry) {
   if (state.savedList || state.repeatList || state.pastList || state.serverList || state.rulesList) return;
   const command = consoleComposerCommandWord(entry);
   if (command) {
+    
+    if (!state.commands) send({ command: 'consoleCompose', id, request: ++consoleComposerRequests, ask: 'commands' });
     state.files = null;
     state.commands = { ...command, at: 0 };
     drawConsoleCommandList(entry);

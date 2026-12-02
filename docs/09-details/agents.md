@@ -159,7 +159,7 @@ The settings button beside each row opens that account's own view in the same me
 - `@` at the start of a word picks a file from the console's folder, one folder at a time.
 - The **$** button in Codex opens its local skills and apps. The **/** button in Claude opens its local commands and skills.
 - Those buttons keep any draft as arguments and send nothing until you press Enter.
-- Type `/` at the start of the box to list commands, or `$` in Codex to list skills and apps. Keep typing to narrow the list.
+- Type `/` at the start of the box to list commands, or `$` in Codex to list skills and apps. Keep typing to narrow the list. Each time the list opens, the agent is asked again, so a skill added while the console was running is in it.
 - Move with Up and Down, and choose with Tab, Enter or a click. Escape closes the list and keeps your words.
 - A recognized name takes the theme's action color. A name typed in full sends on the first Enter.
 - Slash commands and Codex skills carry attached files after their words.
