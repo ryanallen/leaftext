@@ -13905,7 +13905,10 @@ window.addEventListener('keydown', (event) => {
   acceptConfirm();
 });
 
-leafOnEscape(hideContextMenu, window);
+leafOnEscape((event) => {
+  if (!contextMenu.hidden) event.preventDefault();
+  hideContextMenu();
+}, window);
 leafOnEscape(closeConfirm, window);
 
 function currentScrollAnchor() {
@@ -16121,7 +16124,7 @@ function upRowHtml(parent) {
 
 function renderProject() {
   const parent = libraryParentCrumb();
-  return `<div class="library-project">${parent ? upRowHtml(parent) : ''}${libraryBooksHeadHtml()}<div class="library-project" data-row-window="1"></div></div>`;
+  return `<div class="library-project">${parent ? upRowHtml(parent) : ''}${newMenuHereHtml()}${libraryBooksHeadHtml()}<div class="library-project" data-row-window="1"></div></div>`;
 }
 
 function renderLibraryLists() {
@@ -16168,6 +16171,7 @@ function bindLibraryRows(scope) {
   rows.querySelectorAll('[data-nav-into]').forEach(bindFolderEntryRow);
   rows.querySelectorAll('[data-online-book]').forEach(bindOnlineBookRow);
   if (scope) return;
+  bindNewMenuHere();
   const intro = libraryTree.querySelector('.library-intro-action');
   if (intro) {
     intro.addEventListener('click', () => {
@@ -16979,12 +16983,12 @@ function showCrumbMenu(button, items, focusLabel, above) {
   crumbMenuOwner = button;
   crumbMenuHoldsForm = items.some((entry) => entry && entry.form === true);
   crumbMenu.textContent = '';
-  const { firstFocusable, requestedFocus } = drawCrumbEntries(crumbMenu, items, focusLabel, hideCrumbMenu);
+  const { firstFocusable, requestedFocus } = drawCrumbEntries(crumbMenu, items, focusLabel, button === newMenuAnchor() ? newMenuLeave : hideCrumbMenu);
   button.setAttribute('aria-expanded', 'true');
   
   crumbMenu.classList.toggle('is-bridged', button.classList.contains('library-vault-switch'));
   
-  const browsing = above !== undefined || button.id === 'libraryRow' || (button === newMenuButton && (newMenuFolder.view || agentLaunch.view === 'connections' || agentLaunch.view === 'addServer'));
+  const browsing = above !== undefined || button.id === 'libraryRow' || (button === newMenuAnchor() && (newMenuFolder.view || agentLaunch.view === 'connections' || agentLaunch.view === 'addServer'));
   crumbMenu.classList.toggle('is-browsing', browsing);
   
   const anchor = button.getBoundingClientRect();
@@ -17002,7 +17006,11 @@ window.addEventListener('pointerdown', (event) => {
 });
 
 window.addEventListener('blur', () => { if (!crumbMenuVault && !crumbMenuHoldsForm) hideCrumbMenu(); });
-leafOnEscape(hideCrumbMenu);
+
+leafOnEscape((event) => {
+  if (!crumbMenu.hidden) event.preventDefault();
+  hideCrumbMenu();
+});
 
 let crumbFitFrame = 0;
 function scheduleCrumbFit() {
@@ -17060,6 +17068,7 @@ function setLibraryTreeHtml(html, rows) {
   const focused = libraryFocusBeforeRedraw();
   libraryTree.innerHTML = html;
   takeLibraryRowList(rows || null);
+  adoptNewMenuHere();
   if (rows) {
     bindLibraryRows();
     drawLibraryRowWindow(true, kept);
@@ -18138,6 +18147,7 @@ function libraryRowName(row) {
 
 function libraryRowKey(row) {
   if (row.classList.contains('library-nav-up')) return 'up';
+  if (row.dataset.newHere) return 'new';
   return row.dataset.axisKey || row.dataset.revealPath || row.dataset.openPath || row.dataset.navInto || '';
 }
 
@@ -18166,10 +18176,15 @@ function libraryRowByLetter(rows, index, letter) {
   return null;
 }
 
+function libraryHeadRows() {
+  return Array.from(libraryTree.querySelectorAll('.library-nav-up, [data-new-here]'));
+}
+
 function libraryFolderWalkTarget(row, key) {
   const items = libraryRowList.items;
-  const up = !!libraryTree.querySelector('.library-nav-up');
-  const here = row.classList.contains('library-nav-up') ? -1 : libraryRowList.index.get(libraryRowKey(row));
+  const heads = libraryHeadRows();
+  const top = heads.length ? -heads.length : null;
+  const here = heads.includes(row) ? heads.indexOf(row) - heads.length : libraryRowList.index.get(libraryRowKey(row));
   if (here === undefined) return null;
   const walkable = (at) => at >= 0 && at < items.length && items[at].kind !== 'heading';
   const step = (from, direction) => {
@@ -18178,23 +18193,23 @@ function libraryFolderWalkTarget(row, key) {
   };
   const first = step(-1, 1);
   const last = step(items.length, -1);
-  if (key === 'ArrowDown') return here < 0 ? first : step(here, 1);
-  if (key === 'ArrowUp') return here < 0 ? null : (step(here, -1) ?? (up ? -1 : null));
-  if (key === 'Home') return up ? -1 : first;
+  if (key === 'ArrowDown') return here < -1 ? here + 1 : here < 0 ? first : step(here, 1);
+  if (key === 'ArrowUp') return here < 0 ? (here > top ? here - 1 : null) : (step(here, -1) ?? (heads.length ? -1 : null));
+  if (key === 'Home') return top ?? first;
   if (key === 'End') return last;
   
   if (key === 'PageUp' || key === 'PageDown') {
     const direction = key === 'PageDown' ? 1 : -1;
-    if (here < 0) return direction > 0 ? first : null;
+    if (here < 0) return direction > 0 ? first : here > top ? top : null;
     let target = libraryRowIndexAtOffset(libraryRowOffsets[here] + direction * libraryRowPaneHeight());
     if (!walkable(target)) target = step(target, direction) ?? step(target, -direction);
     if (target === null || target === here) target = step(here, direction);
-    return target ?? (direction < 0 && up ? -1 : null);
+    return target ?? (direction < 0 ? top : null);
   }
   if (key && key.length === 1 && key.trim()) {
     const letter = key.toLowerCase();
     for (let turn = 1; turn <= items.length; turn += 1) {
-      const at = (here + turn + items.length) % items.length;
+      const at = (Math.max(here, -1) + turn + items.length) % items.length;
       if (walkable(at) && libraryItemName(items[at]).startsWith(letter)) return at;
     }
   }
@@ -18218,7 +18233,7 @@ function walkLibraryFolderRows(row, event) {
     return true;
   }
   event.preventDefault();
-  focusLibraryRow(target < 0 ? libraryTree.querySelector('.library-nav-up') : showLibraryRowItem(target, false));
+  focusLibraryRow(target < 0 ? libraryHeadRows().at(target) : showLibraryRowItem(target, false));
   return true;
 }
 function walkLibraryList(list, event) {
@@ -18295,7 +18310,8 @@ function libraryFocusAfterRedraw(held) {
   if (libraryRowWindowBox() && libraryRowList.items.length) {
     const index = libraryRowList.index;
     if (held.folder === libraryProjectPath && folder === held.folder) {
-      if (held.key === 'up' && up) return focusLibraryRow(up);
+      const head = libraryHeadRows().find((row) => libraryRowKey(row) === held.key);
+      if (head) return focusLibraryRow(head);
       const same = index.get(held.key);
       return focusLibraryRow(same !== undefined ? showLibraryRowItem(same, false) : libraryFolderRowNear(held.item ? held.index : 0));
     }
@@ -18309,7 +18325,7 @@ function libraryFocusAfterRedraw(held) {
     return;
   }
   const cameFrom = rows.find((row) => !row.classList.contains('library-nav-up') && row.dataset.navInto === held.folder);
-  focusLibraryRow(cameFrom || rows.find((row) => !row.classList.contains('library-nav-up')) || rows[0]);
+  focusLibraryRow(cameFrom || rows.find((row) => !libraryHeadRows().includes(row)) || rows[0]);
 }
 
 
@@ -48119,7 +48135,7 @@ function newMenuHostAnswers(command) {
   return typeof window.__leafHostAnswers !== 'function' || window.__leafHostAnswers(command);
 }
 
-const newMenuFolder = { path: null, request: 0, view: false };
+const newMenuFolder = { path: null, request: 0, view: false, here: false };
 function newMenuFolderPath() {
   return newMenuFolder.path === null ? libraryFolderHere() : newMenuFolder.path;
 }
@@ -48130,6 +48146,52 @@ function newMenuFolderName(path) {
 function newMenuFolderTail(path) {
   const parts = String(path || '').split(/[\\/]/).filter(Boolean);
   return parts.length > 3 ? `…${isMacPlatform ? '/' : '\\'}${parts.slice(-3).join(isMacPlatform ? '/' : '\\')}` : String(path || '');
+}
+
+function newMenuHereHtml() {
+  if (!libraryFolderHere() || libraryInBooksOnline() || !newMenuHostAnswers('newDocument')) return '';
+  return '<button type="button" class="library-nav-folder" data-new-here="1" title="New in this folder" aria-haspopup="menu" aria-expanded="false"><span class="lt-icon library-action-icon lt-icon-new"></span><span class="library-file-label">New</span></button>';
+}
+function newMenuHereRow() {
+  return libraryTree.querySelector('[data-new-here]');
+}
+
+function newMenuAnchor() {
+  return (newMenuFolder.here && libraryBrowseOpen() && newMenuHereRow()) || newMenuButton;
+}
+
+function newMenuLeave() {
+  if (newMenuAnchor() === newMenuButton) hideCrumbMenu();
+  else closeLibraryBrowse();
+}
+function bindNewMenuHere() {
+  const row = newMenuHereRow();
+  if (!row) return;
+  const press = () => {
+    if (crumbMenuOwner === row && !crumbMenu.hidden) hideCrumbMenu();
+    else openNewMenu(libraryFolderHere(), true);
+  };
+  row.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    event.stopPropagation();
+    event.preventDefault();
+    press();
+  });
+  row.addEventListener('click', (event) => {
+    if (event.detail === 0) press();
+  });
+}
+
+function adoptNewMenuHere() {
+  if (crumbMenu.hidden || !crumbMenuOwner || !crumbMenuOwner.dataset || !crumbMenuOwner.dataset.newHere) return;
+  const row = newMenuHereRow();
+  if (row === crumbMenuOwner) return;
+  if (!row || newMenuPlainPath(newMenuFolder.path) !== newMenuPlainPath(libraryFolderHere())) {
+    hideCrumbMenu();
+    return;
+  }
+  setCrumbMenuOwner(row);
+  row.setAttribute('aria-expanded', 'true');
 }
 
 var newMenuBrowse = document.getElementById('newMenuBrowse');
@@ -48327,14 +48389,14 @@ function askNewMenuDesigns() {
 }
 function newMenuShowDesigns() {
   newMenuDesigns.view = true;
-  showCrumbMenu(newMenuButton, newMenuDesignRows(), 'Search designs');
+  showCrumbMenu(newMenuAnchor(), newMenuDesignRows(), 'Search designs');
   const field = crumbMenu.querySelector('.crumb-menu-input');
   if (field && field.setSelectionRange) field.setSelectionRange(field.value.length, field.value.length);
 }
 function newMenuDesignRows() {
   const back = { label: 'Back', icon: '<span class="lt-icon lt-icon-back" aria-hidden="true"></span>', keepOpen: true, run: () => { newMenuDesigns.view = false; newMenuDesigns.filter = ''; agentLaunchShow('main'); } };
   const rows = [back, { heading: `Designs in ${newMenuDesigns.folder || newMenuFolderName(newMenuFolderPath()) || 'your home folder'}` },
-    { input: newMenuDesigns.filter, placeholder: 'Search designs', onInput: (value) => { newMenuDesigns.filter = value; newMenuShowDesigns(); }, onEnter: () => { const first = newMenuDesignRows().find((row) => row.icon && row.icon.includes('lt-icon-image')); if (first) { hideCrumbMenu(); first.run(); } }, onEscape: back.run }];
+    { input: newMenuDesigns.filter, placeholder: 'Search designs', onInput: (value) => { newMenuDesigns.filter = value; newMenuShowDesigns(); }, onEnter: () => { const first = newMenuDesignRows().find((row) => row.icon && row.icon.includes('lt-icon-image')); if (first) { newMenuLeave(); first.run(); } }, onEscape: back.run }];
   
   if (!newMenuDesigns.filter.trim() && newMenuHostAnswers('newCanvas')) {
     for (const [kind, label] of [['slides', 'New slides'], ['design', 'New design'], ['design-system', 'New design system']]) {
@@ -48357,7 +48419,7 @@ window.leafNewMenuFolderListed = (request, listing) => {
   if (request === newMenuDesigns.request) {
     newMenuDesigns.list = Array.isArray(listing?.canvases) ? listing.canvases : [];
     newMenuDesigns.folder = listing?.name || '';
-    if (crumbMenuOwner === newMenuButton && !crumbMenu.hidden && newMenuDesigns.view) newMenuShowDesigns();
+    if (crumbMenuOwner === newMenuAnchor() && !crumbMenu.hidden && newMenuDesigns.view) newMenuShowDesigns();
     return;
   }
   if (request !== newMenuFolder.request || !newMenuFolder.view || !newMenuBrowseOpen()) return;
@@ -48380,10 +48442,12 @@ function newMenuChatAgentInFront() {
   return ['claude', 'codex', 'antigravity'].includes(agent) ? agent : '';
 }
 function newMenuMainRows() {
+  
+  const here = newMenuAnchor() !== newMenuButton;
   const rows = [{
     label: 'New page',
     icon: '<span class="lt-icon lt-icon-new" aria-hidden="true"></span>',
-    run: () => send({ command: 'newDocument' }),
+    run: () => send({ command: 'newDocument', ...(here ? { path: newMenuFolderPath() } : {}) }),
   }];
   
   const summaryAgent = newMenuChatAgentInFront();
@@ -48404,7 +48468,9 @@ function newMenuMainRows() {
   
   if (starts && newMenuHostAnswers('newMenuFolderList')) {
     const path = newMenuFolderPath();
-    rows.push('separator', {
+    rows.push('separator');
+    
+    if (!here) rows.push({
       label: `Starts in ${newMenuFolderName(path) || 'your home folder'}`,
       title: path || 'Your home folder',
       icon: '<span class="lt-icon lt-icon-folder" aria-hidden="true"></span>',
@@ -48439,7 +48505,7 @@ function newMenuNoticeRow() {
     run: () => {
       agentNoticesOn = !agentNoticesOn;
       send({ command: 'setAgentNotices', enabled: agentNoticesOn });
-      showCrumbMenu(newMenuButton, newMenuMainRows(), 'New page');
+      showCrumbMenu(newMenuAnchor(), newMenuMainRows(), 'New page');
     },
   };
 }
@@ -48469,12 +48535,17 @@ function toggleNewMenu() {
     hideCrumbMenu();
     return;
   }
+  openNewMenu(newMenuDefaultFolder(), false);
+}
+
+function openNewMenu(path, here) {
   agentLaunchReset();
-  newMenuFolder.path = newMenuDefaultFolder();
+  newMenuFolder.path = path;
+  newMenuFolder.here = here;
   newMenuFolder.view = false;
   newMenuDesigns.view = false;
   newMenuDesigns.filter = '';
-  showCrumbMenu(newMenuButton, newMenuMainRows());
+  showCrumbMenu(newMenuAnchor(), newMenuMainRows());
   askNewMenuDesigns();
 }
 if (newMenuButton) {
@@ -48566,7 +48637,7 @@ window.leafAgentLaunchAnswer = (request, answer) => {
   if (answer.refresh) agentLaunchAsk('state').then(() => agentLaunchRedraw());
 };
 function agentLaunchOpen() {
-  return crumbMenuOwner === newMenuButton && !crumbMenu.hidden;
+  return crumbMenuOwner === newMenuAnchor() && !crumbMenu.hidden;
 }
 function agentLaunchRedraw() {
   if (agentLaunchOpen() && agentLaunch.view && !agentLaunchHeld()) agentLaunchShow(agentLaunch.view);
@@ -48959,12 +49030,12 @@ function agentLaunchShow(view) {
   agentLaunch.view = view === 'main' ? null : view;
   if (view === 'main') {
     agentLaunch.draft = null;
-    showCrumbMenu(newMenuButton, newMenuMainRows(), 'New page');
+    showCrumbMenu(newMenuAnchor(), newMenuMainRows(), 'New page');
     return;
   }
   const items = AGENT_LAUNCH_VIEWS[view](agentLaunch.agent);
   const field = items.find((item) => item && item.input !== undefined);
-  showCrumbMenu(newMenuButton, items, field ? field.placeholder : 'Back');
+  showCrumbMenu(newMenuAnchor(), items, field ? field.placeholder : 'Back');
 }
 function agentLaunchSettings(agent, id) {
   const held = agentLaunchOf(agent);
@@ -49003,7 +49074,7 @@ function agentLaunchStart(agent, id, resume = false) {
     agentLaunch.waiting.set(request, (done) => {
       if (done.error) return agentLaunchFailed(done);
       if (resume && agent === 'antigravity' && Number.isInteger(done.console)) consoleHistoryWait(done.console);
-      if (agentLaunchOpen() && agentLaunch.view === 'preparing') hideCrumbMenu();
+      if (agentLaunchOpen() && agentLaunch.view === 'preparing') newMenuLeave();
     });
   });
 }
@@ -49035,7 +49106,7 @@ function agentLaunchSignIn(agent, id) {
     if (first.error) { agentLaunch.error = first.error; return agentLaunchRedraw(); }
     agentLaunch.waiting.set(request, (done) => {
       agentLaunch.error = done.error || '';
-      if (agent === 'antigravity' && !done.error) return hideCrumbMenu();
+      if (agent === 'antigravity' && !done.error) return newMenuLeave();
       agentLaunchRedraw();
     });
   });
@@ -49160,7 +49231,7 @@ function agentLaunchCompare() {
     }
     answer.consoles.forEach((console, at) => held.waiting.set(console, { agent: agents[at], prompt }));
     held.prompt = '';
-    if (agentLaunchOpen()) hideCrumbMenu();
+    if (agentLaunchOpen()) newMenuLeave();
     agentLaunchCompareDeliver();
   });
   send({ command: 'consoleCompare', request, agents, path: newMenuFolderPath() });
@@ -51724,6 +51795,8 @@ function openLibraryBrowse() {
 }
 function closeLibraryBrowse() {
   if (!libraryBrowseOpen()) return;
+  
+  hideCrumbMenu();
   const returnFocus = libraryBrowse.contains(document.activeElement);
   libraryBrowse.hidden = true;
   coverWebSurface(false, libraryBrowse);
@@ -51793,7 +51866,10 @@ if (libraryBrowse) {
     if (libraryBrowse.contains(target) || crumbMenu.contains(target) || contextMenu.contains(target)) return;
     closeLibraryBrowse();
   });
-  leafOnEscape(closeLibraryBrowse);
+  
+  leafOnEscape((event) => {
+    if (!event.defaultPrevented) closeLibraryBrowse();
+  }, window);
   window.addEventListener('resize', () => {
     if (libraryBrowseOpen()) placeLibraryBrowse();
   });

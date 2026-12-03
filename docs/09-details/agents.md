@@ -10,11 +10,12 @@ This page holds the full behavior behind [Your own AI agent in Leaftext](../01-f
 
 - Open a [console in the library](../01-features/03-library.md#console) and type the agent's ordinary command. It uses its own model address, model choice and credentials.
 - Leaftext has no model address or key field, and never makes the model request itself. Set those in the agent's own configuration.
-- Or press **New** at the top of the library pane. Each account is its own row: the agent's logo, then the name you gave it.
+- Or press **New** at the top of the icon rail. Each account is its own row: the agent's logo, then the name you gave it.
 - Drag a row up or down to order the agents; the order is kept across restarts. One press starts that account.
 - Leaftext lets your terminal run its own startup files, then starts the agent in a new console in the folder named under **New page**.
 - **Starts in** names that folder: the library's own when the **+** opens. Press it to start somewhere else without moving the library.
-- That opens a sheet beside the **+** shaped like the vault picker: your vaults on the left, the folder's path, **Start here**, **Choose another folder…** and its folders on the right.
+- **+ New** in the [vault picker](library.md#the-vault-picker) opens the same menu with no **Starts in**, because it starts everything in the folder shown there.
+- **Starts in** opens a sheet beside the **+**, shaped like the vault picker. Your vaults are on the left, and on the right are the folder's path, **Start here**, **Choose another folder…** and its folders.
 - A vault shows its folder, a folder steps in, and a step of the path steps back out. **Choose another folder…** opens the system's folder window.
 - The console, every agent row and **Compare agents** then start there.
 - The console's row names the account it started under. Press that name to rename it. **Prompts skipped** shows where you chose to skip prompts.

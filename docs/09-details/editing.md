@@ -17,7 +17,7 @@ This page holds the full behavior behind [Editing](../01-features/07-editing.md)
 
 | Feature | What it means |
 | --- | --- |
-| [New document](#new-document) | **New** at the top of the library pane (and on the home screen) starts a blank page, its reading view unlocked and ready to type |
+| [New document](#new-document) | **New** at the top of the icon rail (and on the home screen) starts a blank page, its reading view unlocked and ready to type |
 | [Save As](#new-document) | A new document has no file until its first save, which asks where to put it |
 | [Inline editing](#inline-editing-the-reading-view) | Click into the rendered page and edit it directly — see [Formats](#formats) for what each one allows |
 | [Typing in a Word file or a spreadsheet](#formats) | Type into a paragraph of a `.docx`, `.docm` or `.odt`, or a cell of an `.xlsx`, `.xlsm` or `.ods`, where it is drawn — and everything the app never read stays byte for byte what it was on save |
@@ -81,14 +81,14 @@ This page holds the full behavior behind [Editing](../01-features/07-editing.md)
 
 ## New document
 
-**New** at the top of the library pane starts a blank document in a new tab from its first row, **New page**. The home screen carries the same button beside **Choose file**.
+**New** at the top of the icon rail starts a blank document in a new tab from its first row, **New page**. The home screen carries the same button beside **Choose file**.
 
 - It opens in the reading view, whose [padlock](#the-padlock) is turned off for you, with the caret on the first line — there is nothing to click before you type. `Enter` starts the next paragraph, as it does anywhere else in the reading view.
 - It has **no file** yet. The tab is called *Untitled* (*Untitled 2*, and so on, when one is already open), and nothing reaches your folders until you say so.
 
   Closing the window with words in it keeps them in the [saved session](../01-features/05-settings.md#unsaved-edits). The next launch puts the note back under the same name with its dot lit. A note you never typed into does not come back, since there is nothing to keep.
 - Previous and Next navigation stays off this page until it has a saved file with neighboring pages.
-- The first **Save** opens your operating system's Save dialog: choose a folder and a name, and from then on it saves like any other document.
+- The first **Save** opens your operating system's Save dialog: choose a folder and a name, and from then on it saves like any other document. A page started from **+ New** in the [vault picker](library.md#the-vault-picker) opens that dialog on the folder it was started in, after a restart too.
 
   On Windows that dialog lists every format the app reads. On a Mac it shows none, so a short menu asks which one first, and the dialog then suggests a name ending in it. Close the dialog without choosing and nothing is written.
 - Once it is saved, the tab, the window title and [Recent files](../01-features/02-navigation.md#recent-files) all take the real name. You can keep typing; the padlock is a setting, and the new name does not reset it.

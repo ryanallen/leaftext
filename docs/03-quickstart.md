@@ -35,7 +35,7 @@ flowchart LR
 | Drag and drop | Drop any file Leaftext reads onto the window |
 | Recent files | Click a file on the no-file home screen |
 | Command line / Open with | Launch Leaftext with a file path, or double-click an [associated file](02-installation.md#file-associations) |
-| Start a blank one | **New** at the top of the library pane, or **New document** on the home screen — see [Editing](01-features/07-editing.md#new-document). To make it in a folder you can see instead, right-click that folder in the library and pick [**New file**](01-features/03-library.md#folders-and-the-space-around-them) |
+| Start a blank one | **New** at the top of the icon rail, or **New document** on the home screen — see [Editing](01-features/07-editing.md#new-document). To make it in a folder you can see instead, right-click that folder in the library and pick [**New file**](01-features/03-library.md#folders-and-the-space-around-them) |
 | Point it at a folder | **Add your notes folder** on the home screen, until you have a [vault](01-features/03-library.md#your-first-vault) |
 
 > [!TIP]
@@ -125,7 +125,7 @@ Documents open locked, so a stray click never changes a file. Open the [padlock]
 - Highlight words for a [format bar](01-features/07-editing.md#the-format-bar). Copy, highlight, annotate and [comment](01-features/07-editing.md#comments) are on it whether the page is locked or not.
 - Use the handle and plus in the left [margin](01-features/07-editing.md#the-block-gutter) to drag a block or [add one](01-features/07-editing.md#adding-a-block).
 - For the raw source instead, click the code-brackets button on the toolbar. It has a padlock of its own, so unlocking the page does not open the file's text.
-- To start from nothing, press **New** at the top of the library pane for a [new document](01-features/07-editing.md#new-document); its first save asks where to put it.
+- To start from nothing, press **New** at the top of the icon rail for a [new document](01-features/07-editing.md#new-document); its first save asks where to put it.
 
 Checkboxes are the exception to the padlock: a `- [ ]` box is clickable either way, and ticking it saves on the spot.
 

@@ -8023,31 +8023,33 @@ body.is-maximized #winMaximize .wc-restore {
     linear-gradient(to left, transparent 0, var(--lt-mask-opaque) var(--lt-shadow-spread)),
     linear-gradient(to bottom, transparent 0, var(--lt-mask-opaque) var(--lt-shadow-spread)),
     linear-gradient(to top, transparent 0, var(--lt-mask-opaque) var(--lt-shadow-spread)),
+    linear-gradient(transparent, transparent),
     linear-gradient(var(--lt-mask-opaque), var(--lt-mask-opaque)),
     linear-gradient(var(--lt-mask-opaque), var(--lt-mask-opaque)),
     linear-gradient(var(--lt-mask-opaque), var(--lt-mask-opaque)),
     linear-gradient(var(--lt-mask-opaque), var(--lt-mask-opaque));
-  -webkit-mask-origin: content-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
-  -webkit-mask-clip: content-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
+  -webkit-mask-origin: content-box, border-box, border-box, border-box, border-box, content-box, border-box, border-box, border-box, border-box;
+  -webkit-mask-clip: content-box, border-box, border-box, border-box, border-box, content-box, border-box, border-box, border-box, border-box;
   -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: 0 0, 0 0, 0 0, 0 0, 0 0, var(--lt-shadow-under-x) var(--lt-shadow-under-y), var(--lt-shadow-under-x) calc(var(--lt-shadow-under-y) + var(--lt-shadow-under-h) - var(--lt-shadow-spread)), var(--lt-shadow-under-x) var(--lt-shadow-under-y), calc(var(--lt-shadow-under-x) + var(--lt-shadow-under-w) - var(--lt-shadow-spread)) var(--lt-shadow-under-y);
-  -webkit-mask-size: auto, auto, auto, auto, auto, var(--lt-shadow-under-w) var(--lt-shadow-spread), var(--lt-shadow-under-w) var(--lt-shadow-spread), var(--lt-shadow-spread) var(--lt-shadow-under-h), var(--lt-shadow-spread) var(--lt-shadow-under-h);
-  -webkit-mask-composite: source-out, source-in, source-in, source-in, source-out, source-over, source-over, source-over, source-over;
+  -webkit-mask-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, var(--lt-shadow-under-x) var(--lt-shadow-under-y), var(--lt-shadow-under-x) calc(var(--lt-shadow-under-y) + var(--lt-shadow-under-h) - var(--lt-shadow-spread)), var(--lt-shadow-under-x) var(--lt-shadow-under-y), calc(var(--lt-shadow-under-x) + var(--lt-shadow-under-w) - var(--lt-shadow-spread)) var(--lt-shadow-under-y);
+  -webkit-mask-size: auto, auto, auto, auto, auto, auto, var(--lt-shadow-under-w) var(--lt-shadow-spread), var(--lt-shadow-under-w) var(--lt-shadow-spread), var(--lt-shadow-spread) var(--lt-shadow-under-h), var(--lt-shadow-spread) var(--lt-shadow-under-h);
+  -webkit-mask-composite: source-out, source-in, source-in, source-in, source-out, source-in, source-over, source-over, source-over, source-over;
   mask-image: linear-gradient(var(--lt-mask-opaque), var(--lt-mask-opaque)),
     linear-gradient(to right, transparent 0, var(--lt-mask-opaque) var(--lt-shadow-spread)),
     linear-gradient(to left, transparent 0, var(--lt-mask-opaque) var(--lt-shadow-spread)),
     linear-gradient(to bottom, transparent 0, var(--lt-mask-opaque) var(--lt-shadow-spread)),
     linear-gradient(to top, transparent 0, var(--lt-mask-opaque) var(--lt-shadow-spread)),
+    linear-gradient(transparent, transparent),
     linear-gradient(var(--lt-mask-opaque), var(--lt-mask-opaque)),
     linear-gradient(var(--lt-mask-opaque), var(--lt-mask-opaque)),
     linear-gradient(var(--lt-mask-opaque), var(--lt-mask-opaque)),
     linear-gradient(var(--lt-mask-opaque), var(--lt-mask-opaque));
-  mask-origin: content-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
-  mask-clip: content-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box, border-box;
+  mask-origin: content-box, border-box, border-box, border-box, border-box, content-box, border-box, border-box, border-box, border-box;
+  mask-clip: content-box, border-box, border-box, border-box, border-box, content-box, border-box, border-box, border-box, border-box;
   mask-repeat: no-repeat;
-  mask-position: 0 0, 0 0, 0 0, 0 0, 0 0, var(--lt-shadow-under-x) var(--lt-shadow-under-y), var(--lt-shadow-under-x) calc(var(--lt-shadow-under-y) + var(--lt-shadow-under-h) - var(--lt-shadow-spread)), var(--lt-shadow-under-x) var(--lt-shadow-under-y), calc(var(--lt-shadow-under-x) + var(--lt-shadow-under-w) - var(--lt-shadow-spread)) var(--lt-shadow-under-y);
-  mask-size: auto, auto, auto, auto, auto, var(--lt-shadow-under-w) var(--lt-shadow-spread), var(--lt-shadow-under-w) var(--lt-shadow-spread), var(--lt-shadow-spread) var(--lt-shadow-under-h), var(--lt-shadow-spread) var(--lt-shadow-under-h);
-  mask-composite: subtract, intersect, intersect, intersect, subtract, add, add, add, add;
+  mask-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, var(--lt-shadow-under-x) var(--lt-shadow-under-y), var(--lt-shadow-under-x) calc(var(--lt-shadow-under-y) + var(--lt-shadow-under-h) - var(--lt-shadow-spread)), var(--lt-shadow-under-x) var(--lt-shadow-under-y), calc(var(--lt-shadow-under-x) + var(--lt-shadow-under-w) - var(--lt-shadow-spread)) var(--lt-shadow-under-y);
+  mask-size: auto, auto, auto, auto, auto, auto, var(--lt-shadow-under-w) var(--lt-shadow-spread), var(--lt-shadow-under-w) var(--lt-shadow-spread), var(--lt-shadow-spread) var(--lt-shadow-under-h), var(--lt-shadow-spread) var(--lt-shadow-under-h);
+  mask-composite: subtract, intersect, intersect, intersect, subtract, intersect, add, add, add, add;
 }
 
 .document-body .docs-pager a::before {

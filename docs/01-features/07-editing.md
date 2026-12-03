@@ -28,7 +28,7 @@ See [every detail of editing →](../09-details/editing.md)
 
 ## New document
 
-Press **New** at the top of the library pane, and a blank document opens ready to type. Its first save asks where to put it.
+Press **New** at the top of the icon rail, and a blank document opens ready to type. Its first save asks where to put it.
 
 See [the details →](../09-details/editing.md#new-document)
 

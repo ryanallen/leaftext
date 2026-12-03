@@ -14,7 +14,7 @@ Each agent runs in a console next to the page you are reading. It uses your own 
 
 ## Run the agent in a console
 
-Press **New** at the top of the library pane and pick an agent. Each account you use is its own row, so two Claude accounts are two rows. The agent starts in a new console in the folder the menu names.
+Press **New** at the top of the icon rail and pick an agent. Each account you use is its own row, so two Claude accounts are two rows. The agent starts in a new console in the folder the menu names.
 
 The agent works exactly as it does in your own terminal. It uses its own model, its own sign-in, and your project's rules, skills and hooks. Leaftext never makes the model request itself.
 

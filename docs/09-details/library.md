@@ -6,7 +6,7 @@ This page holds the full behavior behind [Library](../01-features/03-library.md)
 
 ## Overview
 
-![The vault picker in the app bar with its browse sheet open under it: the vaults down the left, then the path to the folder and the row saying how it is sorted, and the folder's rows; the document stays in front under its own tab](../../imgs/library-v7.png)
+![The vault picker in the app bar with its browse sheet open under it: the vaults down the left, then the path to the folder and the row saying how it is sorted, and the folder's rows with + New over them; the document stays in front under its own tab](../../imgs/library-v8.png)
 
 - The library helps you find documents, not just read the one already open.
 - It lives in the vault picker at the top of the window, and in the side pane beside the icon rail.
@@ -34,14 +34,16 @@ Press it and the **browse sheet** hangs under the bar. Down its left are your va
 
 Across the top are the path to the folder you are in, each step a press, and the row saying [how the folder is sorted](#sorting-and-drawing-a-folder), which opens its view menu. **Sync** sits there with its count while there is work to send. Under them are the folder's own rows. They carry every [file action](#file-actions), picking several files, cut, copy and paste, dragging out and walking with the keys.
 
-A folder steps in right there, the sheet staying open, and New then starts in it; a file opens in a tab and the sheet closes. A folder of more than 400 items is drawn a window at a time, every row reachable. Press the picker again, press Escape or press anywhere else to close it.
+**+ New** stands over the folder's rows, under the way back. It opens the same menu as the icon rail's **New** without its **Starts in** row: everything in it starts in the folder you are looking at.
+
+A folder steps in right there, the sheet staying open, and New then starts in it; a file opens in a tab and the sheet closes. A folder of more than 400 items is drawn a window at a time, every row reachable. Press the picker again, press Escape or press anywhere else to close it. With a menu open over the sheet, Escape closes the menu first.
 
 ## Summary
 
 | Feature | What you get |
 | --- | --- |
 | [The icon rail and the side pane](#the-icon-rail-and-the-side-pane) | **New**, **Search**, **Conversations**, **Scheduled** and **Documents** stand in a rail down the left edge; the pane beside it holds the document's Outline, your Pinned and Recent documents, or your chats, one list at a time |
-| [The vault picker](#the-vault-picker) | One control in the app bar names the folder of whatever is in front and opens a browse sheet holding your vaults, the folder's trail, View and Sync, and its rows |
+| [The vault picker](#the-vault-picker) | One control in the app bar names the folder of whatever is in front and opens a browse sheet holding your vaults, the folder's trail, View and Sync, **+ New** and its rows |
 | [Vaults](#vaults) | A folder you name as a library root. The vault picker's browse sheet creates, edits and moves between them |
 | [First-launch bubble](#the-bubble-on-your-first-launch) | One bubble points at the vault picker the first time you open the pane, and goes for good the moment you point at it. A sheet takes it down, unmet, and it returns once the last one closes |
 | [Your first vault](#your-first-vault) | With no vault yet, the start screen offers to add your notes folder, and the pane says once what a vault buys you |
@@ -63,7 +65,7 @@ A folder steps in right there, the sheet staying open, and New then starts in it
 | [Folder actions](#folders-and-the-space-around-them) | Right-click a folder on this computer — or the empty space in its pane — to make a file or a folder in it, paste, export it as a site, reveal it, or see its properties. A Books online category offers Open folder only |
 | [Calendar](#calendar) | A month, week or day of the vault's documents by when they were changed, made or dated; pick a day and its documents are listed under the month |
 | [Where the launchers went](#where-the-launchers-went) | Themes, Scheduled tasks, Calendar and your Grove are rows of More on the floating bar; Favorites and Recent are the pane's Pinned and Recent |
-| [Console](#console) | A command line for the folder shown in the library, opened from the + menu above the tabs |
+| [Console](#console) | A command line for the folder shown in the library, opened from **New** in the icon rail or in the vault picker |
 | [Narrow windows](#narrow-windows) | Too tight for a pane beside the page? The library slides in over it as a full-width sheet |
 
 ## Vaults
@@ -903,7 +905,7 @@ Drag that pane narrower and whatever no longer fits folds under a chevron, the s
 
 ## Console
 
-**New**, the first row of the pane, opens a menu: **New page**, **Console**, and the agents **Claude**, **Codex** and **Antigravity**, which [start straight onto a console](../01-features/10-agents.md#run-the-agent-in-a-console). **Console** opens a console in the folder shown by the library.
+**New**, at the top of the icon rail, opens a menu: **New page**, **Console**, and the agents **Claude**, **Codex** and **Antigravity**, which [start straight onto a console](../01-features/10-agents.md#run-the-agent-in-a-console). **Console** opens a console in the folder shown by the library.
 
 On a Mac, it starts your shell as a login shell, as Terminal does, and tells it what terminal it is in. So your own path, prompt and colors are there, and Homebrew programs are found. Its tooltip names that folder, even when the library pane is closed.
 
