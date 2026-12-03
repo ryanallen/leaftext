@@ -349,12 +349,12 @@ Press outside a right-click menu to close it. The control you press keeps its ac
 
 Any second tab can stand beside the one you read, in its own column, so two documents are on screen, each scrolling alone.
 
-A [console](../01-features/03-library.md#console) or [web page tab](#web-tabs) can stand in either half too, beside a note, console or page. Pressing into its card hands it the keys. A chat opened while a page is in front does not take a half: it stands in [the chat column](#the-chat-column), beside both pages.
+A [console](../01-features/03-library.md#console) or [web page tab](#web-tabs) can stand in either half too, beside a note, console or page. Pressing into its card hands it the keys. A chat opened while any page is open does not take a half: it stands in [the chat column](#the-chat-column), beside both pages.
 
 - Press `Ctrl+\` (`Cmd+\` on a Mac) to stand the next tab beside the one in front. Right-click a tab and choose **Open beside** to stand that tab on the right. When it is the tab you are reading, it takes the keys to the right and the next tab fills the left.
 
   The row is there where there is another tab for it to stand beside, so a window with one document open does not offer it. The same menu row reads **Close beside** while a split is open.
-- Each page carries its own close at the end of its own tab row, never over what it shows. It closes that page, whichever one has the keys, and the other page takes the window.
+- Each page carries its own close at the end of its own tab row, never over what it shows. It closes that page, whichever one has the keys, and the other page takes the window. A chat left there goes to [the chat column](#the-chat-column) when another page is open to take its place.
 
   Leaftext remembers the page you closed and its side, so `Ctrl+\` with one page up stands it back there. With nothing closed, the key stands the next tab beside, as before.
 - Right-click a file in the [browse sheet](../01-features/03-library.md#file-actions) and choose **Open beside** to stand that file in the second column, with the document you are reading keeping the keys.
@@ -389,7 +389,7 @@ It is one document and one buffer, so a word typed in the source arrives in the 
 
 An agent's chat stands in its own column beside the pages. So you can read what it writes while you read and resize the pages it works on.
 
-Press a chat's row in **All chats**, start one from **New**, or open a console while a page is in front. The chat stands left of the pages, with your page still in front of you. A document or web page the agent opens lands in the pages, with the chat still up.
+Press a chat's row in **All chats**, start one from **New**, or open a console while any page is open. The chat stands left of the pages, with whatever was in front of you still there, the start page included. A document or web page the agent opens lands in the pages, with the chat still up.
 
 - The chat stands in a card shaped like the page's, held off the sidebar and the pages by the same gap the pages keep. It has its own top row holding the chats you opened as tabs, its own [minimap](../01-features/04-minimap.md) rail picturing the conversation, and its own line to the pages.
 
@@ -401,7 +401,7 @@ Press a chat's row in **All chats**, start one from **New**, or open a console w
 - Every chat you open joins the tabs in the column's top row, in opening order, with the one in front selected. That covers a row pressed in **All chats**, a chat started from **New**, and one carried in from another window. Press another tab to bring that chat forward, the page in front staying where it is.
 
   A tab's own cross puts that chat away. It leaves the row while its agent keeps running, its row in **All chats** brings it back, and the chat beside it comes forward. Putting the last one away puts the column away.
-- With no page in front, the chat in front has the window. The same tabs stand at the start of the row under the document tabs, before the chat's folder.
+- With no page open, the chat in front has the window. The same tabs stand at the start of the row under the document tabs, before the chat's folder.
 - The chat's top row has no close of its own; each tab's cross is the only one. A narrow window never closes the chat, the way it never closes a page: the chat and the page share what room there is.
 - A tab carried over the chat column has nowhere to land there: nothing lights, its copy fades, and let go over the chat it goes back where it was.
 - A second chat opened beside — **Compare agents**, or **Open beside** on a chat's row — stands in the pages, so two chats can still be read side by side.

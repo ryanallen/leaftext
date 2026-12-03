@@ -911,7 +911,7 @@ On a Mac, it starts your shell as a login shell, as Terminal does, and tells it 
 
 Opening an untitled document leaves that folder in place. With no folder chosen, including at the drive list, it starts in your home folder. If that folder is unavailable, it uses the system drive root on Windows or / on a Mac.
 
-Each press opens another console; with a page in front it stands in the [chat column](../01-features/02-navigation.md#the-chat-column) beside the page, and otherwise it takes the window. With the [Leaftext plugin](../01-features/10-agents.md#install-the-plugin), a Codex or Claude console uses the topic the agent saved for its conversation, even when its own terminal titles are off.
+Each press opens another console. With any page open it stands in the [chat column](../01-features/02-navigation.md#the-chat-column), and otherwise it takes the window. With the [Leaftext plugin](../01-features/10-agents.md#install-the-plugin), a Codex or Claude console uses the topic the agent saved for its conversation, even when its own terminal titles are off.
 
 Until a topic arrives, the tab reads a few words from the first prompt. Answering one of the agent's own questions, such as trusting the folder, reviewing hooks or approving a command, never names it. A console still titled with its starting command takes its name from that first prompt too.
 
@@ -971,7 +971,7 @@ While Claude Code, Codex or Antigravity runs in any console in this window, its 
 
 An agent asking for you moves to the top in the theme's main color, as does a new chat until its agent saves it. The row of the chat you are on, in front or in the chat column, is lit like its tab.
 
-Press a row, and that console comes to the front, in the [chat column](../01-features/02-navigation.md#the-chat-column) beside the page if a page is in front. The list holds still while the pointer is over it, and a new chat still arrives at the top.
+Press a row, and that console comes to the front, in the [chat column](../01-features/02-navigation.md#the-chat-column) if any page is open. The list holds still while the pointer is over it, and a new chat still arrives at the top.
 
 A console holding an agent has no tab of its own, so its row is where it is picked. Its three dots and a right-click open **Open beside**, **Move to a new window**, **Stop**, and for Claude Code and Codex, the folder move. **Stop** ends the agent and leaves the chat's row where it is.
 

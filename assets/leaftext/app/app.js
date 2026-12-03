@@ -15899,6 +15899,8 @@ function drawPaneWidths(drawing, paneWidth, minimapWidth) {
     if (besideMinimap) besideMinimap.style.setProperty('width', `${drawing.minimapWidth}px`);
   }
   readerToolbar.style.setProperty('--reader-toolbar-rail', `${toolbarRail}px`);
+  
+  if (chatWanted && !dividerDrag && libraryShell.classList.contains('library-narrow') !== libraryTooNarrow()) applyPaneLayout();
 }
 
 function clearPaneWidths(drawing) {
@@ -44058,6 +44060,7 @@ function renderState(keepDetachedRender = false, landingAnchor = null) {
   writeReaderClasses(['empty']);
   
   const invite = homeInvitesAVault();
+  const arriving = !app.querySelector('.empty-state');
   app.innerHTML = `
     <section class="empty-state">
       ${dottedLeafMarkup('home')}
@@ -44076,6 +44079,8 @@ function renderState(keepDetachedRender = false, landingAnchor = null) {
            home render, so an element found once at load is gone by the second. -->
       <p class="empty-version">${LEAF_VERSION ? `v${escapeText(LEAF_VERSION)}` : ''}<button type="button" class="empty-licenses">Licenses</button>${LEAF_HELP_URL ? '<button type="button" class="empty-ask">Get help ↗</button>' : ''}</p>
     </section>`;
+  
+  if (arriving) setReaderScrollTop(0);
   
   setMinimapMarkup('');
   updateEditingChrome();
@@ -45296,9 +45301,7 @@ window.leafPressConsoleTab = id => {
   const index = (currentState?.tabs || []).findIndex(tab => tab.kind === 'console' && Number(tab.webId) === Number(id));
   if (index < 0) return false;
   
-  const tabs = currentState.tabs;
-  const front = typeof currentState.active === 'number' ? tabs[currentState.active] : null;
-  if (front && (front.kind === 'document' || front.kind === 'web')) {
+  if (currentState.tabs.some(tab => tab.kind === 'document' || tab.kind === 'web')) {
     send({ command: 'openChatColumn', index });
     return true;
   }
@@ -45559,7 +45562,7 @@ function consoleClaudeFolderTrust(lines) {
   return /^\s*Enter to confirm · Esc to cancel\s*$/.test(lines[0] || '') &&
     lines.some(line => /^\s*(?:[❯>]\s*)?Yes, I trust this folder\s*$/.test(line)) &&
     lines.some(line => /^\s*(?:[❯>]\s*)?No, exit\s*$/.test(line)) &&
-    lines.some(line => /^\s*Claude Code'll be able to read, edit, and execute files here\.\s*$/.test(line));
+    lines.slice().reverse().map(line => line.trim()).join(' ').includes("Claude Code'll be able to read, edit, and execute files here.");
 }
 
 function readConsoleAgent(id, entry) {
@@ -45578,7 +45581,7 @@ function readConsoleAgentScreen(id, entry) {
   const type = entry.terminal.buffer.active.type;
   const antigravityOnScreen = entry.screenAgent === 'antigravity';
   
-  const screenLines = consoleBottomLines(entry, Math.max(consoleAgentAsks.codex.lines, consoleAgentAsks.antigravity.lines));
+  const screenLines = consoleWholeKeysLine(consoleBottomLines(entry, Math.max(consoleAgentAsks.codex.lines, consoleAgentAsks.antigravity.lines)));
   if (type !== 'alternate') {
     const start = screenLines.findIndex(line => CONSOLE_CODEX_UPDATE.test(line));
     const prompt = screenLines.findIndex(line => /^\s*(?:(?:[\w.-]+@[\w.-]+ .+ )?[%$#]|(?:PS )?[A-Za-z]:\\.*>|.*\^C[%$#])\s*$/.test(line));
@@ -45598,7 +45601,7 @@ function readConsoleAgentScreen(id, entry) {
   
   const antigravityBanner = () => antigravityBare && !entry.titleAgent && !entry.screenAgent && consoleBottomLines(entry, entry.terminal.rows || 0).some(line => /^\W*Antigravity CLI \d/.test(line.trim()));
   
-  const antigravityLaunched = antigravityBare && !entry.titleAgent && !entry.screenAgent && entry.launched?.agent === 'antigravity';
+  const antigravityLaunched = ((antigravityBare && !entry.screenAgent) || /^\s*↑\/↓ Navigate · enter Confirm\s*$/.test(screenLines[0] || '')) && !entry.titleAgent && entry.launched?.agent === 'antigravity';
   if (!entry.titleAgent && entry.screenAgent !== 'codex') entry.screenAgent = consoleClaudeFolderTrust(screenLines) || consoleClaudeSetup(screenLines) ? 'claude' : screenLines.slice(0, 8).some(consoleAntigravityMark) || antigravityResting || (antigravityOnScreen && consoleAntigravityBoxUnderSpinner(screenLines)) || antigravityBanner() || antigravityLaunched ? 'antigravity' : null;
   if (entry.screenAgent) entry.screenNamed = true;
   entry.agent = heldConsoleAgent(entry);
@@ -47324,6 +47327,14 @@ window.leafConsoleStatus = (id, record) => {
   drawConsoleStatus(id, entry, reportedState);
 };
 
+
+function consoleWholeKeysLine(lines) {
+  const keys = 'Enter to confirm · Esc to cancel';
+  for (let rows = 2; rows <= Math.min(4, lines.length); rows += 1) {
+    if (lines.slice(0, rows).reverse().map(line => line.trim()).join(' ') === keys) return [keys, ...lines.slice(rows)];
+  }
+  return lines;
+}
 
 
 
