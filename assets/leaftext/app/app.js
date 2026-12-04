@@ -1803,10 +1803,22 @@ function drawChatGroups(state = currentState) {
   writeChatGroup(chatHeadTabs, columnFront === null ? '' : chatGroupMarkup(state, columnFront));
   const front = state && typeof state.active === 'number' ? state.tabs[state.active] : null;
   const windowFront = front && front.grouped && (front.kind === 'chat' || front.kind === 'console') ? state.active : null;
-  if (pageHeadChats) {
-    pageHeadChats.hidden = windowFront === null;
-    writeChatGroup(pageHeadChats, windowFront === null ? '' : chatGroupMarkup(state, windowFront));
+  if (windowChats) {
+    windowChats.hidden = windowFront === null;
+    writeChatGroup(windowChats, windowFront === null ? '' : chatGroupMarkup(state, windowFront));
+    placeWindowChats(state);
   }
+}
+
+function placeWindowChats(state = currentState) {
+  const [left, right] = splitStripGroups;
+  if (!windowChats || !left || !right) return;
+  const beside = state && state.beside;
+  const onTheRight = !windowChats.hidden && !!beside && beside.side === 'left' && beside.tab !== state.active;
+  const group = onTheRight ? right : left;
+  if (windowChats.parentNode !== group) group.insertBefore(windowChats, group.firstChild);
+  right.hidden = !onTheRight && !right.querySelector('.tab');
+  tabBar.classList.toggle('has-two-groups', !right.hidden);
 }
 
 function pressChatGroup(event, holdsWindow) {
@@ -2286,9 +2298,9 @@ const chatRail = document.querySelector('.reader-minimap-chat');
 const chatSplitLine = document.getElementById('chatSplit');
 const chatHead = document.getElementById('chatHead');
 const chatHeadTabs = document.getElementById('chatHeadTabs');
-const pageHeadChats = document.getElementById('pageHeadChats');
+const windowChats = document.getElementById('windowChats');
 if (chatHeadTabs) chatHeadTabs.addEventListener('click', (event) => pressChatGroup(event, false));
-if (pageHeadChats) pageHeadChats.addEventListener('click', (event) => pressChatGroup(event, true));
+if (windowChats) windowChats.addEventListener('click', (event) => pressChatGroup(event, true));
 const chatGrip = document.getElementById('chatGrip');
 const chatLanding = document.getElementById('chatLanding');
 if (chatSplitLine) chatSplitLine.addEventListener('pointerdown', startChatDrag);
@@ -23745,6 +23757,7 @@ function renderTabs(state) {
   lastTabsCut = cut;
   
   writeTabGroups(markup);
+  placeWindowChats(state);
   restGroupAtEnd(stripLeftGroup);
   restGroupAtEnd(stripRightGroup);
   
@@ -44948,7 +44961,7 @@ function consoleTabState(entry) {
 function markConsoleTab(id, entry) {
   const state = consoleTabState(entry);
   
-  const groups = [chatHeadTabs, pageHeadChats].filter(Boolean);
+  const groups = [chatHeadTabs, windowChats].filter(Boolean);
   const tabs = [...tabBar.querySelectorAll('.console-tab'), ...groups.flatMap((group) => [...group.querySelectorAll('.chat-head-tab')])];
   for (const tab of tabs) {
     if (tab.dataset.consoleId !== String(id)) continue;
@@ -55857,6 +55870,8 @@ function savedChatFollowsFront() {
   
   const lit = shown ? `${savedChat.agent}:${savedChat.conversation}` : '';
   syncConsoleViewsBar();
+  
+  if (shown && !savedChatInChatColumn()) sayStartupDrawn(true);
   if (lit === savedChatLit) return;
   savedChatLit = lit;
   drawConsoleRecents();

@@ -389,7 +389,9 @@ It is one document and one buffer, so a word typed in the source arrives in the 
 
 An agent's chat stands in its own column beside the pages. So you can read what it writes while you read and resize the pages it works on.
 
-Press a chat's row in **All chats**, start one from **New**, or open a console while any page is open. The chat stands left of the pages, with whatever was in front of you still there, the start page included. A document or web page the agent opens lands in the pages, with the chat still up.
+Press a chat's row in **All chats**, start one from **New**, or open a console while any page is open. The chat stands left of the pages, with the page in front of you still there. A document or web page the agent opens lands in the pages, with the chat still up.
+
+The start page never stands beside a chat. **Home** takes the whole window, and pressing a chat brings it back with the nearest page.
 
 - The chat stands in a card shaped like the page's, held off the sidebar and the pages by the same gap the pages keep. It has its own top row holding the chats you opened as tabs, its own [minimap](../01-features/04-minimap.md) rail picturing the conversation, and its own line to the pages.
 
@@ -401,11 +403,11 @@ Press a chat's row in **All chats**, start one from **New**, or open a console w
 - Every chat you open joins the tabs in the column's top row, in opening order, with the one in front selected. That covers a row pressed in **All chats**, a chat started from **New**, and one carried in from another window. Press another tab to bring that chat forward, the page in front staying where it is.
 
   A tab's own cross puts that chat away. It leaves the row while its agent keeps running, its row in **All chats** brings it back, and the chat beside it comes forward. Putting the last one away puts the column away.
-- With no page open, the chat in front has the window. The same tabs stand at the start of the row under the document tabs, before the chat's folder.
+- With no page open, the chat in front has the window. The same tabs stand in the top row, where document tabs stand, with the chat's folder under them.
 - The chat's top row has no close of its own; each tab's cross is the only one. A narrow window never closes the chat, the way it never closes a page: the chat and the page share what room there is.
 - A tab carried over the chat column has nowhere to land there: nothing lights, its copy fades, and let go over the chat it goes back where it was.
 - A second chat opened beside — **Compare agents**, or **Open beside** on a chat's row — stands in the pages, so two chats can still be read side by side.
-- The chats in the column are remembered across launches. The next launch stands each conversation back up as a tab, in order, with the front one in front. Each is ready once its agent has written its first turn.
+- The chats in the column are remembered across launches. The next launch stands each conversation back up as a tab, in order, with the front one in front. With no page open, it opens on that chat. Each is ready once its agent has written its first turn.
 
 #### When the bar runs out of room
 

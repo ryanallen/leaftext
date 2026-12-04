@@ -5744,10 +5744,8 @@ body.frameless.is-fullscreen .startup-card {
 .chat-head-tabs[hidden] {
   display: none;
 }
-.chat-head-tabs.is-in-page-head {
+.chat-head-tabs.is-in-strip {
   flex: 0 1 auto;
-  align-self: center;
-  margin-right: var(--lt-space-12);
 }
 .chat-head-tab {
   display: flex;
