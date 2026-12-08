@@ -108,12 +108,16 @@ The settings button beside each row opens that account's own view in the same me
 ### What the chat shows
 
 - While Claude Code, Codex or Antigravity sits at its prompt or works on an answer, the console shows the conversation as a chat.
-- What you sent sits in a bubble on the right. The agent's answer is plain text on the left, with its opening lines above the first message.
+- What you sent sits in a bubble on the right. The agent's answer is on the left, with its opening lines above the first message.
 - The chat is drawn from the session record the agent writes as it works. Every turn stays as it was sent and answered, however far the terminal scrolls.
+- An answer read from the record is drawn as Markdown, the way a Markdown file is: bold, lists, headings, quotes, tables, inline code, Mermaid diagrams and math. Your own message is drawn the same way. Raw HTML in an answer meets the same sanitizer a document does.
+- A fenced code block keeps the chat's own code drawing, and a `diff` block colors its removed and added lines. A link to a file on this computer opens the file.
+- The copy press copies the answer's Markdown as the agent wrote it.
+- A chat opening on a long conversation draws its newest 128 KB of Markdown. It says the earlier turns are in the agent's own history.
 - Until the agent names its record, the chat reads the terminal's screen.
 - While Codex streams an answer, the chat and message box stay visible through redraws.
 - The tools the agent ran, and what it said along the way, fold under its **Worked for** line. A command that failed says so. Press the line to open them.
-- Tables, banners and boxes keep the terminal's own lettering. Web addresses open through Leaftext.
+- In a turn read off the screen, tables, banners and boxes keep the terminal's own lettering. Web addresses open through Leaftext.
 
 ### Diffs
 

@@ -10412,6 +10412,20 @@ body.library-resizing button {
 .console-answer { align-self: stretch; display: flex; flex-direction: column; gap: var(--lt-space-8); min-width: 0; box-sizing: border-box; padding: 0 var(--lt-space-4); }
 .console-reply { display: flex; flex-direction: column; gap: var(--lt-space-8); align-self: stretch; min-width: 0; }
 .console-chat-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* An agent's Markdown, drawn by the note's own pipeline and held to the column: headings, lists, quotes, tables and inline code as a page shows them, at the chat's size. */
+.console-chat-markdown { min-width: 0; overflow-wrap: anywhere; white-space: normal; }
+.console-chat-markdown p, .console-chat-markdown ul, .console-chat-markdown ol, .console-chat-markdown blockquote, .console-chat-markdown h1, .console-chat-markdown h2, .console-chat-markdown h3, .console-chat-markdown h4, .console-chat-markdown h5, .console-chat-markdown h6 { margin: 0 0 var(--lt-space-8); }
+.console-chat-markdown h1, .console-chat-markdown h2, .console-chat-markdown h3, .console-chat-markdown h4, .console-chat-markdown h5, .console-chat-markdown h6 { color: var(--lt-markdown-heading); font-weight: var(--lt-weight-600); font-size: var(--lt-text-16); }
+.console-chat-markdown h1 { font-size: var(--lt-text-18); }
+.console-chat-markdown ul, .console-chat-markdown ol { padding-inline-start: var(--lt-space-24); }
+.console-chat-markdown blockquote { padding-inline-start: var(--lt-space-12); border-inline-start: var(--lt-stroke-1) solid var(--lt-border-strong); color: var(--lt-muted-foreground); }
+.console-chat-markdown code { background: var(--lt-editor-inline-code-background); color: var(--lt-editor-inline-code-foreground); border-radius: var(--lt-radius-md); padding: 0 var(--lt-space-4); font-family: var(--code-font); font-size: var(--lt-text-13); }
+.console-chat-markdown table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 0 0 var(--lt-space-8); }
+.console-chat-markdown th, .console-chat-markdown td { border: var(--lt-stroke-1) solid var(--lt-markdown-table-border); padding: var(--lt-space-4) var(--lt-space-8); }
+.console-chat-markdown th { background: var(--lt-markdown-table-row-background); color: var(--lt-markdown-heading); font-weight: var(--lt-weight-600); }
+.console-chat-markdown > :last-child { margin-bottom: 0; }
+.console-chat-markdown pre.mermaid { margin: 0 0 var(--lt-space-8); overflow-x: auto; white-space: normal; }
+.console-chat-markdown pre.mermaid svg { max-width: 100%; height: auto; }
 /* The terminal's own face: a theme's code face borrows box characters from another font, and a table's right edge drifts. */
 .console-chat-mono { white-space: pre; overflow-x: auto; font-family: monospace; font-size: var(--lt-text-13); line-height: var(--lt-leading-1-35); }
 /* A block the agent fenced, framed as code the way a page draws one; a diff's colored lines run to the frame's edges and keep the text inset. */
@@ -24665,8 +24679,8 @@ body.leaf-paper .leaf-top-sheet-close {
 <div class="stage"><div class="console-bubble">Create a file named note.txt containing the word hi.</div><div class="console-bubble is-waiting">/test after that</div></div>
 </section>
 <section class="part">
-<header><h3>Console answer</h3><code class="built">.console-answer</code><span class="built">console-chat.js: everything the agent said to the reader in one turn, wherever it fell among the tools, in one bubble on the left, filled, its bottom-left corner square, at most 88% of the column — the mirror of the reader's bubble</span></header>
-<div class="stage"><div class="console-answer"><div class="console-chat-text">The capital of France is Paris.</div></div></div>
+<header><h3>Console answer</h3><code class="built">.console-answer</code><span class="built">console-chat.js: everything the agent said to the reader in one turn, wherever it fell among the tools, in one bubble on the left, filled, its bottom-left corner square, at most 88% of the column — the mirror of the reader's bubble. A reply read from the agent's record is its Markdown drawn by the note's own pipeline (console-chat-markdown): headings, lists, quotes, tables and inline code as a page shows them, a fenced block in the chat's own code drawing</span></header>
+<div class="stage"><div class="console-answer"><div class="console-chat-markdown"><p>The capital of France is <strong>Paris</strong>.</p></div></div></div>
 </section>
 <section class="part">
 <header><h3>Console reply</h3><code class="built">.console-reply</code><span class="built">console-chat.js: the agent's answer in its bubble (console-answer), then a row holding the folded working line and a copy press that shows on hover and on keyboard focus (console-copy)</span></header>

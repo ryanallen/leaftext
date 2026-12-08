@@ -47939,7 +47939,8 @@ function consoleModelPrompt(entry, agent) {
       const mark = /^(\s*[❯›>])(?:\s|$)/.exec(line);
       if (!mark) continue;
       const ruled = top > 0 && CONSOLE_PROMPT_RULE.test(text(top - 1));
-      if (agent === 'codex' ? mark[1].trim() !== '›' || top === 0 || text(top - 1).trim() : !ruled) break;
+      
+      if (agent === 'codex' ? mark[1].trim() !== '›' || top === 0 || (text(top - 1).trim() && (!ruled || /^\s*\d+\.\s/.test(line.slice(mark[1].length)))) : !ruled) break;
       const column = mark[1].length + 1;
       const input = [line.slice(column)];
       let end = top + 1;
@@ -52565,7 +52566,7 @@ function consoleRecordGroup(entry, record, folder) {
   let turn = null;
   for (const event of record.events) {
     if (event.k === 'prompt') {
-      turn = { key: `r:${grouped.length}:${event.id}`, prompt: event.text, items: [] };
+      turn = { key: `r:${grouped.length}:${event.id}`, prompt: event.text, promptHtml: typeof event.html === 'string' ? event.html : null, items: [] };
       grouped.push(turn);
       continue;
     }
@@ -52577,7 +52578,7 @@ function consoleRecordGroup(entry, record, folder) {
     const item = event.k === 'tool' && failed.has(event.id) ? { ...event, failed: true } : event;
     turn.items.push(event.k === 'edit' ? { ...item, path: consoleRecordPath(entry, event.path), whole: consoleRecordWholePath(folder, event.path) } : event.k === 'tool' ? { ...item, text: consoleRecordPath(entry, event.text) } : item);
   }
-  const turns = grouped.filter(each => !/^\/btw(?:\s|$)/.test(each.prompt)).map(each => ({ key: each.key, record: true, prompt: each.prompt, cut: false, work: each.items.filter(item => item.k !== 'reply'), reply: each.items.filter(item => item.k === 'reply' && CONSOLE_CHAT_SAID.test(item.text || '')), notices: [], done: null, working: null }));
+  const turns = grouped.filter(each => !/^\/btw(?:\s|$)/.test(each.prompt)).map(each => ({ key: each.key, record: true, prompt: each.prompt, promptHtml: each.promptHtml || null, cut: false, work: each.items.filter(item => item.k !== 'reply'), reply: each.items.filter(item => item.k === 'reply' && CONSOLE_CHAT_SAID.test(item.text || '')), notices: [], done: null, working: null }));
   record.grouped = { revision: record.revision, folder, turns };
   return turns.slice();
 }
@@ -52901,6 +52902,8 @@ function consoleRecordItem(item) {
     node.textContent = [item.name, item.text, item.failed ? 'failed' : ''].filter(Boolean).join(' — ');
     return node;
   }
+  
+  if (typeof item.html === 'string') return consoleChatMarkdown(item.html);
   
   return consoleChatBlocks(String(item.text || '').split('\n'));
 }
@@ -53293,7 +53296,8 @@ function consoleChatTurn(view, turn) {
   if (String(turn.prompt || '').trim()) {
     const bubble = document.createElement('div');
     bubble.className = 'console-bubble';
-    bubble.appendChild(consoleChatText(turn.cut ? `${turn.prompt}…` : turn.prompt));
+    
+    bubble.appendChild(turn.promptHtml && !turn.cut ? consoleChatMarkdown(turn.promptHtml) : consoleChatText(turn.cut ? `${turn.prompt}…` : turn.prompt));
     node.appendChild(bubble);
   }
   const reply = document.createElement('div');
@@ -53428,6 +53432,35 @@ function consoleChatFencedBlock(language, rows) {
     line.appendChild(text);
     block.appendChild(line);
   }
+  return block;
+}
+
+function consoleChatMarkdown(html) {
+  const block = document.createElement('div');
+  block.className = 'console-chat-markdown';
+  block.innerHTML = html;
+  for (const pre of block.querySelectorAll('pre.doc-code-block')) {
+    const code = pre.querySelector('code') || pre;
+    const language = (pre.dataset.language || /(?:^|\s)language-([\w+-]+)/.exec(code.className || '')?.[1] || '').toLowerCase();
+    pre.replaceWith(consoleChatFencedBlock(language, code.textContent.replace(/\n$/, '').split('\n')));
+  }
+  for (const link of block.querySelectorAll('a[href]')) {
+    const target = link.getAttribute('href');
+    if (/^(?:file:\/\/\/|\/?[A-Za-z]:[\\/]|\/)/.test(target)) {
+      link.setAttribute('href', consoleChatFileAddress(target));
+      link.title = target;
+    }
+    link.classList.add('console-chat-link');
+  }
+  
+  if (block.querySelector('pre.mermaid, .math')) setTimeout(() => {
+    if (!block.isConnected) return;
+    
+    Promise.resolve(renderMermaidDiagrams(block)).then(() => {
+      for (const link of block.querySelectorAll('svg a[href]')) link.classList.add('console-chat-link');
+    });
+    renderMathElements(block);
+  }, 0);
   return block;
 }
 
@@ -59213,7 +59246,8 @@ function markMermaidWait(diagram, near) {
     diagram.style.removeProperty('min-height');
   }
 }
-function renderMermaidDiagrams() {
+function renderMermaidDiagrams(root = app) {
+  if (root !== app) return drawMermaidAside(Array.from(root.querySelectorAll('pre.mermaid:not([data-processed="true"]):not([data-mermaid-render="failed"])')));
   
   const body = app.querySelector('.document-body');
   if (body !== mermaidWatchedBody) {
@@ -59239,6 +59273,47 @@ function renderMermaidDiagrams() {
   drawMermaidDiagrams(near);
   mermaidNoteColumnWidth();
   scheduleMermaidWarmPass();
+}
+
+
+const mermaidAsideDrawn = new Map();
+function drawMermaidAside(candidates) {
+  const fresh = [];
+  for (const diagram of candidates) {
+    diagram.__mermaidSource ??= diagram.textContent;
+    const kept = mermaidAsideDrawn.get(mermaidCacheKey(diagram.__mermaidSource));
+    if (kept) {
+      diagram.innerHTML = kept;
+      ensureMermaidSheets(diagram);
+      diagram.dataset.processed = 'true';
+    } else fresh.push(diagram);
+  }
+  if (!fresh.length) return Promise.resolve();
+  return loadMermaid()
+    .then(async (mermaid) => {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      registerMermaidIcons(mermaid);
+      mermaid.initialize(mermaidRuntimeConfig());
+      for (const diagram of fresh) {
+        if (!diagram.isConnected) continue;
+        const drawable = await mermaidDrawableSource(diagram.__mermaidSource);
+        if (drawable != null && drawable !== diagram.textContent) diagram.textContent = drawable;
+        try {
+          await mermaid.run({ nodes: [diagram] });
+        } catch (error) {
+          console.error(error);
+          if (diagram.querySelector('.error-icon') || !diagram.querySelector('svg')) await markMermaidFailed(mermaid, diagram);
+        }
+        if (diagram.dataset.mermaidRender === 'failed') continue;
+        claimMermaidLinks(diagram);
+        shareMermaidSheet(diagram);
+        if (mermaidAsideDrawn.size >= MERMAID_CACHE_CAP) mermaidAsideDrawn.clear();
+        mermaidAsideDrawn.set(mermaidCacheKey(diagram.__mermaidSource), diagram.innerHTML);
+      }
+    })
+    .catch((error) => {
+      console.error(error);
+    });
 }
 
 
@@ -60165,8 +60240,9 @@ function loadKatex() {
 
 const katexRenderCache = new Map();
 const KATEX_CACHE_CAP = 1000;
-function renderMathElements() {
-  const nodes = Array.from(app.querySelectorAll('.math:not([data-math-rendered])'));
+
+function renderMathElements(root = app) {
+  const nodes = Array.from(root.querySelectorAll('.math:not([data-math-rendered])'));
   if (!nodes.length) {
     return;
   }

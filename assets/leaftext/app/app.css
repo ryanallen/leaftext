@@ -10395,6 +10395,20 @@ body.library-resizing button {
 .console-reply { display: flex; flex-direction: column; gap: var(--lt-space-8); align-self: stretch; min-width: 0; }
 .console-chat-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 
+.console-chat-markdown { min-width: 0; overflow-wrap: anywhere; white-space: normal; }
+.console-chat-markdown p, .console-chat-markdown ul, .console-chat-markdown ol, .console-chat-markdown blockquote, .console-chat-markdown h1, .console-chat-markdown h2, .console-chat-markdown h3, .console-chat-markdown h4, .console-chat-markdown h5, .console-chat-markdown h6 { margin: 0 0 var(--lt-space-8); }
+.console-chat-markdown h1, .console-chat-markdown h2, .console-chat-markdown h3, .console-chat-markdown h4, .console-chat-markdown h5, .console-chat-markdown h6 { color: var(--lt-markdown-heading); font-weight: var(--lt-weight-600); font-size: var(--lt-text-16); }
+.console-chat-markdown h1 { font-size: var(--lt-text-18); }
+.console-chat-markdown ul, .console-chat-markdown ol { padding-inline-start: var(--lt-space-24); }
+.console-chat-markdown blockquote { padding-inline-start: var(--lt-space-12); border-inline-start: var(--lt-stroke-1) solid var(--lt-border-strong); color: var(--lt-muted-foreground); }
+.console-chat-markdown code { background: var(--lt-editor-inline-code-background); color: var(--lt-editor-inline-code-foreground); border-radius: var(--lt-radius-md); padding: 0 var(--lt-space-4); font-family: var(--code-font); font-size: var(--lt-text-13); }
+.console-chat-markdown table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 0 0 var(--lt-space-8); }
+.console-chat-markdown th, .console-chat-markdown td { border: var(--lt-stroke-1) solid var(--lt-markdown-table-border); padding: var(--lt-space-4) var(--lt-space-8); }
+.console-chat-markdown th { background: var(--lt-markdown-table-row-background); color: var(--lt-markdown-heading); font-weight: var(--lt-weight-600); }
+.console-chat-markdown > :last-child { margin-bottom: 0; }
+.console-chat-markdown pre.mermaid { margin: 0 0 var(--lt-space-8); overflow-x: auto; white-space: normal; }
+.console-chat-markdown pre.mermaid svg { max-width: 100%; height: auto; }
+
 .console-chat-mono { white-space: pre; overflow-x: auto; font-family: monospace; font-size: var(--lt-text-13); line-height: var(--lt-leading-1-35); }
 
 .console-chat-code { padding: var(--lt-space-8) var(--lt-space-12); border: var(--lt-stroke-1) solid var(--lt-border); border-radius: var(--lt-radius-md); background: var(--lt-surface-muted); }
