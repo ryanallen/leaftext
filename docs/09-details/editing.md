@@ -984,7 +984,7 @@ Each save rewrites the selected part and carries the rest of the package forward
 
 An [EPUB book](../01-features/01-rendering.md#epub-books) (`.epub`) has one source file per chapter. So the code view opens the chapter at the top of the reading view, named above the editor, and leaving returns to the same place. Move to another chapter and press the button again to open that one.
 
-A [Kindle book](../01-features/01-rendering.md#kindle-books) (`.azw`, `.mobi`, `.azw3`) is stored as compressed records rather than text anybody typed, so the code view does not open it. A Google Drive app shortcut ending `.gsheet`, `.gdoc` or `.gslides` is a link to a document in Google's browser apps, so the code view does not edit it.
+A [Kindle book](../01-features/01-rendering.md#kindle-books) (`.azw`, `.mobi`, `.azw3`) is stored as compressed records rather than text anybody typed, so the code view does not open it. Nor does an article in a [Kiwix archive](rendering.md#kiwix-archives) (`.zim`), which is packed inside the archive and never written. A Google Drive app shortcut ending `.gsheet`, `.gdoc` or `.gslides` is a link to a document in Google's browser apps, so the code view does not edit it.
 
 ![The code view over a deck names slide 2 above its XML, with its own words in the source](../../imgs/the-code-view-over-a-deck-shows-one-slide-doc-v2.png)
 

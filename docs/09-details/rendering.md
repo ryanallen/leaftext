@@ -20,6 +20,7 @@ This page holds the full behavior behind [Rendering](../01-features/01-rendering
 - The archive is opened, the part holding the words is unpacked, and that part goes to [its own reader](#office-and-opendocument-files).
 - `.epub` arrives as bytes the same way and goes to [the book reader](#epub-books), which follows the book's own package.
 - The Kindle endings `.azw`, `.mobi` and `.azw3` go to [the Kindle reader](#kindle-books).
+- `.zim` goes to [the Kiwix reader](#kiwix-archives), which seeks the archive one article at a time and never reads it as text.
 - A Google Drive app shortcut (`.gsheet`, `.gdoc`, `.gslides`) holds no document of its own. Leaftext offers a press to open it in Google Docs, Sheets or Slides in your browser.
 - Every reader produces the same HTML shell.
 - Each Markdown feature below has a live example, drawn by the same engine as your documents.
@@ -44,6 +45,7 @@ This page holds the full behavior behind [Rendering](../01-features/01-rendering
 | [Word, Excel, PowerPoint and OpenDocument](#office-and-opendocument-files) | Any `.docx`, `.docm`, `.xlsx`, `.xlsm`, `.pptx`, `.pptm`, `.odt`, `.ods` or `.odp` file, read as the document it is and edited in place — on the slide or sheet selected in the code view where it has several |
 | [EPUB books](#epub-books) | Any `.epub` file, read as one document in the order the book's own package says to read it |
 | [Kindle books](#kindle-books) | An `.azw`, `.mobi` or `.azw3` book with no protection on it, read as one document the way its own records put it together |
+| [Kiwix archives](#kiwix-archives) | A `.zim` file — offline Wikipedia — read one article at a time, its links followed in the tab and its articles found by title |
 | [Plain text](#plain-text-files) | Any `.txt` file, kept exactly as typed |
 | [INI](#ini-files) | Any `.ini` file: sections, keys and values, each key drawn as it was written |
 | [CSS](#css-files) | Any `.css` stylesheet: each rule a heading over its declarations, each property drawn as it was written |
@@ -167,6 +169,16 @@ Nothing is sent anywhere and nothing in the Kindle app's folder is written, so o
 The pane draws each book under the title, author and kind of file from Amazon's own library record, not the Amazon id its folder is named for. A line above counts the books, the ones that open here, and the ones that are shut.
 
 Where the Kindle app has written no record, each book is listed by its file.
+
+## Kiwix archives
+
+A `.zim` file is a Kiwix archive: offline Wikipedia, or another site saved the same way. Leaftext opens one on its main page, drawn the way an [HTML file](#html-files) is, with the archive's own pictures and stylesheet and none of its scripts. A link to another article opens it in the same tab, and Back returns.
+
+The archive is never read whole. An English Wikipedia is 119 GB. Leaftext reads its index and unpacks only the block an article sits in, so an article opens as fast there as in a small one.
+
+**Finding an article by its title.** With an article open, the find bar's scope menu has one more entry, named after the archive. Typing there lists the articles whose titles start with what you typed; pressing one opens it in the archive's tab. Searching inside an article's words is the bar's usual This file.
+
+**Some archives do not open, and each one says why.** An archive packed the old way, with xz, says Leaftext does not read that packing; current Kiwix downloads use zstd. A damaged archive says which part could not be read. Nothing in an archive is ever written.
 
 ## Plain text files
 

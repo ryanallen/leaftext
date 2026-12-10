@@ -8,6 +8,7 @@ Open a file and Leaftext draws it as a clean page in your theme. Markdown reads 
 - **Data:** JSON, YAML, XML, INI and CSV as readable sections and tables.
 - **Mail and documents:** saved emails, Word, Excel, PowerPoint and OpenDocument files.
 - **Books:** EPUB and Kindle books, one chapter after another.
+- **Offline Wikipedia:** a Kiwix `.zim` file, one article at a time.
 - **Code:** any source file, colored in your theme.
 
 ## Summary
@@ -21,6 +22,7 @@ Open a file and Leaftext draws it as a clean page in your theme. Markdown reads 
 | [Email](#email-eml) | The message: headers, body, pictures and attachments |
 | [Office files](#office-and-opendocument-files) | The document, sheet or slides, editable in place |
 | [EPUB](#epub-books) and [Kindle](#kindle-books) books | The whole book, in reading order |
+| [Kiwix archives](#kiwix-archives) | Each article with its pictures, links followed in the tab, found by title |
 | [Text](#plain-text-files), [INI](#ini-files), [CSS](#css-files), [CSV](#csv-files) | The file name as a heading over its content |
 | [Source code](#source-files) | Colored code in your theme |
 
@@ -45,6 +47,12 @@ See [the details →](../09-details/rendering.md#epub-books)
 A Kindle book without copy protection opens the same way, as one document. Protected books say Leaftext cannot open them.
 
 See [the details →](../09-details/rendering.md#kindle-books)
+
+## Kiwix archives
+
+A `.zim` file from Kiwix — offline Wikipedia — opens on its main page with its pictures. A link opens the next article in the same tab, and the find bar finds an article by its title. Even a 119 GB archive opens at once, because only the article you read is unpacked.
+
+See [the details →](../09-details/rendering.md#kiwix-archives)
 
 ## Plain text files
 

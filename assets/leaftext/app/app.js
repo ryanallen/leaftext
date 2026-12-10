@@ -21203,6 +21203,11 @@ function buildSearchHitRow(hit, folder, place = '') {
   
   bindLibraryRowPress(button, () => {
     const path = button.dataset.openPath;
+    
+    if (findScope === 'archive') {
+      send({ command: 'openLink', href: path.replace(/%/g, '%25'), scroll_anchor: currentScrollAnchor() });
+      return;
+    }
     const anchor = button.dataset.anchor || '';
     const line = Number(button.dataset.line) || 0;
     
@@ -21449,6 +21454,11 @@ function runLibrarySearch(value) {
   librarySearchPartial = false;
   librarySearchError = null;
   renderLibrarySearch();
+  
+  if (findScope === 'archive') {
+    send({ command: 'archiveTitles', query });
+    return;
+  }
   onlineSearchSent = onlineSearchIdentity(query);
   const fresh = librarySearchFresh;
   librarySearchFresh = false;
@@ -21552,7 +21562,7 @@ window.leafSetFilterHints = (payload) => {
   
   redrawFrontmatterPickers();
   
-  if (findingAllFiles() && document.activeElement === librarySearch) openFilterMenu();
+  if (findScope === 'vault' && document.activeElement === librarySearch) openFilterMenu();
 };
 
 function filterHintField(name) {
@@ -21679,7 +21689,7 @@ function filterMenuKeydown(event) {
   return false;
 }
 librarySearch.addEventListener('input', () => {
-  if (findingAllFiles()) openFilterMenu();
+  if (findScope === 'vault') openFilterMenu();
 });
 librarySearch.addEventListener('blur', () => closeFilterMenu());
 
@@ -37578,8 +37588,18 @@ function findInSourceView() {
 
 
 
+
 function findingAllFiles() {
-  return findScope === 'vault';
+  return findScope === 'vault' || findScope === 'archive';
+}
+
+function openArchiveDocument() {
+  return /\.zim(?:[\\/]|$)/i.test(activeDocumentPath() || '');
+}
+
+function archiveScopeLabel() {
+  const title = (currentState && currentState.document && currentState.document.title) || '';
+  return title.split(' — ')[0] || 'This archive';
 }
 
 function vaultSearchAvailable() {
@@ -37598,11 +37618,12 @@ function allFilesPlaceholder() {
 
 function updateFindScopeChrome() {
   const vault = findingAllFiles();
-  findScopeLabel.textContent = vault ? FIND_SCOPE_LABELS.vault : FIND_SCOPE_LABELS.file;
-  findBar.setAttribute('aria-label', vault ? 'Find in all files' : 'Find in this document');
-  const stranded = vault && !allFilesSearchAvailable();
+  const archive = findScope === 'archive';
+  findScopeLabel.textContent = archive ? archiveScopeLabel() : vault ? FIND_SCOPE_LABELS.vault : FIND_SCOPE_LABELS.file;
+  findBar.setAttribute('aria-label', archive ? 'Find an article by its title' : vault ? 'Find in all files' : 'Find in this document');
+  const stranded = findScope === 'vault' && !allFilesSearchAvailable();
   findInput.disabled = stranded;
-  findInput.placeholder = vault ? allFilesPlaceholder() : 'Find';
+  findInput.placeholder = archive ? 'Find an article by its title' : vault ? allFilesPlaceholder() : 'Find';
   for (const name of Object.keys(findFlagButtons)) {
     const button = findFlagButtons[name];
     if (button) button.disabled = vault;
@@ -37618,15 +37639,18 @@ function updateFindScopeChrome() {
 }
 
 function setFindScope(next) {
-  const wanted = next === 'vault' ? 'vault' : 'file';
+  const wanted = next === 'vault' || next === 'archive' ? next : 'file';
   if (wanted === findScope) {
     updateFindScopeChrome();
     return;
   }
+  const wasList = findingAllFiles();
   findScope = wanted;
   forgetFindSettling();
   hideFindScopeMenu();
-  if (wanted === 'vault') {
+  if (wanted !== 'file') {
+    
+    if (wasList) clearLibrarySearch({ keepQuery: true });
     findMatches = [];
     findCurrent = -1;
     findScopeRange = null;
@@ -37639,7 +37663,7 @@ function setFindScope(next) {
     
     setFindReplaceRow(false);
     updateFindScopeChrome();
-    runLibrarySearch(allFilesSearchAvailable() ? findInput.value : '');
+    runLibrarySearch(wanted === 'archive' || allFilesSearchAvailable() ? findInput.value : '');
     return;
   }
   clearLibrarySearch({ keepQuery: true });
@@ -37662,6 +37686,12 @@ function findScopeMenuItems() {
     label: FIND_SCOPE_LABELS.vault,
     selected: findScope === 'vault',
     run: () => setFindScope('vault'),
+  });
+  
+  if (openArchiveDocument() && hostAnswers('archiveTitles')) items.push({
+    label: archiveScopeLabel(),
+    selected: findScope === 'archive',
+    run: () => setFindScope('archive'),
   });
   if (!hasDocument) items.push({ note: 'This file needs a document open.' });
   return items;
@@ -37704,6 +37734,12 @@ function findRenderedBody() {
 
 function forgetRenderedText() {
   findTextValid = false;
+  
+  if (findScope === 'archive') queueMicrotask(() => {
+    if (findScope !== 'archive') return;
+    if (openArchiveDocument()) updateFindScopeChrome();
+    else setFindScope(hostAnswers('search') ? 'vault' : 'file');
+  });
 }
 
 

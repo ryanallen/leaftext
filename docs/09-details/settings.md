@@ -37,7 +37,7 @@ Both are saved (`reading_unlocked`, `code_unlocked`), so the answer you gave las
 
 There is nothing to open. Every control changes the app the moment you use it and saves straight away.
 
-The version you run is at the foot of the home screen ([Updates](#updates)) and in **About Leaftext**, the last row of [More](../01-features/02-navigation.md#more). **Licenses** beside it opens every third-party notice the app carries, as a document, with no network needed. That covers the icon packs, the libraries behind math, diagrams, the source editor and the graph, and all 179 Rust packages compiled in.
+The version you run is at the foot of the home screen ([Updates](#updates)) and in **About Leaftext**, the last row of [More](../01-features/02-navigation.md#more). **Licenses** beside it opens every third-party notice the app carries, as a document, with no network needed. That covers the icon packs, the libraries behind math, diagrams, the source editor and the graph, and all 180 Rust packages compiled in.
 
 ## Files
 
@@ -382,7 +382,7 @@ These are the details behind [Installation](../02-installation.md).
 
 - Installing registers Leaftext for every ending it reads: `.md`, `.markdown`, `.mdown`, `.mdc`, `.html`, `.htm`, `.xml`, `.json`, `.yaml`, `.yml`, `.txt`, `.ini`, `.css`, `.csv` and `.tsv`.
 - It also registers `.eml`, `.mht`, `.mhtml`, `.docx`, `.docm`, `.xlsx`, `.xlsm`, `.pptx`, `.pptm`, `.odt`, `.ods`, `.odp` and `.epub`.
-- The Kindle endings `.azw`, `.mobi` and `.azw3`, the Google Drive app's `.gsheet`, `.gdoc` and `.gslides` shortcuts, and the [source-file](../01-features/01-rendering.md#source-files) endings are registered too.
+- The Kindle endings `.azw`, `.mobi` and `.azw3`, a Kiwix archive's `.zim`, the Google Drive app's `.gsheet`, `.gdoc` and `.gslides` shortcuts, and the [source-file](../01-features/01-rendering.md#source-files) endings are registered too.
 - On Windows the entries are per-user (`HKCU`), like the install itself.
 - Neither installer overrides a choice already made. HTML stays with the browser, plain text with Notepad or TextEdit, and `.csv` with your spreadsheet. Office, EPUB and Kindle files stay with their own apps, and a Google shortcut with the Google Drive app.
 - Explorer and Finder cache icons, so a new icon can appear only after the shell refreshes. Signing out and back in forces it.

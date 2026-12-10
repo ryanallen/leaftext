@@ -227,6 +227,7 @@ export const COMMANDS = {
   renameArrangement: [REFUSED, 'a site’s pane is drawn the way it was published, and the view button is not drawn on one'],
   deleteArrangement: [REFUSED, 'a site’s pane is drawn the way it was published, and the view button is not drawn on one'],
   setFolderView: [REFUSED, 'a site’s folders are published in the order they were written out, and the view button is not drawn on one'],
+  archiveTitles: [REFUSED, 'a published page has no Kiwix file to search'],
   search: [ANSWERED],
   calendarRange: [REFUSED, 'it counts a vault’s documents by the dates their files were written, and a site is published pages with no vault and no file dates behind them — so the calendar square never stands and nothing sends this'],
   loadPager: [ANSWERED],

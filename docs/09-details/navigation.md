@@ -599,6 +599,8 @@ Nothing else changes: a bar still thickens under the pointer, it still holds the
 
 **One bar, two searches.** At the left end of the field, inside the same well, a small menu says what is being searched: **This file** or **All files**. It opens on This file over a document and on All files on the start screen, and picking the other one keeps what you have typed.
 
+**An archive adds a third.** While an article from a [Kiwix archive](rendering.md#kiwix-archives) is open, the menu also offers the archive by its own title. Typing there lists the articles whose titles start with the words, and pressing one opens it in the same tab.
+
 All files is the [vault search](../01-features/03-library.md#search) the pane once had its own box for, with the same filters, completion menu and ranked results. The results now hang under the bar that asked. So the [pane](../01-features/03-library.md#browsing) keeps showing your files or [outline](#the-documents-outline) either way.
 
 Under All files, the document's own controls, the toggles, steps, cursors and replace, stay in the row and go quiet. So nothing you learned the place of moves. Closing the bar takes the results with it.

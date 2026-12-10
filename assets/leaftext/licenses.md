@@ -2,7 +2,7 @@
 
 # Licenses
 
-Leaftext 5.46.3 carries the drawings, libraries and Rust packages below, each under its author's own license, reproduced here word for word.
+Leaftext 5.47.1 carries the drawings, libraries and Rust packages below, each under its author's own license, reproduced here word for word.
 
 ## Drawings
 
@@ -361,7 +361,7 @@ THIS SOFTWARE.
 
 ## Crates
 
-Leaftext is compiled from the 179 Rust packages below, across the two platforms it ships on. The table names every one with the version built in, the license its author declared and the notice files it carries; the texts follow, one copy of each, labeled with the file it is named in and every package that ships exactly those bytes.
+Leaftext is compiled from the 180 Rust packages below, across the two platforms it ships on. The table names every one with the version built in, the license its author declared and the notice files it carries; the texts follow, one copy of each, labeled with the file it is named in and every package that ships exactly those bytes.
 
 | package | version | license | notices |
 |---|---|---|---|
@@ -478,6 +478,7 @@ Leaftext is compiled from the 179 Rust packages below, across the two platforms 
 | regex-syntax | 0.8.11 | MIT OR Apache-2.0 | LICENSE-APACHE, LICENSE-MIT |
 | roxmltree | 0.20.0 | MIT OR Apache-2.0 | LICENSE-APACHE, LICENSE-MIT |
 | rusqlite | 0.31.0 | MIT | LICENSE |
+| ruzstd | 0.9.1 | MIT | LICENSE |
 | same-file | 1.0.6 | Unlicense/MIT | COPYING, LICENSE-MIT, UNLICENSE |
 | scopeguard | 1.2.0 | MIT OR Apache-2.0 | LICENSE-APACHE, LICENSE-MIT |
 | serde | 1.0.228 | MIT OR Apache-2.0 | LICENSE-APACHE, LICENSE-MIT |
@@ -7933,6 +7934,32 @@ Permission is granted to anyone to use this software for any purpose, including 
 The MIT License (MIT)
 
 Copyright (c) 2018 Yevhenii Reizner
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+**LICENSE — ruzstd 0.9.1**
+
+```text
+MIT License
+
+Copyright (c) 2019 Moritz Borcherding
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

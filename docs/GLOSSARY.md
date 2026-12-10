@@ -206,6 +206,10 @@ Raw HTML written in your Markdown. Leaftext keeps a curated set of safe tags —
 
 The row of block kinds that fans out when you press the plus in the [block gutter](GLOSSARY.md#block-gutter): text, heading, list, quote, code block, table, [image](GLOSSARY.md#image-box), [flowchart](GLOSSARY.md#flowchart-editor), divider. The first four open an empty block rather than writing one — nothing reaches the file until your first keystroke.
 
+## Kiwix archive
+
+A `.zim` file — offline Wikipedia, or another site saved the same way — that Leaftext reads one article at a time, never whole. Its articles open in one tab, links follow inside it, and the [find bar](01-features/02-navigation.md#find-in-this-document) gains a scope named after it for finding an article by title. See [Kiwix archives](09-details/rendering.md#kiwix-archives).
+
 ## Landmarks
 
 Your highest number of words read and documents opened in a single day, shown beside today's counts in the [Grove](GLOSSARY.md#grove). See [Your Grove](01-features/09-progress.md#see-xp-as-it-lands).

@@ -23,6 +23,7 @@
 | PowerPoint decks | [✅][l-office] | [❌][o-formats] | [❌][t-seen] | [❌][c-seen] |
 | OpenDocument files | [✅][l-office] | [❌][o-formats] | [❌][t-pandoc] | [❌][c-faq] |
 | **EPUB books** | [✅][l-epub] | [❌][o-formats] | [❌][t-pandoc] | [✅][c-viewer] |
+| Kiwix archives (offline Wikipedia) | [✅][l-zim] | [❌][o-formats] | [❌][t-files] | [❌][c-faq] |
 | TypeScript files | [✅][l-source] | [❌][o-formats] | [❌][t-seen] | [❌][c-seen] |
 | JavaScript files | [✅][l-source] | [❌][o-formats] | [❌][t-seen] | [❌][c-seen] |
 | JSON with comments | [✅][l-source] | [❌][o-formats] | [❌][t-seen] | [❌][c-seen] |
@@ -72,6 +73,14 @@
 | Kindle book as page | [✅][l-kindle] | [❌][o-seen] | [❌][t-seen] | [✅][c-viewer] |
 | Locked book says why | [✅][l-kindle] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | Kindle library titles | [✅][l-kindle] | [❌][o-seen] | [❌][t-seen] | ? |
+
+## Kiwix archives
+
+| Feature | Leaftext | Obsidian | Typora | Calibre |
+| --- | --- | --- | --- | --- |
+| Article with its pictures | [✅][l-zim] | [❌][o-formats] | [❌][t-files] | [❌][c-faq] |
+| Links between articles | [✅][l-zim] | [❌][o-formats] | [❌][t-files] | [❌][c-faq] |
+| Article found by title | [✅][l-zim] | [❌][o-formats] | [❌][t-files] | [❌][c-faq] |
 
 ## Book details
 
@@ -331,6 +340,7 @@
 [l-office-editing]: ../01-features/07-editing.md#code-view
 [l-epub]: ../01-features/01-rendering.md#epub-books
 [l-kindle]: ../01-features/01-rendering.md#kindle-books
+[l-zim]: ../01-features/01-rendering.md#kiwix-archives
 [l-source]: ../01-features/01-rendering.md#source-files
 [l-css]: ../01-features/01-rendering.md#css-files
 [l-enc]: ../01-features/01-rendering.md#file-encodings
