@@ -307,22 +307,29 @@ export function installMountain(root, held, signal) {
   }
   gg.putImageData(dust, 0, 0);
   const fleck = ctx.createPattern(grain, 'repeat');
-  function birds(t, dark) {
-    // The flight spans dawn. Only reset its clock with the entire formation offscreen.
-    const u = (t + 0.14) % 1;
+  let flight = held?.flight ?? null;
+  let flightHeight = 460, spacing = 7;
+  function birds(dark) {
+    // Sync in darkness only. Dragging the sun changes the sky clock while the flock is paused.
+    if (dark === 1) {
+      flight = null;
+      return;
+    }
+    flight ??= (progress + 0.14) % 1;
+    const u = flight;
     const x = u * 3300 - 90;
-    if (dark === 1 || x > 1440 + 3 * 51 + 15) return;
+    if (x > 1440 + 3 * 51 + 15) return;
     for (let i = 0; i < 7; i++) {
       let k = i % 2 ? 1 : -1,
         dx = (i + 1) >> 1,
-        y = 370 + sin(16 * u + i * 0.23) * 19 + dx * k * 22;
+        y = flightHeight + spacing * (sin(16 * u + i * 0.23) * 0.65 + dx * k);
       let z = sin(u * TAU * 82 - i * 2.7),
         a = 11 + 4 * cos(i * 5),
         lift = a * (0.32 + 0.43 * z);
       ctx.save();
       ctx.translate(x - dx * 51, y);
       ctx.rotate(-0.18 + 0.065 * sin(u * TAU * 4 + i));
-      ctx.globalAlpha = (1 - dark) * (0.86 - 0.11 * dx) * (0.14 + 0.86 * smooth((abs(x - dx * 51 - 720) - 236) / 115));
+      ctx.globalAlpha = (1 - dark) * (0.86 - 0.09 * dx);
       ctx.fillStyle = '#162921';
       ctx.beginPath();
       ctx.moveTo(-a, -lift);
@@ -428,13 +435,13 @@ export function installMountain(root, held, signal) {
       ctx.fill();
     }
     ctx.globalAlpha = 1;
-    birds(t, night);
     ctx.save();
     if (small) ctx.transform(1, 0, 0, 0.78, 0, 8);
     landscape(C);
     ctx.drawImage(ridge, 0, 0);
     wind(t, C[14]);
     ctx.restore();
+    birds(night);
     if (small) {
       ctx.fillStyle = C[14];
       ctx.fillRect(0, 787, 1440, 213);
@@ -505,6 +512,7 @@ export function installMountain(root, held, signal) {
     if (!visible || covered || document.hidden || paused || !root.isConnected) return;
     if (now - last >= 40) {
       if (last) {
+        if (flight !== null) flight += min(66, now - last) / 88000;
         progress += min(100, now - last) / 88000;
         if (progress >= 1) {
           progress -= 1;
@@ -603,6 +611,14 @@ export function installMountain(root, held, signal) {
     }
   });
   const resize = () => {
+    // Keep the entire V in the open band between the downloads and the story picker.
+    const art = canvas.getBoundingClientRect();
+    if (art.height) {
+      const top = root.querySelector('.actions').getBoundingClientRect().bottom;
+      const bottom = root.querySelector('.stage').getBoundingClientRect().top;
+      flightHeight = (((top + bottom) / 2 - art.top) * 1000) / art.height;
+      spacing = min(22, ((bottom - top) * 80) / art.height);
+    }
     traceTitle();
     if (manual) move(manual.x, manual.y);
     else render(progress);
@@ -630,7 +646,7 @@ export function installMountain(root, held, signal) {
   render(progress);
   play();
   return {
-    state: () => ({ paused, progress, manual, lunarDay }),
+    state: () => ({ paused, progress, manual, lunarDay, flight }),
     cover(value) {
       covered = value;
       play();
