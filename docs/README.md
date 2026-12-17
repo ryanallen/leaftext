@@ -1,8 +1,8 @@
 # Leaftext documentation
 
-> Everything you can do in Leaftext, one page at a time
+> Start an agent, open a file or find a specific control
 
-Leaftext is a free app for reading and writing your own files, with AI agents working beside you. Start with the quickstart, then open the page for whatever you want to do next.
+To start an agent, press **New** and pick Claude Code, Codex or Antigravity. [Connect two agents over the intercom](01-features/10-agents.md#agents-in-different-consoles-talk-to-each-other) or [open your first file](03-quickstart.md).
 
 ## Start here
 
@@ -13,7 +13,7 @@ Leaftext is a free app for reading and writing your own files, with AI agents wo
 | [Quickstart](03-quickstart.md) | Open a file, read it, edit it and come back to it |
 | [Get help](04-help.md) | Where to ask a question |
 | [Privacy](07-privacy.md) | What stays on your computer, and what does not |
-| [How it compares](05-compare.md) | Leaftext beside Obsidian, Typora and Calibre |
+| [How it compares](05-compare.md) | Compare agent apps, then compare readers and editors |
 | [Le Morte d'Arthur](08-examples/le-morte-darthur/le-morte-darthur.epub) | A whole book to open and read, with [its glossary](08-examples/le-morte-darthur/GLOSSARY.md) |
 
 ## What you can do

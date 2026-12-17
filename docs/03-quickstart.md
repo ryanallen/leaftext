@@ -2,7 +2,7 @@
 
 > Open a file, read it, edit it and come back to it, in five minutes
 
-There is nothing to set up: no account, no folder to choose, no plugins. Open a file you already have and start reading.
+Start with a file you already have. To work with an agent, press **New** and [pick an agent](01-features/10-agents.md#run-the-agent-in-a-console).
 
 > [!NOTE]
 > Not installed yet? [Install it first](02-installation.md#install). On a Mac, [let it through once](02-installation.md#mac-blocks-the-first-launch) the first time it opens.

@@ -2,7 +2,7 @@
 
 > Write where you read, or in the raw source, and save only when you choose
 
-Click into a sentence and type, and your change is written back into the file at that exact spot. When you would rather see the raw text, the code view shows the file's source. Both write to the same file, and nothing is saved until you press **Save**.
+Click a sentence to edit it on the page. Switch to Source to edit the underlying text. Both views show the same changes. Press **Save** to write them to the file.
 
 ![The same document twice: on the left the rendered page mid-edit with a caret in a paragraph and the green Save button showing, on the right the same file in the code view as raw Markdown](../../imgs/editing.png)
 

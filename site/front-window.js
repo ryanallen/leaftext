@@ -179,7 +179,7 @@ function buildWindow(root, marketing) {
   agent.setAttribute('aria-label', 'Demo agent');
   const agentHead = element('p', 'front-window-agent-head');
   agentHead.append(icon('wand'), element('span', 'front-window-agent-name', 'Demo agent'), element('span', 'front-window-demo', 'Demo'));
-  const note = element('p', 'front-window-note', 'A scripted demo, not a real agent: no AI is running, and nothing you type leaves this page. In the app, Claude Code, Codex or Antigravity sit here.');
+  const note = element('p', 'front-window-note', 'This demo uses scripted replies. Try “open the book” or “show me a table”.');
   const chat = element('ol', 'front-window-chat');
   chat.setAttribute('aria-live', 'polite');
   const asks = element('p', 'front-window-asks');

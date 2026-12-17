@@ -64,6 +64,7 @@ export const HOST_FILES = [
   [`${APP_DIR}/dotted-leaf.js`, 'site/dotted-leaf.js'],
   [`${APP_DIR}/compare-chart.js`, 'site/compare-chart.js'],
   [`${APP_DIR}/front-page.js`, 'site/front-page.js'],
+  [`${APP_DIR}/mountain.js`, 'site/mountain.js'],
   [`${APP_DIR}/front-window.js`, 'site/front-window.js'],
   [`${APP_DIR}/shelf-layout.js`, 'site/shelf-layout.js'],
   [`${APP_DIR}/shelf.js`, 'site/shelf.js'],
@@ -177,12 +178,11 @@ export function fillMarks(page, project) {
  */
 export function frontLayout(leaf, from = root) {
   const index = readFileSync(join(from, COMPARE_INDEX), 'utf8');
-  const bodies = new Map(chartPagePaths(index).map((path) => [path, readFileSync(join(from, path), 'utf8')]));
-  const render = (body, path) => leaf.render(body, path);
-  return (html) => layoutFrontPage(frontWithChart(html, index, bodies, render));
+  const bodies = new Map(chartPagePaths(index, COMPARE_INDEX, "The harness chart").map((path) => [path, readFileSync(join(from, path), 'utf8')]));
+  return (html) => layoutFrontPage(frontWithChart(html, index, bodies));
 }
 
-/** The class the front page's body wears from its first byte, under which `front-page.css` draws it as a marketing page with none of the app's chrome, on the owner's word of 18 November 2026, 5:26pm. `site/front-page.js` owns the name, keeps it on while the landing is drawn and takes it off once the visitor goes into the app. */
+/** Apply the marketing layout before the first paint so the reader controls never flash over the landscape. */
 export { MARKETING_CLASS };
 
 /** The baked front page with its body wearing the marketing class, refused where the page carries no body the app's shell writes. */
@@ -288,7 +288,7 @@ export function publishedAssets(app, plainBytes, colorsBytes, bookBytes) {
     [APP_COLORS_PATH, colorsBytes],
     [APP_BOOK_PATH, bookBytes],
     [APP_SCRIPT_PATH, app.script()],
-    [APP_STYLES_PATH, app.styles()],
+    [APP_STYLES_PATH, app.styles() + '\n' + readFileSync(join(root, 'site/mountain.css'), 'utf8')],
     [APP_FIRST_STYLES_PATH, firstSheet(app.styles(), (path) => readFileSync(join(root, path), 'utf8'))],
     ...HOST_FILES.map(([path, from]) => [path, readFileSync(join(root, from))]),
     ...vendorFiles().map(([path, from]) => [path, readFileSync(join(root, from))]),

@@ -1,6 +1,6 @@
 # Glossary
 
-Every word Leaftext uses for a part of itself, in one file, alphabetically. Wherever one of these terms appears in a page, Leaftext links it for you; clicking the link opens that entry in a [bottom sheet](GLOSSARY.md#bottom-sheet) over the page you are reading, so you never leave the document. You can also link one by hand — `[minimap](GLOSSARY.md#minimap)` from a page in this folder, `[minimap](../GLOSSARY.md#minimap)` from a page one level down.
+Click a linked term to open its definition in a [bottom sheet](GLOSSARY.md#bottom-sheet). To link a term yourself, use `[minimap](GLOSSARY.md#minimap)` in this folder or `[minimap](../GLOSSARY.md#minimap)` one folder down.
 
 ## Alert
 
@@ -152,7 +152,7 @@ GitHub Flavored Markdown — the tables, [task lists](GLOSSARY.md#task-list), st
 
 ## GitHub sync
 
-Pointing a [vault](GLOSSARY.md#vault) at a GitHub repository and pushing to it. Leaftext never holds a token — it runs the `git` already on your machine. [Sync](GLOSSARY.md#sync-button) commits, rebases onto GitHub only when GitHub holds something new, and pushes; it starts on a press unless that vault has automatic sync turned on. See [Library](01-features/03-library.md#github-sync).
+Pointing a [vault](GLOSSARY.md#vault) at a GitHub repository and pushing to it. Leaftext never holds a token — it runs your installed copy of `git`. [Sync](GLOSSARY.md#sync-button) commits, rebases onto GitHub only when GitHub holds something new, and pushes; it starts on a press unless that vault has automatic sync turned on. See [Library](01-features/03-library.md#github-sync).
 
 ## Glossary
 
@@ -344,7 +344,7 @@ What a [Grove level](GLOSSARY.md#grove-level) gives you when you take it. Each l
 
 ## Settings
 
-A plain JSON file on your machine, not a panel: there is nowhere to open. Every control stands where it applies — the palette at the foot of the [library pane](GLOSSARY.md#library-pane) for [theme](GLOSSARY.md#theme-family) and [appearance](GLOSSARY.md#appearance), the [graph view](GLOSSARY.md#graph-view)'s own toolbar for [graph size](GLOSSARY.md#graph-size) — and each one saves the moment you use it. See [Settings](01-features/05-settings.md).
+Leaftext saves your choices in a JSON file. Change the [theme](GLOSSARY.md#theme-family) and [appearance](GLOSSARY.md#appearance) from the palette in the [library pane](GLOSSARY.md#library-pane). Adjust [graph size](GLOSSARY.md#graph-size) in the [graph view](GLOSSARY.md#graph-view) toolbar. See [Settings](01-features/05-settings.md).
 
 ## Sheet
 

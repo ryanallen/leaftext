@@ -415,16 +415,16 @@ A blockquote, nested:
 GitHub-style alerts render with theme-aware colors (all five):
 
 > [!NOTE]
-> Leaftext renders Markdown — it never edits it.
+> Click a paragraph to edit it.
 
 > [!TIP]
-> Search every leaf in your library with a keystroke.
+> Switch to Source to see the Markdown.
 
 > [!IMPORTANT]
-> Pages render entirely on your machine. No network.
+> Press **Save** to keep your changes.
 
 > [!WARNING]
-> A reader, not an editor.
+> Check which file is open before you save.
 
 > [!CAUTION]
 > A stray `---` mid-page is a horizontal rule, not frontmatter.
@@ -1488,7 +1488,7 @@ A message is also [edited where you read it](../01-features/07-editing.md#editin
 
 ## Office and OpenDocument files
 
-Leaftext opens `.docx`, `.docm`, `.xlsx`, `.xlsm`, `.pptx`, `.pptm`, `.odt`, `.ods` and `.odp` files — the documents most people are handed — with no network, no account and no sign-in. Each of these is a zip of XML, so the app unpacks the part holding the words and draws it as a document like any other.
+Leaftext opens `.docx`, `.docm`, `.xlsx`, `.xlsm`, `.pptx`, `.pptm`, `.odt`, `.ods` and `.odp` files. These formats store their content in a ZIP archive. Leaftext reads the XML for the document, spreadsheet or slides.
 
 | In the file | Rendered as |
 |---|---|

@@ -1,10 +1,10 @@
 # Leaftext
 
-> Refine your mind. Your thoughts, secure and free. A free desktop app for reading and writing your own documents, on your own machine. Source Markdown for every page is linked below.
+> Claude, meet Codex. Leaftext’s intercom lets Claude ask Codex for a fix, then run the tests when Codex replies. Source Markdown for every page is linked below.
 
 ## Pages
 
-- [Refine your mind.](https://leaftext.com/README.md)
+- [Claude, meet Codex.](https://leaftext.com/README.md)
 - [Rendering](https://leaftext.com/docs/01-features/01-rendering.md)
 - [Navigation](https://leaftext.com/docs/01-features/02-navigation.md)
 - [Library](https://leaftext.com/docs/01-features/03-library.md)
@@ -19,6 +19,7 @@
 - [Installation](https://leaftext.com/docs/02-installation.md)
 - [Quickstart](https://leaftext.com/docs/03-quickstart.md)
 - [Get help](https://leaftext.com/docs/04-help.md)
+- [Compare agent apps](https://leaftext.com/docs/05-agent-apps.md)
 - [How it compares](https://leaftext.com/docs/05-compare.md)
 - [Agents and the harness](https://leaftext.com/docs/06-comparison-chart/00-agents-and-the-harness.md)
 - [Files and formats](https://leaftext.com/docs/06-comparison-chart/01-files-and-formats.md)

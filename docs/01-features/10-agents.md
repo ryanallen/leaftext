@@ -2,9 +2,9 @@
 
 > Run Claude Code, Codex or Antigravity beside your files, as one agent or a whole team
 
-![Leaftext with a document open in the reading window](../../imgs/leaftext-v3.png)
+![A Codex agent receives a request over the intercom to fix duplicate map pins](../../imgs/intercom-copperleaf-request-v1.png)
 
-Each agent runs in a console next to the page you are reading. It uses your own account and model, sees what you see, and can read, edit and check the open document with you.
+Open Claude Code and Codex in separate consoles. Ask Claude to hand a bug to Codex over the intercom, then run the tests when Codex replies. Each agent uses its own account and model.
 
 - **Chat** — your messages and its answers, kept as they were sent.
 - **Diffs** — every edit it makes, shown before you save.
@@ -17,7 +17,9 @@ Each agent runs in a console next to the page you are reading. It uses your own 
 
 Press **New** at the top of the icon rail and pick an agent. Each account you use is its own row, so two Claude accounts are two rows. The agent starts in a new console in the folder the menu names.
 
-The agent works exactly as it does in your own terminal. It uses its own model, its own sign-in, and your project's rules, skills and hooks. Leaftext never makes the model request itself.
+Each agent uses its own model and sign-in. To use Gemini, choose [Google Antigravity](https://antigravity.google/docs/models/).
+
+For a local model, set up [Ollama](https://docs.ollama.com/integrations/codex) or [LM Studio](https://lmstudio.ai/docs/integrations/codex). Start the local server, open a terminal in Leaftext and run `codex --oss`. Pick the provider and a model you have downloaded. Tool support depends on the model.
 
 Drag a file or folder onto a console to type its path. When an agent finishes or needs you while its window is behind another program, a system notice says so.
 
@@ -73,7 +75,7 @@ See [the details →](../09-details/agents.md#agents-in-different-consoles-talk-
 
 Ask one agent to plan the work, and it starts a builder, reviewers and a scout beside it. They can be from different companies. When a change is ready, the builder asks the reviewers and keeps working while they answer.
 
-Everything stays on your machine. Leaftext records who sent what to whom, never the words.
+The intercom log records the sender and recipient. Each agent handles the message through its own account.
 
 See [the details →](../09-details/agents.md#a-planner-a-builder-reviewers-and-a-scout)
 
@@ -91,7 +93,9 @@ See [the details →](../09-details/agents.md#an-agent-drives-your-other-windows
 
 ### Desktop Control
 
-**+ New → Desktop Control** puts a small strip at the top of your screen with Claude Code, Codex or Antigravity. Type or say what you want, then choose the window to share. Shared for guidance only, the agent circles the control and writes a note, and you press it yourself. With control allowed, it clicks and types, and you review each action first. Stop ends the sharing at once.
+On Windows and macOS, choose **+ New → Desktop Control**. Type or say what you want, then choose a window to share.
+
+With guidance, the agent circles a control and you click it. With control enabled, you review each click or keystroke before the agent acts. Jev can help locate controls. Press Stop to end sharing.
 
 See [the details →](../09-details/agents.md#desktop-control)
 

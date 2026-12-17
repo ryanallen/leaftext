@@ -2,11 +2,11 @@
 
 > Every preference, where you set it, and the file it is kept in
 
-There is no settings panel. Each control stands where it applies, and every choice is kept in a plain file on your computer that you can read.
+Use the palette in the library pane to change themes. To adjust the graph, open the toolbar in the graph itself.
 
 - **Look:** themes, light and dark, and how the page reads.
 - **Reading:** Speed Reader, Flash words and Read aloud.
-- **Your wisp:** a bot of your own on Slack, Discord and iMessage.
+- **Your wisp:** messages in Leaftext, Slack, Discord and, on Mac, iMessage.
 - **Updates:** checked at launch, installed when you restart.
 - **Where it is kept:** a settings file and a data folder in your user profile.
 
@@ -106,7 +106,7 @@ See [the details →](../09-details/settings.md#typing-help)
 
 ### Your wisp
 
-Your wisp is a bot of your own. Talk to it in Leaftext, or on Slack, Discord and iMessage once you connect them. It runs on the AI account and folder you choose.
+Your wisp is a bot of your own. Message it in Leaftext or connect Slack or Discord. On Mac you can also connect iMessage. It runs on the AI account and folder you choose.
 
 See [the details →](../09-details/settings.md#your-wisp)
 

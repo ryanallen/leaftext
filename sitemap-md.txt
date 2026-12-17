@@ -13,6 +13,7 @@ https://leaftext.com/docs/01-introduction.md
 https://leaftext.com/docs/02-installation.md
 https://leaftext.com/docs/03-quickstart.md
 https://leaftext.com/docs/04-help.md
+https://leaftext.com/docs/05-agent-apps.md
 https://leaftext.com/docs/05-compare.md
 https://leaftext.com/docs/06-comparison-chart/00-agents-and-the-harness.md
 https://leaftext.com/docs/06-comparison-chart/01-files-and-formats.md

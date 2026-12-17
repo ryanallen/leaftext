@@ -1,11 +1,11 @@
 # Leaftext — full page index
 
-> Refine your mind. Your thoughts, secure and free. A free desktop app for reading and writing your own documents, on your own machine. Every canonical page, its human URL, its raw Markdown source, and a short description. Fetch the .md URLs for clean, JS-free text.
+> Claude, meet Codex. Leaftext’s intercom lets Claude ask Codex for a fix, then run the tests when Codex replies. Every canonical page, its human URL, its raw Markdown source, and a short description. Fetch the .md URLs for clean, JS-free text.
 
-## Refine your mind.
+## Claude, meet Codex.
 - Page: https://leaftext.com/
 - Markdown: https://leaftext.com/README.md
-- Summary: Run your agents as a team, talk to a bot of your own, and read every file — all on your machine.
+- Summary: Leaftext’s intercom lets Claude ask Codex for a fix, then run the tests when Codex replies.
 
 ## Rendering
 - Page: https://leaftext.com/docs/01-features/01-rendering.html
@@ -30,7 +30,7 @@
 ## Settings
 - Page: https://leaftext.com/docs/01-features/05-settings.html
 - Markdown: https://leaftext.com/docs/01-features/05-settings.md
-- Summary: There is no settings panel. Each control stands where it applies, and every choice is kept in a plain file on your computer that you can read.
+- Summary: Use the palette in the library pane to change themes. To adjust the graph, open the toolbar in the graph itself.
 
 ## Themes
 - Page: https://leaftext.com/docs/01-features/06-themes.html
@@ -40,7 +40,7 @@
 ## Editing
 - Page: https://leaftext.com/docs/01-features/07-editing.html
 - Markdown: https://leaftext.com/docs/01-features/07-editing.md
-- Summary: Click into a sentence and type, and your change is written back into the file at that exact spot. When you would rather see the raw text, the code view shows the file's source. Both write to the sa...
+- Summary: Click a sentence to edit it on the page. Switch to Source to edit the underlying text. Both views show the same changes. Press Save to write them to the file.
 
 ## Relational tables
 - Page: https://leaftext.com/docs/01-features/08-relational-tables.html
@@ -55,32 +55,37 @@
 ## Your own AI agent in Leaftext
 - Page: https://leaftext.com/docs/01-features/10-agents.html
 - Markdown: https://leaftext.com/docs/01-features/10-agents.md
-- Summary: Each agent runs in a console next to the page you are reading. It uses your own account and model, sees what you see, and can read, edit and check the open document with you.
+- Summary: Open Claude Code and Codex in separate consoles. Ask Claude to hand a bug to Codex over the intercom, then run the tests when Codex replies. Each agent uses its own account and model.
 
 ## Meet Leaftext
 - Page: https://leaftext.com/docs/01-introduction.html
 - Markdown: https://leaftext.com/docs/01-introduction.md
-- Summary: Leaftext is a free app for Windows and macOS. It runs your AI agents as a team, gives you a bot of your own, and turns the files you already have into pages worth reading.
+- Summary: Open two agents in Leaftext. Ask one to find out why importing a trail twice adds duplicate pins. It can send the bug to the other agent over the intercom, wait for the fix and run the import again.
 
 ## Installation
 - Page: https://leaftext.com/docs/02-installation.html
 - Markdown: https://leaftext.com/docs/02-installation.md
-- Summary: Leaftext is free. There is no account to create and nothing else to install first. The first time you open it, macOS or Windows warns you once, and the steps below clear that in a few clicks.
+- Summary: Choose the installer for your computer. If Windows or macOS shows a warning the first time you open Leaftext, follow the steps for your system below.
 
 ## Quickstart
 - Page: https://leaftext.com/docs/03-quickstart.html
 - Markdown: https://leaftext.com/docs/03-quickstart.md
-- Summary: There is nothing to set up: no account, no folder to choose, no plugins. Open a file you already have and start reading.
+- Summary: Start with a file you already have. To work with an agent, press New and pick an agent.
 
 ## Get help
 - Page: https://leaftext.com/docs/04-help.html
 - Markdown: https://leaftext.com/docs/04-help.md
-- Summary: Leaftext is made by one person, so there is no support desk. Questions are asked and answered in public, so the answer you get is the one the next person finds.
+- Summary: Search the discussions for the exact error message. If you post a question, leave out private file names and account details.
+
+## Compare agent apps
+- Page: https://leaftext.com/docs/05-agent-apps.html
+- Markdown: https://leaftext.com/docs/05-agent-apps.md
+- Summary: Each mark links to a product guide. A check means the product offers the feature, including through a built-in cloud or team mode. A cross means the standard product lacks it. Plans and supported o...
 
 ## How it compares
 - Page: https://leaftext.com/docs/05-compare.html
 - Markdown: https://leaftext.com/docs/05-compare.md
-- Summary: Each of these apps is good at something. Obsidian links Markdown notes and has a large plugin library. Typora writes Markdown in the finished page. Calibre manages and reads a library of ebooks.
+- Summary: Start with agent apps for teamwork and desktop control. Jump to readers and editors for file formats, navigation and editing.
 
 ## Agents and the harness
 - Page: https://leaftext.com/docs/06-comparison-chart/00-agents-and-the-harness.html
@@ -140,7 +145,7 @@
 ## Privacy
 - Page: https://leaftext.com/docs/07-privacy.html
 - Markdown: https://leaftext.com/docs/07-privacy.md
-- Summary: Leaftext has no account and no server. Nothing you open, write or connect is ever sent to the maker of the app.
+- Summary: Opening a document, sending a message to an agent and syncing a folder involve different services. Here’s what each one uses.
 
 ## Glossary for Le Morte d'Arthur
 - Page: https://leaftext.com/docs/08-examples/le-morte-darthur/GLOSSARY.html
@@ -200,9 +205,9 @@
 ## Glossary
 - Page: https://leaftext.com/docs/GLOSSARY.html
 - Markdown: https://leaftext.com/docs/GLOSSARY.md
-- Summary: Every word Leaftext uses for a part of itself, in one file, alphabetically. Wherever one of these terms appears in a page, Leaftext links it for you; clicking the link opens that entry in a bottom ...
+- Summary: Click a linked term to open its definition in a bottom sheet. To link a term yourself, use minimap in this folder or minimap one folder down.
 
 ## Leaftext documentation
 - Page: https://leaftext.com/docs/README.html
 - Markdown: https://leaftext.com/docs/README.md
-- Summary: Leaftext is a free app for reading and writing your own files, with AI agents working beside you. Start with the quickstart, then open the page for whatever you want to do next.
+- Summary: To start an agent, press New and pick Claude Code, Codex or Antigravity. Connect two agents over the intercom or open your first file.

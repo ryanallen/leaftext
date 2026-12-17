@@ -2,7 +2,7 @@
 
 > Download Leaftext for Windows or macOS, run it, and open a file
 
-Leaftext is free. There is no account to create and nothing else to install first. The first time you open it, macOS or Windows warns you once, and the steps below clear that in a few clicks.
+Choose the installer for your computer. If Windows or macOS shows a warning the first time you open Leaftext, follow the steps for your system below.
 
 ## Platforms
 

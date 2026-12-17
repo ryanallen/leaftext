@@ -2,7 +2,7 @@
 
 > Ask a person, and read what other people already asked
 
-Leaftext is made by one person, so there is no support desk. Questions are asked and answered in public, so the answer you get is the one the next person finds.
+Search the discussions for the exact error message. If you post a question, leave out private file names and account details.
 
 ## Where to ask
 

@@ -1,10 +1,8 @@
-# Refine your mind.
+# Claude, meet Codex.
 
-Run your agents as a team, talk to a bot of your own, and read every file — all on your machine.
+Leaftext’s intercom lets Claude ask Codex for a fix, then run the tests when Codex replies.
 
-**Your thoughts, secure and free.** Leaftext is a free desktop app for reading and writing your own documents. Everything stays on your device, in plain files you own. Have an AI tool write a glossary for a hard book or a team's notes, and every term in it is linked as you read.
-
-![The Leaftext window with a Markdown document open: the app bar with the vault picker in the middle, the document's tab and the page header naming where it sits, the icon rail and the side pane holding the document's headings at left, the rendered page in the middle with the floating bar over its foot, and the minimap rail down the right edge](imgs/leaftext-v3.png)
+![A Codex agent receives a request over the Leaftext intercom to fix duplicate pins and reports the change.](imgs/intercom-copperleaf-request-v1.png)
 
 {{{icon:windows[Download for Windows](https://github.com/ryanallen/leaftext/releases/latest/download/leaftext-windows-x86_64.exe)}}} {{{icon:apple[Download for macOS](https://github.com/ryanallen/leaftext/releases/latest/download/leaftext-macos-universal.dmg)}}}
 
@@ -14,11 +12,11 @@ Free · Windows 10+ and macOS Universal · **[Installation help](docs/02-install
 
 **[Get started →](docs/03-quickstart.md)** · **[Read the docs →](docs/)** · **[This site on GitHub →](https://github.com/ryanallen/leaftext)**
 
-## What it stands for
+## Working together
 
-- **On your machine.** No account and no cloud: your files [never leave your computer](docs/07-privacy.md).
-- **Every file.** Markdown, web pages, Word, Excel, EPUB books, email and code, [each drawn as a page](docs/01-features/01-rendering.md) to read.
-- **Agents as a team.** Claude Code, Codex and Antigravity in consoles that [message each other](docs/01-features/10-agents.md).
+- **Message your agent** Chat in Leaftext, Slack or Discord. On Mac, you can use iMessage too.
+- **Control desktop apps** Say what you want. Jev can help find the right control. You approve each click.
+- **Edit the work yourself** Change a Word paragraph, an Excel cell or a PowerPoint slide. Open code in Monaco.
 
 ## Running in your browser
 
@@ -44,21 +42,13 @@ Every feature is an app you open in the same window.
 
 ## How Leaftext compares
 
-Every feature, checked against Obsidian, Typora and Calibre. **[The whole chart, with its sources →](docs/05-compare.md)**
-
----
-
-Your notes deserve better than a text editor. Open a file in Leaftext and it becomes a page you actually want to read — quiet, well set, and easy to move through. Click into a sentence and you can write. Nothing saves until you say so.
-
-There's no account and no sign-up. Your files never leave your computer, and they stay [Markdown](docs/01-features/01-rendering.md), [source files](docs/01-features/01-rendering.md#source-files), [HTML](docs/01-features/01-rendering.md#html-files), [XML](docs/01-features/01-rendering.md#xml), [JSON, and YAML](docs/01-features/01-rendering.md#data-files-json-and-yaml), [plain text](docs/01-features/01-rendering.md#plain-text-files) and [config files](docs/01-features/01-rendering.md#ini-files) — and even [saved emails](docs/01-features/01-rendering.md#email-eml), [Word, Excel, PowerPoint and OpenDocument files](docs/01-features/01-rendering.md#office-and-opendocument-files) and [EPUB books](docs/01-features/01-rendering.md#epub-books) — formats every other app can read, so you're never locked in.
-
-Free, on macOS and Windows.
+[Compare agent apps](docs/05-agent-apps.md) or [compare readers and editors](docs/05-compare.md#the-chart).
 
 ## Find it fast
 
 | If you want to… | Go to |
 | --- | --- |
-| See it beside Obsidian, Typora and Calibre | [How Leaftext compares](#how-leaftext-compares) |
+| Compare agent apps, readers and editors | [How Leaftext compares](#how-leaftext-compares) |
 | Run several AI agents that work together | [Run your agents as a team](#run-your-agents-as-a-team) |
 | Talk to your own bot from Slack, Discord or iMessage | [Your own bot](#your-own-bot) |
 | See what it looks like | [Read your files](#read-your-files) |
@@ -70,14 +60,20 @@ Free, on macOS and Windows.
 | Find a word in the document you are reading | [Search everything you've written](#search-everything-youve-written) |
 | Keep your place across long documents | [Move around](#move-around) |
 | Change the look | [Make it yours](#make-it-yours) |
-| Know what leaves your machine | [Your thoughts stay yours](#your-thoughts-stay-yours) |
+| Check network access | [Your thoughts stay yours](#your-thoughts-stay-yours) |
 | Install it | [Install it](#install-it) |
 | Learn the whole app | [Learn it](#learn-it) |
 | Build it from source | [Development](#development) |
 
 ## Run your agents as a team
 
-Claude Code, Codex and Antigravity run in consoles beside your files, each on its own account. They message each other, start helpers and wait on them, and drive your other windows, or work over any app through Desktop Control by voice or text, with nobody carrying messages between them, and the installed app is a tool server they reach to read, edit and save the page in front of you. **[Your own AI agent in Leaftext →](docs/01-features/10-agents.md)**
+Claude Code, Codex and Google Antigravity can send requests to each other over the intercom. One agent can edit a file while another checks the result. [Choose an agent and model](docs/01-features/10-agents.md#run-the-agent-in-a-console).
+
+![The same exchange in the Bloodleaf theme](imgs/intercom-bloodleaf-request-v1.png)
+
+![The other Codex agent confirms two pins remain after a second import and all three checks pass.](imgs/intercom-copperleaf-result-v1.png)
+
+![The same exchange in the Bloodleaf theme](imgs/intercom-bloodleaf-result-v1.png)
 
 ## Your own bot
 
@@ -133,7 +129,7 @@ An `.ini` opens as sections with their keys and values under each, every value r
 
 ![A Word file open in Leaftext: the title Quarterly report, a What happened heading, a paragraph with a tracked change under it, a bulleted point, a numbered point, and a two-column table, with the minimap at the right and the Previous and Next cards under the document](imgs/office-documents-v2.png)
 
-A `.docx`, `.docm`, `.xlsx`, `.xlsm`, `.pptx`, `.pptm`, `.odt`, `.ods` or `.odp` opens as the document it is — headings, paragraphs, lists and tables, a sheet as a table of records, a deck as its slides, each box where the file puts it, with its pictures, its charts drawn from the numbers saved with them, and its speaker notes underneath. Type into a paragraph, a cell or a box on a slide, move a box, or reorder, duplicate and delete slides, save, and everything Leaftext never read — your styles, themes, comments, tracked changes, charts and macros — is byte for byte what it was. A macro is read past and never run; Leaftext has no way to run one. No network, no account, no sign-in. **[Word, Excel, PowerPoint and OpenDocument →](docs/01-features/01-rendering.md#office-and-opendocument-files)**
+Edit a paragraph in Word, a cell in Excel or a text box in PowerPoint. Move, duplicate or delete slides. Leaftext preserves macros without running them. It also opens OpenDocument text files, spreadsheets and presentations. **[Word, Excel, PowerPoint and OpenDocument →](docs/01-features/01-rendering.md#office-and-opendocument-files)**
 
 ### An EPUB book reads as one document
 
@@ -251,7 +247,7 @@ The [graph view](docs/01-features/03-library.md#graph) maps the links between yo
 
 ![A vault's settings panel showing the connected GitHub repository, and the sync button at the end of the Library row carrying a count of changes waiting to be pushed](imgs/github-sync-v2.png)
 
-A vault can be a git repository that pushes to GitHub. GitHub sync runs the `git` already on your machine. A sync button appears on the Library row whenever there's work that hasn't reached GitHub, and one vault can turn on automatic sync, which sends once your changes stop. **[GitHub sync →](docs/01-features/03-library.md#github-sync)**
+A vault can be a git repository that pushes to GitHub. GitHub sync runs the `git` you installed. A sync button appears on the Library row whenever there's work that hasn't reached GitHub, and one vault can turn on automatic sync, which sends once your changes stop. **[GitHub sync →](docs/01-features/03-library.md#github-sync)**
 
 ## Built to work beside AI
 
@@ -305,25 +301,25 @@ Write one `GLOSSARY.md` and every mention of a defined term, across every docume
 
 ### Settings you can read, where you need them
 
-There's no settings panel to hunt through. Every control stands where it applies: the palette at the foot of the library pane for [theme and appearance](docs/01-features/06-themes.md#choose), the [graph](docs/01-features/03-library.md#graph)'s own toolbar for how big a map to draw. It's all a plain JSON file on your machine, not an account. **[Settings →](docs/01-features/05-settings.md)**
+There's no settings panel to hunt through. Every control stands where it applies: the palette at the foot of the library pane for [theme and appearance](docs/01-features/06-themes.md#choose), the [graph](docs/01-features/03-library.md#graph)'s own toolbar for how big a map to draw. Leaftext saves settings in a JSON file. **[Settings →](docs/01-features/05-settings.md)**
 
 ## Your thoughts stay yours
 
-No account. No cloud. No telemetry. Nothing you open, write, or search leaves your machine on its own.
+See [Privacy](docs/07-privacy.md) for details about network access.
 
 ### What reaches the network
 
-Three things, and none of them carries a word you wrote:
+Leaftext checks for updates and loads fonts. Each agent uses its own provider. See [Privacy](docs/07-privacy.md) before sharing files with an agent.
 
 - **The release check** — it asks GitHub whether a newer version exists.
-- **The update download** — when one does, it fetches that installer.
+- **Updates** download the installer for your computer.
 - **A theme's font** — from Google Fonts, the first time you pick that theme.
 
-The connections are the ones you set up: [GitHub sync](docs/01-features/03-library.md#github-sync) pushes a vault to your own repository using your installed `git`. [ElevenLabs read aloud](docs/01-features/05-settings.md#read-aloud) sends the passage you are about to hear to ElevenLabs with your own key, only after you see how many characters it will send and press Continue, and keeps the audio so a replay sends nothing.
+[GitHub sync](docs/01-features/03-library.md#github-sync) pushes a vault to your own repository using your installed `git`. [ElevenLabs read aloud](docs/01-features/05-settings.md#read-aloud) sends the passage you are about to hear to ElevenLabs with your own key, only after you see how many characters it will send and press Continue, and keeps the audio so a replay sends nothing.
 
 ### Your files stay your files
 
-Your [settings](docs/01-features/05-settings.md) are a JSON file on your machine, and your documents are the files you already had. Delete Leaftext tomorrow and every word you wrote is still sitting in the folder you put it in, readable by anything.
+Your [settings](docs/01-features/05-settings.md) are a JSON file, and your documents are the files you already had. Delete Leaftext tomorrow and every word you wrote is still sitting in the folder you put it in, readable by anything.
 
 Leaftext also keeps a plain text [journal](docs/01-features/05-settings.md#journal) of what it did, so a bug report has something to attach. It records file paths, errors and missed window or page responses — never a word you wrote — it stops at about a megabyte, and it goes nowhere unless you send it. Beside it sits a marker naming the current run and when it started, which the close takes away — so a launch that still finds one says the run before it ended without closing.
 

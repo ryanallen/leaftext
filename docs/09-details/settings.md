@@ -196,7 +196,7 @@ Move or close a Home box from the quiet controls on its heading; the small plus 
 ### Read aloud
 
 - The speaker after Flash words on the reading view's [toolbar](../01-features/02-navigation.md#the-floating-toolbar) reads the page aloud. It starts at the sentence you selected, or else the first block on screen; press it again to stop.
-- Computer voices run on your machine, so a computer voice sends no word of the document away and needs no account
+- Select a system voice to use your computer’s speech service
 - On desktop, **Connect ElevenLabs…** in the voice list accepts your key, checks it with ElevenLabs and adds voices from your account. The key and account identifier stay in the system credential store, outside `settings.json`
 - The first press with an ElevenLabs voice shows how many uncached characters may be sent and names the model, Flash v2.5 or Multilingual v2. It then waits for Continue, and Cancel sends nothing. A completed passage replays from kept audio without another paid request
 - On a Mac with macOS 14 or later, **Use my Personal Voice…** in the voice list asks Apple's permission once. Then every Personal Voice you recorded on that Mac is a row under System. It speaks through the Mac's own engine, lighting each word as spoken.
@@ -407,7 +407,7 @@ Leaftext keeps a plain text note of what it did, at `{data_dir}/journal.log`. It
   A missed response does not establish what caused a freeze; a forced quit before the reporting interval or a journal that cannot be written may leave no line
 - **Your writing is never in it.** File paths are recorded, document text is not
 - It stops at about a megabyte, at which point it becomes `journal.prev.log` and a fresh one starts — even in the middle of one long run. That is two files, about two megabytes together, and it never grows past them. A single line longer than 16 KB is cut, saying how much was dropped
-- It is safe to delete, and it is not sent anywhere — nothing leaves your machine unless you attach it yourself
+- You can delete the journal. Check the file paths before attaching it to a report.
 
 **A run that ended without closing.** Beside the journal sits `run.marker`, naming the run and when it started.
 

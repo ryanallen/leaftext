@@ -433,7 +433,7 @@ The settings button beside each row opens that account's own view in the same me
 - A scout watching for new tools, releases and security news reads the web in Leaftext's own web tabs, on a [Repeat](#repeat) if you like.
 - The scout marks what it passes on as read from outside this machine, so the receiving agent weighs those words rather than obeys them.
 - An agent stopped on a question for you keeps any message sent meanwhile, and takes it once you answer. The sender is told it waits on you.
-- Everything stays on your machine. The channel is Leaftext's own connection between its consoles, and a private project needs no GitHub or other service.
+- The intercom connects consoles directly. You can use it in a project without a GitHub repository. Each agent still uses its own model provider.
 
 ## An agent starts another and waits on it
 

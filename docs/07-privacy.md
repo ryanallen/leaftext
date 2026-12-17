@@ -2,18 +2,21 @@
 
 > What Leaftext reads, where it keeps it, and who it talks to
 
-Leaftext has no account and no server. Nothing you open, write or connect is ever sent to the maker of the app.
+Opening a document, sending a message to an agent and syncing a folder involve different services. Here’s what each one uses.
 
 ## What stays on your computer
 
-Every document you open is read from your own disk. Your settings, recent files, reading progress and vaults are kept in the app's own folders on your computer, and nowhere else. Leaftext collects no analytics and sends no usage reports.
+Leaftext stores settings, recent files, reading progress and the list of vaults in your user profile. The documents stay in the folders you chose.
 
 ## Who the app talks to
 
-- **GitHub, for updates.** On launch the app asks the public Leaftext repository which version is newest. It downloads an installer only when you press Update.
+- **Agents.** [Each agent](01-features/10-agents.md) uses its own account and model provider. Messages and file contents you share with an agent can reach that provider.
+- **GitHub.** Leaftext checks for updates at launch. If you enable [GitHub sync](01-features/03-library.md#github-sync), it also pushes changes to the repository you chose.
+- **Desktop Control.** When you share a window, the agent can see its contents. [Jev](09-details/agents.md#jev-and-permissions) is optional and uses your Vercel AI Gateway key.
+- **Fonts.** A theme can download fonts from Google Fonts.
 - **A web page you open.** A web page tab loads that page the way a browser does.
-- **A voice you choose.** [Read aloud](01-features/05-settings.md#read-aloud) with a computer voice stays on your machine. An ElevenLabs voice sends the passage you chose, and only after you press Continue.
-- **Your wisp's channels.** Once you connect [your wisp](01-features/05-settings.md#your-wisp) to Slack or Discord, it reads and posts there with a key the app keeps.
+- **A voice you choose.** [Read aloud](01-features/05-settings.md#read-aloud) uses the system voice you pick. An ElevenLabs voice sends the passage you chose, and only after you press Continue.
+- **Messages.** Connect [your wisp](01-features/05-settings.md#your-wisp) to Slack or Discord to exchange messages there. On Mac you can also connect iMessage.
 
 ## Google Drive
 

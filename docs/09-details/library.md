@@ -757,7 +757,7 @@ The lists it opens over, the vaults and the folders the path swallowed, close wi
 
 ### What it needs
 
-**git is the only requirement.** Leaftext never holds a token: it runs the `git` already on your machine, which already knows who you are and how to sign in.
+**git is the only requirement.** Leaftext never holds a token: it runs the installed copy of `git`, which already knows who you are and how to sign in.
 
 | What is installed | What the panel offers |
 | --- | --- |

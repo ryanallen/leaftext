@@ -1,12 +1,22 @@
 # How it compares
 
-> Leaftext beside Obsidian, Typora and Calibre, feature by feature, with a source for every mark
+> Compare agent apps, readers and editors
 
-Each of these apps is good at something. Obsidian links Markdown notes and has a large plugin library. Typora writes Markdown in the finished page. Calibre manages and reads a library of ebooks.
+Start with [agent apps](05-agent-apps.md) for teamwork and desktop control. Jump to [readers and editors](#the-chart) for file formats, navigation and editing.
 
-Leaftext reads all of those kinds of file in one window and lets you write in the page. It also runs your AI agents beside them.
+## The harness chart
+
+Which agents can talk to each other, use desktop apps or keep working while you close your laptop?
+
+✅ means the feature is available. ❌ means the standard app lacks it. The three bold rows appear on the homepage. Each mark links to a source.
+
+Sources checked 16 December 2026, 9:40pm.
+
+1. [Compare agent apps](05-agent-apps.md)
 
 ## The chart
+
+Compare Leaftext with Obsidian, Typora and Calibre for reading and editing files.
 
 | Mark | Means |
 | --- | --- |
@@ -14,7 +24,7 @@ Leaftext reads all of those kinds of file in one window and lets you write in th
 | ❌ | It does not, only converts the file first, or is not that kind of app |
 | ? | Neither its pages nor the app settle it |
 
-A mark linking to [how the marks were checked](05-compare.md#how-the-marks-were-checked) was read off the app itself. A bold row also appears in the chart on the front page.
+A mark linking to [how the marks were checked](05-compare.md#how-the-marks-were-checked) comes from a test in the app itself.
 
 Sources read 16 October 2026, 10:38pm. The apps themselves checked 23 September 2026, 10:14am.
 

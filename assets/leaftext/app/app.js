@@ -22727,6 +22727,8 @@ function stepThroughTabs(step) {
 }
 
 function cancelTabMove(event) {
+  
+  if (window.__leafSite && document.body.classList.contains('front-marketing') && !document.body.classList.contains('front-window-open')) return;
   if (event.key === 'Tab' && !event.ctrlKey && !event.altKey && !event.metaKey) event.preventDefault();
 }
 window.addEventListener('keydown', cancelTabMove, true);
@@ -43720,7 +43722,7 @@ function finishRestoredReaderRender(state, kept, landingAnchor) {
   
   watchCodeFences();
   watchPackagedPictures();
-  setMinimapMarkup(renderDocumentMinimap(state.document.has_visible_content));
+  setMinimapMarkup(renderDocumentMinimap(state.document.has_visible_content && !kept.layout.querySelector('.document-body.front-layout')));
   scheduleLibraryOutline();
   requestDocumentPager(renderedPath);
   bindDocumentMinimap();
@@ -43972,7 +43974,9 @@ function renderState(keepDetachedRender = false, landingAnchor = null) {
     const renderedPath = state.document.path || activeDocumentPath();
     const arriving = renderedPath !== lastRenderedDocumentPath;
     lastRenderedDocumentPath = renderedPath;
-    const minimapHtml = renderDocumentMinimap(state.document.has_visible_content);
+    
+    const landing = window.__leafSite && state.document.html?.startsWith('<article class="document-body front-layout">');
+    const minimapHtml = renderDocumentMinimap(state.document.has_visible_content && !landing);
     
     const standingRail = currentMinimap();
     const keepMinimap = !arriving && !!minimapHtml && !!standingRail && !('webRail' in standingRail.dataset);

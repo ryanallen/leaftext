@@ -9,7 +9,7 @@ Leaftext keeps a quiet record of what you do and shows it as your Grove. Reading
 - **Thirteen Growth areas**, each leveled by its own kind of use.
 - **One Grove level** that everything you do fills.
 - **Seeds** to grow rewards on the Grove's tree.
-- **Nothing leaves your computer**, and one switch turns it all off.
+- Turn off **Keep a record** to stop counting activity.
 
 See [every detail of the Grove →](../09-details/progress.md)
 

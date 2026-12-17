@@ -1,11 +1,6 @@
-// compare-chart.js
-// ---------------------------------------------------------------------------
-// The comparison chart on the front page. The chart's words live once, in the documentation — `docs/05-compare.md` says how to read it and lists its subject pages under `## The chart` — and this draws those same pages into the README at the heading that asks for them, so the front page and the docs route can never disagree.
-//
-// Drawn once, at the publish: `bakeSite` in `scripts/site-assets.mjs` draws the chart into the first response, and `web/preview/boot.js` lifts that drawn chart out of the page it was served rather than drawing it again. The bake has no DOM, so everything here works on the renderer's HTML as text; that HTML is the app's own and regular, which is what makes a text pass safe.
-//
-// What it draws, in order: the legend, a short open matrix of every row whose name the pages write in bold, then one folded `<details>` per subject page holding every row. A group is a table with its name as the caption rather than a heading, so the page's outline stays the README's own and does not grow a line per group.
-// ---------------------------------------------------------------------------
+// The homepage uses the agent comparison under “The harness chart”. The reader tables have a separate list under “The chart”.
+
+// The bake runs without a DOM. The browser reuses the chart from the first response.
 
 /** The page that explains the chart and lists its subject pages. */
 export const COMPARE_INDEX = 'docs/05-compare.md';
@@ -20,12 +15,15 @@ function resolvePath(href, fromPath) {
   return decodeURI(url.pathname.slice(1)) + url.search + url.hash;
 }
 
-/** The subject pages `## The chart` lists, in order, spelled from the top of the site. */
-export function chartPagePaths(indexMarkdown, indexPath = COMPARE_INDEX) {
+/** Resolve the pages listed under one heading relative to the comparison index. */
+export function chartPagePaths(indexMarkdown, indexPath = COMPARE_INDEX, heading = 'The chart') {
   const text = indexMarkdown.replace(/\r\n/g, '\n');
-  const section = /^## The chart\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(text);
+  const section = text
+    .split(/^## /m)
+    .slice(1)
+    .find((part) => part.startsWith(heading + '\n'));
   if (!section) return [];
-  return [...section[1].matchAll(/^\d+\.\s+\[[^\]]+\]\(([^)\s]+\.md)\)/gm)].map((m) => resolvePath(m[1], indexPath));
+  return [...section.matchAll(/^\d+\.\s+\[[^\]]+\]\(([^)\s]+\.md)\)/gm)].map((m) => resolvePath(m[1], indexPath));
 }
 
 /** Every relative link in a drawn page made to work from the top of the site, the way the README spells its own. Such a link opens here in the same tab, so the renderer's `rel` has nothing to do on it and goes — the chart carries thousands. */
@@ -44,7 +42,11 @@ function inner(html) {
     .replace(/<\/article>\s*$/, '');
 }
 
-const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const plain = (html) =>
+  html
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 /** One subject page read into what the chart draws of it. */
 function readPage({ path, html }) {
@@ -89,7 +91,7 @@ function drawMatrix(pages) {
   const groups = read
     .map(
       (page) =>
-        `<details class="compare-group"><summary><strong class="compare-group-title">${page.title}</strong> — <span class="compare-group-subtitle">${page.subtitle}</span> · <span class="compare-group-count">${count(page.rows)}</span></summary>${page.tables}</details>`
+        `<details class="compare-group"><summary><strong class="compare-group-title">${page.title}</strong> — <span class="compare-group-subtitle">${page.subtitle}</span> · <span class="compare-group-count">${count(page.rows)}</span></summary>${page.tables}</details>`,
     )
     .join('\n');
   return `<table class="compare-glance">${head}<tbody>\n${glance.join('\n')}\n</tbody></table>\n${groups}`;
@@ -102,7 +104,8 @@ export function fillCompareSeam(frontHtml, chartHtml) {
   if (heading < 0) throw new Error(`the README has no "How Leaftext compares" heading to draw the chart under`);
   const paragraph = frontHtml.indexOf('</p>', heading);
   const next = frontHtml.indexOf('<h2', heading + 1);
-  if (paragraph < 0 || (next >= 0 && paragraph > next)) throw new Error('the README says nothing under its "How Leaftext compares" heading, where the chart follows one line');
+  if (paragraph < 0 || (next >= 0 && paragraph > next))
+    throw new Error('the README says nothing under its "How Leaftext compares" heading, where the chart follows one line');
   const at = paragraph + '</p>'.length;
   return frontHtml.slice(0, at) + '\n' + chartHtml + frontHtml.slice(at);
 }
@@ -114,15 +117,76 @@ export function chartRowCount(html) {
   return total;
 }
 
-/**
- * The README drawn with its chart. `index` is `COMPARE_INDEX`'s text, `bodies` maps each page it lists to that page's text, and `render(body, path)` answers the renderer's `{ html }`.
- *
- * The files arrive already read because the two callers read differently — the bake off the disk, the page over the network — and the drawing is the same for both.
- */
-export function frontWithChart(frontHtml, index, bodies, render) {
-  const pages = chartPagePaths(index).map((path) => {
-    if (!bodies.has(path)) throw new Error(`${COMPARE_INDEX} lists ${path}, which was not read`);
-    return { path, html: render(bodies.get(path), path).html };
+const explanations = new Map([
+  [
+    'Agents can message each other',
+    'Claude Code, Codex and Gemini in Google Antigravity can send each other requests and replies. You can also run local models with Ollama or LM Studio.',
+  ],
+  [
+    'Control desktop apps',
+    'Share a window and ask by voice or text. Leaftext can point to a control or click and type with your approval. Jev can help identify the right control.',
+  ],
+  [
+    'Keep working with the laptop closed',
+    'Can a task keep running while your computer sleeps? Leaftext runs the agents on your computer, so they pause when it sleeps.',
+  ],
+]);
+const [yes, no] = [
+  '<svg role="img" aria-label="Yes" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>',
+  '<svg role="img" class="no" aria-label="No" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>',
+];
+
+export const AGENT_COLUMNS = ['Feature', 'Leaftext', 'Pi', 'Claude Desktop', 'Codex / ChatGPT', 'Cursor / Grok Build', 'Hermes'];
+
+/** Only bold rows appear on the landing. The linked sources and the rest of the table stay on the documentation route. */
+export function agentChart(markdown) {
+  const cells = (line) =>
+    line
+      .trim()
+      .slice(1, -1)
+      .split('|')
+      .map((word) => word.trim());
+  const tables = markdown.match(/(?:^\|[^\n]+(?:\n|$))+/gm) || [];
+  if (tables.length !== 5) throw new Error('Missing comparison sections');
+  const lines = tables.flatMap((table) => {
+    const [header, divider, ...rows] = table.trim().split(/\r?\n/);
+    if (cells(header).join('|') !== AGENT_COLUMNS.join('|') || !divider || !rows.length) throw new Error('Missing agent comparison columns');
+    return rows;
   });
-  return fillCompareSeam(frontHtml, drawCompareChart(render(index, COMPARE_INDEX).html, pages));
+  const hosts = ['leaftext.com', 'pi.dev', 'claude.com', 'learn.chatgpt.com', 'docs.grok.com', 'hermesagent.com'];
+  function sourceMatches(mark, index) {
+    const link = /^\[(✅|❌)\]\(([^)]+)\)$/.exec(mark);
+    if (!link) return false;
+    const url = new URL(link[2], 'https://leaftext.com/docs/');
+    return url.protocol === 'https:' && (url.hostname === hosts[index] || url.hostname.endsWith('.' + hosts[index]));
+  }
+  const head = AGENT_COLUMNS.map((name, i) => {
+    const word =
+      i === 0 ? '' : i === 1 ? '<img alt="" src="/assets/leaf-icon.png">Leaftext' : name.replace(' / ', ' /<br>').replace('Claude ', 'Claude<br>');
+    return `<th scope="col">${word}</th>`;
+  }).join('');
+  const shown = new Set();
+  const rows = lines
+    .map((line, i) => {
+      const [name, ...marks] = cells(line);
+      if (marks.length !== 6 || marks.some((mark, index) => !sourceMatches(mark, index))) throw new Error('Missing linked mark for ' + name);
+      if (!name.startsWith('**')) return '';
+      const label = name.slice(2, -2);
+      if (!explanations.has(label) || shown.has(label)) throw new Error('Unexpected front page feature ' + name);
+      shown.add(label);
+      const tip = 'agent-tip-' + i;
+      const info = `<button type="button" class="define" aria-controls="${tip}" aria-expanded="false" aria-describedby="${tip}">${label}</button><span hidden role="tooltip" id="${tip}">${explanations.get(label)}</span>`;
+      return `<tr><td role="rowheader"><span class="meaning">${info}</span></td>${marks.map((mark) => '<td>' + (mark.includes('✅') ? yes : no) + '</td>').join('')}</tr>`;
+    })
+    .join('');
+  if (shown.size !== explanations.size) throw new Error('Incomplete front page comparison');
+  return `<section class="compare-chart"><h2>Compare agent apps</h2><table aria-label="Compare agent apps"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
+    <p class="scope">Built-in features only. Pi offers <a href="https://pi.dev/packages/%40ctliz/agent-intercom-pi">Agent Intercom</a> as an extension.</p>
+    <a class="more" href="docs/05-agent-apps.md">Full comparison ↗</a></section>`;
+}
+
+export function frontWithChart(frontHtml, index, bodies) {
+  const paths = chartPagePaths(index, COMPARE_INDEX, 'The harness chart');
+  if (paths.length !== 1 || !bodies.has(paths[0])) throw new Error('Missing agent comparison page');
+  return fillCompareSeam(frontHtml, agentChart(bodies.get(paths[0])));
 }

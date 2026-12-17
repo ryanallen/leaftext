@@ -1,24 +1,26 @@
 # Meet Leaftext
 
-> Your AI agents, a bot of your own and every file you read, in one window on your own machine
+> Run Claude Code, Codex and Antigravity together on Windows or Mac
 
-![The Leaftext window with a Markdown document open: the app bar with the vault picker in the middle, the document's tab and the page header naming where it sits, the icon rail and the side pane holding the document's headings at left, the rendered page in the middle with the floating bar over its foot, and the minimap rail down the right edge](../imgs/leaftext-v3.png)
+![Codex receives an intercom request to fix duplicate map pins](../imgs/intercom-copperleaf-request-v1.png)
 
-Leaftext is a free app for Windows and macOS. It runs your AI agents as a team, gives you a bot of your own, and turns the files you already have into pages worth reading.
+Open two agents in Leaftext. Ask one to find out why importing a trail twice adds duplicate pins. It can send the bug to the other agent over the intercom, wait for the fix and run the import again.
 
 - **Agents.** Run [Claude Code, Codex and Antigravity](01-features/10-agents.md) in consoles beside your files.
-- **Your own bot.** The [wisp](01-features/05-settings.md#your-wisp) answers you on Slack, Discord and iMessage.
+- **Your own bot.** The [wisp](01-features/05-settings.md#your-wisp) answers you in Leaftext, Slack or Discord. On Mac it can also answer iMessages.
 - **Every file as a page.** Markdown, web pages, data, email, Office documents and books [open as clean pages](01-features/01-rendering.md).
 - **Write where you read.** [Click into a sentence and type](01-features/07-editing.md), then save when you are ready.
 - **Keep your place.** [Tabs](01-features/02-navigation.md), a [minimap](01-features/04-minimap.md) and a searchable [library](01-features/03-library.md).
 
 ## Your files stay yours
 
-There is no account, no cloud and no telemetry. Your files stay ordinary files that any other app can open, so you are never locked in. The one exception is a passage you choose to hear read aloud in an [ElevenLabs voice](01-features/05-settings.md#read-aloud). [Privacy](07-privacy.md) says exactly what stays on your computer.
+Leaftext edits the files in the folder you opened. See [Privacy](07-privacy.md) for what you share with agents, voice services and other apps.
 
 ## What you can do
 
 ### Read
+
+![A Markdown file with its headings on the left and the minimap on the right](../imgs/leaftext-v3.png)
 
 Leaftext draws [Markdown](01-features/01-rendering.md) the way GitHub does, with diagrams, math and highlighted code. It also reads [XML](01-features/01-rendering.md#xml), [JSON and YAML](01-features/01-rendering.md#data-files-json-and-yaml), [saved emails](01-features/01-rendering.md#email-eml), [Word, Excel and PowerPoint files](01-features/01-rendering.md#office-and-opendocument-files) and [EPUB books](01-features/01-rendering.md#epub-books).
 
