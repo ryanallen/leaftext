@@ -1,15 +1,15 @@
 # Your Grove in detail
 
-> Everything about the Grove, its areas and its seeds, one fact at a time
+> Experience points, levels and rewards
 
-This page holds the full behavior behind [Your Grove](../01-features/09-progress.md). Each section matches a section there.
+Your activity fills two progress bars. The first belongs to an individual skill. The second counts toward your next Grove level.
+
+[Your Grove guide](../01-features/09-progress.md) · [What it counts](#what-it-counts) · [Grow with seeds](#grow-with-seeds) · [Where it is kept](#where-it-is-kept) · [Turn it off](#turn-it-off)
 
 ## Overview
 
-- Leaftext keeps a quiet record of what you do and shows it as your **Grove**.
-- It has thirteen Growth areas, each leveled by its own kind of use, and one Grove level that everything fills.
-- XP is earned as you go. Each area levels on its own the moment its bar fills, and every point also goes into the Grove's bar.
-- The Grove level is the one thing you take. When its bar is full, it becomes a press you hold to grow a level, and that level hands you seeds.
+Each of the thirteen Growth areas levels up automatically when its bar fills. When the Grove bar fills, hold the button to advance and collect seeds.
+
 - None of it changes how a document reads, and nothing it counts leaves your computer.
 
 ## Open your Grove
@@ -20,7 +20,7 @@ Press it, and a large sheet rises from the bottom of the window. It shows your G
 
 Drag the sheet down, press the cross, press outside it or press Escape to put it away. The document stays open underneath.
 
-![The Grove sheet risen over a document: Your Grove with six seeds and the Keep a record switch on in its header, the Growth and Tree tabs under it drawn as the tabs over a document, Growth framed and open into the sheet and Tree a darker grain cell, Grove 2 with the line saying everything you do in Leaftext fills this one bar, and in place of the thin bar a wide green press reading Hold to grow to Grove 3 over the line saying the bar is full and that Grove 3 brings six seeds, then a year of days with the last few weeks shaded, the Growth areas in two columns one even gap apart, each at its own level with its own bar, and a column beside them holding Earned lately with a See all XP button on its heading and a Today block counting the words read today](../../imgs/grove-sheet-5-v2.png)
+![Growth shows your level, seeds and recent activity.](../../imgs/grove-sheet-5-v2.png)
 
 When the library pane is dragged narrow the Grove's words shorten and then go, and the leaf stays. When the pane is shut the Grove goes with it; open the pane to reach it again.
 
@@ -144,7 +144,7 @@ Tracing chooses nothing and spends nothing.
 
 ![The Grove Tree tab with the pointer on locked Lavender: the solid line from Woad and the line on to Iridescent skin stand out, every other line steps back, and small marks show where each traced line meets a circle](../../imgs/grove-tree-trace-v2.png)
 
-![The Grove Tree tab with the Margin mark card beside it: separate solid branches meet the circles, lighter dotted branches lead to the trunk, and breaks distinguish unrelated crossings; A title and Ribbon bookmark stand above the lowest band and the soil](../../imgs/grove-tree-v6.png)
+![The Tree shows which rewards unlock the Margin mark.](../../imgs/grove-tree-v6.png)
 
 Click a reward's circle, and it is drawn whole in the card beside the tree. The card shows its Growth area, its name, what it does, and everything you can do with it. Until you click one, the card shows the first reward from the soil up that you can grow.
 

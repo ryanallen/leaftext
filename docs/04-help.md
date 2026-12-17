@@ -1,24 +1,18 @@
 # Get help
 
-> Ask a person, and read what other people already asked
+> Get help with a file, an agent or the app
 
-Search the discussions for the exact error message. If you post a question, leave out private file names and account details.
+Search for the exact error message in [Leaftext Discussions](https://github.com/ryanallen/leaftext/discussions/categories/get-help). You can read answers without signing in.
 
 ## Where to ask
 
-Ask on **[Get help](https://github.com/ryanallen/leaftext/discussions/categories/get-help)**, the questions page of the project's Discussions. Anyone can read and search it, and posting needs a free GitHub account.
-
-In the app, press **Get help** on the last line of the start screen. It opens that page in your browser, and nothing is sent from the app.
+Choose **Get help** on the start screen to open Discussions in your browser. Sign in to GitHub to post a question.
 
 ## What to say
 
-| Say | Where to find it |
-| --- | --- |
-| The version you are running | The last line of the start screen, beside **Get help** |
-| Your platform | macOS or Windows, and which version |
-| The kind of file | Markdown, a web page, data, an email, an Office document or a book, and the smallest file that still shows the problem |
-
-Then say what you did, what you expected and what happened instead. A screenshot helps.
+1. Give your Windows or macOS version and the Leaftext version shown on the start screen.
+2. Describe what you did, what you expected and what happened.
+3. Include the file type and a short example that reproduces the problem.
 
 ## It may already be answered
 
@@ -35,7 +29,7 @@ Then say what you did, what you expected and what happened instead. A screenshot
 
 ## Good to know
 
-Paste only the few lines that show the problem, never a whole note. There is no private support channel, so everything is asked on the one public page. It is one person reading, and a clear question with a version and a small file is the most likely to get a reply.
+Discussions are public. Remove names, account details, private text and access keys from examples and screenshots before posting.
 
 ## Next
 

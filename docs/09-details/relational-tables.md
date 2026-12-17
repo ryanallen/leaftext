@@ -1,14 +1,15 @@
 # Relational tables in detail
 
-> Everything about tables as records, cards and boards, one fact at a time
+> Record keys, linked rows and views
 
-This page holds the full behavior behind [Relational tables](../01-features/08-relational-tables.md). Each section matches a section there.
+Start with a Markdown table. Use its first column to identify each record, then link to that record from another note.
+
+[Relational tables guide](../01-features/08-relational-tables.md) · [Views, sort and filter](#views-sort-and-filter) · [Relations](#relations) · [Linked rows](#show-a-row-in-another-note) · [Editing](#editing-a-relational-table)
 
 ## Overview
 
-- Put each row's key in the first column, and write a relation as a link to that row's key in another note. Leaftext then reads the table as linked records.
-- Leaftext calls this **RDB**: a [relational table](../GLOSSARY.md#relational-table) view over a Markdown table.
-- The table stays ordinary [GFM](../GLOSSARY.md#gfm), so it opens everywhere it did before.
+A [relational table](../GLOSSARY.md#relational-table) uses ordinary [GitHub Flavored Markdown](../GLOSSARY.md#gfm). Each row has a key. A link to that key connects two records.
+
 - Leaftext adds the view while you read, in the desktop app, on a published site and in an embedded document.
 - It never moves your records into a separate database, and never makes a companion file.
 

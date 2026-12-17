@@ -1,6 +1,12 @@
 # Install, updates and privacy
 
-> Installing, opening files, updates, settings, the journal and what stays on your machine
+> Check platform support and data storage
+
+Check the operating system, offline features and update options before installing.
+
+[Install](#install) · [Offline and help](#offline-and-help) · [Updates](#updates) · [Safety and platform](#safety-and-platform)
+
+[How to read the marks](../05-compare.md#the-chart) · A question mark means the feature is unconfirmed.
 
 ## Install
 

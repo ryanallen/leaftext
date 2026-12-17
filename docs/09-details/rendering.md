@@ -1,12 +1,14 @@
 # Rendering in detail
 
-> Everything about how Leaftext draws each kind of file, one fact at a time
+> How Leaftext opens each file type
 
-This page holds the full behavior behind [Rendering](../01-features/01-rendering.md). Each section matches a section there.
+Find your format to check which parts you can read, edit or export. The file extension usually determines which reader opens it.
+
+[Rendering guide](../01-features/01-rendering.md) · [Summary](#summary) · [Markdown](#markdown) · [Office files](#office-and-opendocument-files) · [File encodings](#file-encodings)
 
 ## Overview
 
-- Leaftext picks a reader from the file's ending. Where the name has no ending, as with `.gitignore`, `LICENSE` or `Procfile`, it reads the file's first words instead.
+- For files without an extension, such as `LICENSE` or `Procfile`, Leaftext checks the opening text.
 - A nameless file opening with a doctype or an `<html>` root is drawn as a page. One opening with an XML declaration goes through the XML reader.
 - One opening with a brace or bracket that parses as JSON goes through the data reader. Everything else is read as Markdown, as a `.gitignore` is today.
 - A file whose ending already names its format is never asked what it holds. A file you are typing in keeps the format it opened with.
@@ -559,7 +561,7 @@ A link inside a sentence stays a link.
 - Inline link: [the Leaftext repo](https://github.com/ryanallen/leaftext)
 - Reference link: [CommonMark][cm]
 - Relative link to a sibling page: [Navigation](../01-features/02-navigation.md)
-- In-page link back to the [top](#rendering)
+- In-page link back to the [top](#rendering-in-detail)
 - Bare URL autolink: https://github.com/ryanallen/leaftext
 - www autolink: www.example.com
 - Email autolink: hello@example.com

@@ -1,6 +1,12 @@
 # Export and the published site
 
-> PDFs, pictures, web pages and the site that reads through the app's own renderer
+> What can you share with someone else?
+
+Choose an export format for a single file or compare ways to publish a folder.
+
+[Export the page](#export-the-page) · [The published site](#the-published-site)
+
+[How to read the marks](../05-compare.md#the-chart) · A question mark means the feature is unconfirmed.
 
 ## Export the page
 

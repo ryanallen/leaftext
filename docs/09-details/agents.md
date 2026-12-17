@@ -1,17 +1,19 @@
 # Agents in detail
 
-> Everything about running AI agents in Leaftext, one fact at a time
+> Accounts, permissions and teamwork
 
-This page holds the full behavior behind [Your own AI agent in Leaftext](../01-features/10-agents.md). Each section matches a section there.
+Choose a folder and account for each conversation. Use the intercom for a handoff or Desktop Control to work in another window.
+
+[Agents guide](../01-features/10-agents.md) · [Accounts](#run-the-agent-in-a-console) · [Intercom](#agents-in-different-consoles-talk-to-each-other) · [Desktop Control](#desktop-control) · [Scheduled](#scheduled)
 
 ## Run the agent in a console
 
 ### Starting an agent
 
-- Open a [console in the library](../01-features/03-library.md#console) and type the agent's ordinary command. It uses its own model address, model choice and credentials.
-- Leaftext has no model address or key field, and never makes the model request itself. Set those in the agent's own configuration.
-- Or press **New** at the top of the icon rail. Each account is its own row: the agent's logo, then the name you gave it.
-- Drag a row up or down to order the agents; the order is kept across restarts. One press starts that account.
+- Press **New** and select an account, or open a [console in the library](../01-features/03-library.md#console) and enter the agent’s command.
+- Set the provider, model and credentials in the agent’s configuration. The agent sends requests to its provider.
+- Drag accounts into the order you want. Leaftext remembers that order.
+
 - Leaftext lets your terminal run its own startup files, then starts the agent in a new console in the folder named under **New page**.
 - **Starts in** names that folder: the library's own when the **+** opens. Press it to start somewhere else without moving the library.
 - **+ New** in the [vault picker](library.md#the-vault-picker) opens the same menu with no **Starts in**, because it starts everything in the folder shown there.
@@ -513,7 +515,7 @@ One agent asks another to fix duplicate pins on a map. The second agent reports 
 
 - **Board**, the first row of the Conversations list, above your wisp, lays your work out beside the list.
 - Each lane is a column, each card a row of a Markdown table, and under each card every chat working it.
-- Any table with a column of choices is a board, such as tickets by stage or a reading list by status. So is anything [kept as a board in its frontmatter](../01-features/08-relational-tables.md#a-board-that-stays-a-board).
+- Any table with a column of choices is a board, such as tickets by stage or a reading list by status. So is anything [kept as a board in its frontmatter](relational-tables.md#a-board-that-stays-a-board).
 - The row carries the board's card count and stays lit while the board stands.
 - The first press, with no board kept, opens **Pick a board** in the place itself, never a file window.
 - Pick a board says what a board is in one sentence, then offers **Your boards**, **New board** and **Open a file as a board…**.
@@ -543,7 +545,7 @@ One agent asks another to fix duplicate pins on a map. The second agent reports 
 - The columns are the note's `board-columns`, each with its stage mark, name and count.
 - Each column is full height, its cards scrolling inside it, forty at a time and then **Show 40 more**. An empty column reads `None`.
 - Columns keep their width, and the board scrolls sideways, its edge faded where more stand past it.
-- A card is [the note's card](../01-features/08-relational-tables.md#what-a-card-says): its title, a red pill for a bug, its rank, track, chat count and age, and what it waits on.
+- A card is [the note's card](relational-tables.md#what-a-card-says): its title, a red pill for a bug, its rank, track, chat count and age, and what it waits on.
 - A card is edged amber while a chat on it needs you, or while it waits on another card.
 - Under it is one line per chat working it, newest first: its dot, agent, title, state and age, the unread mark, and the lines its turns changed.
 - A working chat's line carries **Stop**.

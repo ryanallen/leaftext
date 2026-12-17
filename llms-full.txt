@@ -10,77 +10,77 @@
 ## Rendering
 - Page: https://leaftext.com/docs/01-features/01-rendering.html
 - Markdown: https://leaftext.com/docs/01-features/01-rendering.md
-- Summary: Open a file and Leaftext draws it as a clean page in your theme. Markdown reads the way GitHub draws it, and data files, email, Office documents and books get pages of their own.
+- Summary: Open a file to see its contents in your theme. Choose a format below to see how Leaftext displays it and which parts you can edit.
 
 ## Navigation
 - Page: https://leaftext.com/docs/01-features/02-navigation.html
 - Markdown: https://leaftext.com/docs/01-features/02-navigation.md
-- Summary: Keep many documents open, move back and forth between them, and find your way around a long one. Leaftext remembers where you were in every tab.
+- Summary: Open a second file to give it a tab of its own. Each tab remembers your reading position and the links you followed.
 
 ## Library
 - Page: https://leaftext.com/docs/01-features/03-library.html
 - Markdown: https://leaftext.com/docs/01-features/03-library.md
-- Summary: Point Leaftext at a folder, and it becomes a vault: a file tree to browse, text to search, and a map of how its documents link. Opening a vault adds no files to your folder.
+- Summary: Add a folder to your library to search its contents and follow links between notes. Leaftext calls that folder a vault. Your files stay where they are.
 
 ## Minimap
 - Page: https://leaftext.com/docs/01-features/04-minimap.html
 - Markdown: https://leaftext.com/docs/01-features/04-minimap.md
-- Summary: A tiny copy of your document runs down the right edge, real text rather than bars, with a box showing what is on screen. Click to jump, drag the box to scroll, or turn the wheel over it.
+- Summary: The strip on the right shows a small copy of your page. The box marks the part you can see.
 
 ## Settings
 - Page: https://leaftext.com/docs/01-features/05-settings.html
 - Markdown: https://leaftext.com/docs/01-features/05-settings.md
-- Summary: Use the palette in the library pane to change themes. To adjust the graph, open the toolbar in the graph itself.
+- Summary: Adjust each feature where you use it. For example, open the graph to change its size or use the palette to change the theme.
 
 ## Themes
 - Page: https://leaftext.com/docs/01-features/06-themes.html
 - Markdown: https://leaftext.com/docs/01-features/06-themes.md
-- Summary: Every theme changes the whole window: the page, the controls, code, diagrams and the minimap. Each family carries its own fonts, so it reads as a different book, not just a different color.
+- Summary: Open the palette to try a theme in light or dark mode. Your choice applies to the page, controls, code and diagrams.
 
 ## Editing
 - Page: https://leaftext.com/docs/01-features/07-editing.html
 - Markdown: https://leaftext.com/docs/01-features/07-editing.md
-- Summary: Click a sentence to edit it on the page. Switch to Source to edit the underlying text. Both views show the same changes. Press Save to write them to the file.
+- Summary: Click a sentence to edit it. Switch to Source to see the same change in the underlying text. Press Save to write the file.
 
 ## Relational tables
 - Page: https://leaftext.com/docs/01-features/08-relational-tables.html
 - Markdown: https://leaftext.com/docs/01-features/08-relational-tables.md
-- Summary: Put each row's name in the first column, and Leaftext can show the table as records. Lay it out as cards, sort and filter it, and link rows across notes. The table stays plain Markdown, so it opens...
+- Summary: Give each row a unique name in the first column. You can then link to a record from another note or view the same rows as cards.
 
 ## Your Grove
 - Page: https://leaftext.com/docs/01-features/09-progress.html
 - Markdown: https://leaftext.com/docs/01-features/09-progress.md
-- Summary: Leaftext keeps a quiet record of what you do and shows it as your Grove. Reading, writing, searching and the rest each grow their own area, and everything fills one Grove level. Each level brings s...
+- Summary: Reading, writing and searching earn experience points in the desktop app. Your Grove keeps the counts on this computer. You can turn tracking off.
 
 ## Your own AI agent in Leaftext
 - Page: https://leaftext.com/docs/01-features/10-agents.html
 - Markdown: https://leaftext.com/docs/01-features/10-agents.md
-- Summary: Open Claude Code and Codex in separate consoles. Ask Claude to hand a bug to Codex over the intercom, then run the tests when Codex replies. Each agent uses its own account and model.
+- Summary: Choose New and select an agent. Open a second agent to work alongside it. Each runs in its own console with its own account.
 
 ## Meet Leaftext
 - Page: https://leaftext.com/docs/01-introduction.html
 - Markdown: https://leaftext.com/docs/01-introduction.md
-- Summary: Open two agents in Leaftext. Ask one to find out why importing a trail twice adds duplicate pins. It can send the bug to the other agent over the intercom, wait for the fix and run the import again.
+- Summary: Open a document in Leaftext and start a conversation beside it. You can ask about a passage, edit the text yourself or send part of the job to another agent.
 
 ## Installation
 - Page: https://leaftext.com/docs/02-installation.html
 - Markdown: https://leaftext.com/docs/02-installation.md
-- Summary: Choose the installer for your computer. If Windows or macOS shows a warning the first time you open Leaftext, follow the steps for your system below.
+- Summary: Jump to Windows, Mac or updates.
 
 ## Quickstart
 - Page: https://leaftext.com/docs/03-quickstart.html
 - Markdown: https://leaftext.com/docs/03-quickstart.md
-- Summary: Start with a file you already have. To work with an agent, press New and pick an agent.
+- Summary: Use an existing Markdown note or try the sample. If you need the app, install Leaftext first.
 
 ## Get help
 - Page: https://leaftext.com/docs/04-help.html
 - Markdown: https://leaftext.com/docs/04-help.md
-- Summary: Search the discussions for the exact error message. If you post a question, leave out private file names and account details.
+- Summary: Search for the exact error message in Leaftext Discussions. You can read answers without signing in.
 
 ## Compare agent apps
 - Page: https://leaftext.com/docs/05-agent-apps.html
 - Markdown: https://leaftext.com/docs/05-agent-apps.md
-- Summary: Each mark links to a product guide. A check means the product offers the feature, including through a built-in cloud or team mode. A cross means the standard product lacks it. Plans and supported o...
+- Summary: In Leaftext, Claude Code can ask Codex to fix a bug and Antigravity to review the change. The table shows who can exchange messages in each app and when you need a plugin.
 
 ## How it compares
 - Page: https://leaftext.com/docs/05-compare.html
@@ -90,124 +90,124 @@
 ## Agents and the harness
 - Page: https://leaftext.com/docs/06-comparison-chart/00-agents-and-the-harness.html
 - Markdown: https://leaftext.com/docs/06-comparison-chart/00-agents-and-the-harness.md
-- Summary: [c-seen]: ../05-compare.mdcalibre [l-agent-canvas]: ../01-features/10-agents.mddesign-on-a-canvas-with-comments [l-agent-chat]: ../01-features/10-agents.mdthe-conversation-as-a-chat [l-agent-circle...
+- Summary: This table compares document tools. For Claude Desktop, Codex, Pi and other agents, use the agent app comparison.
 
 ## Files and formats
 - Page: https://leaftext.com/docs/06-comparison-chart/01-files-and-formats.html
 - Markdown: https://leaftext.com/docs/06-comparison-chart/01-files-and-formats.md
-- Summary: [l-rendering]: ../01-features/01-rendering.md [l-summary]: ../01-features/01-rendering.mdsummary [l-md]: ../01-features/01-rendering.mdmarkdown [l-html]: ../01-features/01-rendering.mdhtml-files [l...
+- Summary: Start with the file you have. Check the rows for individual formats before relying on conversion.
 
 ## Markdown and diagrams
 - Page: https://leaftext.com/docs/06-comparison-chart/02-markdown-and-diagrams.html
 - Markdown: https://leaftext.com/docs/06-comparison-chart/02-markdown-and-diagrams.md
-- Summary: [l-md]: ../01-features/01-rendering.mdmarkdown [l-headings]: ../01-features/01-rendering.mdheadings [l-text]: ../01-features/01-rendering.mdtext-formatting [l-lists]: ../01-features/01-rendering.md...
+- Summary: Check whether a table, equation or diagram will still display correctly when you move a note.
 
 ## Reading and moving around
 - Page: https://leaftext.com/docs/06-comparison-chart/03-reading-and-moving-around.html
 - Markdown: https://leaftext.com/docs/06-comparison-chart/03-reading-and-moving-around.md
-- Summary: [l-home-address]: ../01-features/02-navigation.mdweb-tabs
+- Summary: Look up a shortcut or compare how each reader handles tabs, links and long pages.
 
 ## Writing and editing
 - Page: https://leaftext.com/docs/06-comparison-chart/04-writing-and-editing.html
 - Markdown: https://leaftext.com/docs/06-comparison-chart/04-writing-and-editing.md
-- Summary: [l-new]: ../01-features/07-editing.mdnew-document [l-inline]: ../01-features/07-editing.mdinline-editing-the-reading-view [l-rename]: ../01-features/07-editing.mdrenaming-from-the-heading [l-email]...
+- Summary: Compare editing a formatted page with changing its source. The saving section covers what happens to the original file.
 
 ## Library, search and sync
 - Page: https://leaftext.com/docs/06-comparison-chart/05-library-search-and-sync.html
 - Markdown: https://leaftext.com/docs/06-comparison-chart/05-library-search-and-sync.md
-- Summary: [l-vaults]: ../01-features/03-library.mdvaults [l-books-online]: ../01-features/03-library.mdbooks-online [l-first-bubble]: ../01-features/03-library.mdthe-bubble-on-your-first-launch [l-first-vaul...
+- Summary: Check how each app searches files, follows links and keeps folders up to date.
 
 ## Look and feel
 - Page: https://leaftext.com/docs/06-comparison-chart/06-look-and-feel.html
 - Markdown: https://leaftext.com/docs/06-comparison-chart/06-look-and-feel.md
-- Summary: [l-families]: ../01-features/06-themes.mdfamilies [l-earned]: ../01-features/06-themes.mdearned-families [l-previews]: ../01-features/06-themes.mdpreviews [l-see-all]: ../01-features/06-themes.mdse...
+- Summary: Compare type, layout and motion. Preview Leaftext’s theme gallery to see the differences.
 
 ## Progress
 - Page: https://leaftext.com/docs/06-comparison-chart/07-progress.html
 - Markdown: https://leaftext.com/docs/06-comparison-chart/07-progress.md
-- Summary: [l-open]: ../01-features/09-progress.mdopen-your-grove [l-counts]: ../01-features/09-progress.mdwhat-it-counts [l-xp]: ../01-features/09-progress.mdsee-xp-as-it-lands [l-grow]: ../01-features/09-pr...
+- Summary: Use this table to compare reading history and rewards. In Leaftext you can turn off activity tracking.
 
 ## Install, updates and privacy
 - Page: https://leaftext.com/docs/06-comparison-chart/08-install-updates-and-privacy.html
 - Markdown: https://leaftext.com/docs/06-comparison-chart/08-install-updates-and-privacy.md
-- Summary: [l-install]: ../02-installation.mdinstall [l-admin]: ../02-installation.mddoes-it-need-administrator-rights [l-where]: ../02-installation.mdwhere-it-goes [l-uninstall]: ../02-installation.mduninsta...
+- Summary: Check the operating system, offline features and update options before installing.
 
 ## Export and the published site
 - Page: https://leaftext.com/docs/06-comparison-chart/09-export-and-the-published-site.html
 - Markdown: https://leaftext.com/docs/06-comparison-chart/09-export-and-the-published-site.md
-- Summary: [l-export]: ../01-features/02-navigation.mdexport-the-page [l-folder]: ../01-features/03-library.mdfolders-and-the-space-around-them [l-launch]: ../02-installation.mdlaunch [l-images]: ../01-featur...
+- Summary: Choose an export format for a single file or compare ways to publish a folder.
 
 ## Coming
 - Page: https://leaftext.com/docs/06-comparison-chart/10-coming.html
 - Markdown: https://leaftext.com/docs/06-comparison-chart/10-coming.md
-- Summary: [l-roadmap]: ../05-compare.mdon-our-roadmap [l-mcp]: ../05-compare.mdoutside-tools-through-mcp [l-agent]: ../05-compare.mdyour-own-ai-agent-in-the-open-document [o-edit]: https://obsidian.md/help/e...
+- Summary: These entries describe plans. For features you can use today, see the comparison index.
 
 ## Privacy
 - Page: https://leaftext.com/docs/07-privacy.html
 - Markdown: https://leaftext.com/docs/07-privacy.md
-- Summary: Opening a document, sending a message to an agent and syncing a folder involve different services. Here’s what each one uses.
+- Summary: You can read and edit local documents offline. When you ask an agent for help, the text and files it uses may reach its provider.
 
 ## Glossary for Le Morte d'Arthur
 - Page: https://leaftext.com/docs/08-examples/le-morte-darthur/GLOSSARY.html
 - Markdown: https://leaftext.com/docs/08-examples/le-morte-darthur/GLOSSARY.md
-- Summary: The terms below occur in the Standard Ebooks edition of Sir Thomas Malory's Le Morte d'Arthur beside this page. They explain the old words, the names and the places that can stop a first-time reade...
+- Summary: Look up a character, place or unfamiliar word in the book. Character entries introduce people as they first appear, without revealing what happens next.
 
 ## Agents in detail
 - Page: https://leaftext.com/docs/09-details/agents.html
 - Markdown: https://leaftext.com/docs/09-details/agents.md
-- Summary: This page holds the full behavior behind Your own AI agent in Leaftext. Each section matches a section there.
+- Summary: Choose a folder and account for each conversation. Use the intercom for a handoff or Desktop Control to work in another window.
 
 ## Editing in detail
 - Page: https://leaftext.com/docs/09-details/editing.html
 - Markdown: https://leaftext.com/docs/09-details/editing.md
-- Summary: This page holds the full behavior behind Editing. Each section matches a section there.
+- Summary: The page and the source show the same document. Check the format before you edit a field, diagram or table.
 
 ## Library in detail
 - Page: https://leaftext.com/docs/09-details/library.html
 - Markdown: https://leaftext.com/docs/09-details/library.md
-- Summary: This page holds the full behavior behind Library. Each section matches a section there.
+- Summary: A vault points to a folder you already have. Search across it, organize tasks by date or sync changes to GitHub.
 
 ## Minimap in detail
 - Page: https://leaftext.com/docs/09-details/minimap.html
 - Markdown: https://leaftext.com/docs/09-details/minimap.md
-- Summary: This page holds the full behavior behind Minimap. Each section matches a section there.
+- Summary: Use the position box to move through a document. The ribbon remembers how far you read.
 
 ## Navigation in detail
 - Page: https://leaftext.com/docs/09-details/navigation.html
 - Markdown: https://leaftext.com/docs/09-details/navigation.md
-- Summary: This page holds the full behavior behind Navigation. Each section matches a section there.
+- Summary: Each tab remembers the files you opened and the places you visited within them. Use the outline to jump or Back to return.
 
 ## Your Grove in detail
 - Page: https://leaftext.com/docs/09-details/progress.html
 - Markdown: https://leaftext.com/docs/09-details/progress.md
-- Summary: This page holds the full behavior behind Your Grove. Each section matches a section there.
+- Summary: Your activity fills two progress bars. The first belongs to an individual skill. The second counts toward your next Grove level.
 
 ## Relational tables in detail
 - Page: https://leaftext.com/docs/09-details/relational-tables.html
 - Markdown: https://leaftext.com/docs/09-details/relational-tables.md
-- Summary: This page holds the full behavior behind Relational tables. Each section matches a section there.
+- Summary: Start with a Markdown table. Use its first column to identify each record, then link to that record from another note.
 
 ## Rendering in detail
 - Page: https://leaftext.com/docs/09-details/rendering.html
 - Markdown: https://leaftext.com/docs/09-details/rendering.md
-- Summary: This page holds the full behavior behind Rendering. Each section matches a section there.
+- Summary: Find your format to check which parts you can read, edit or export. The file extension usually determines which reader opens it.
 
 ## Settings in detail
 - Page: https://leaftext.com/docs/09-details/settings.html
 - Markdown: https://leaftext.com/docs/09-details/settings.md
-- Summary: This page holds the full behavior behind Settings. Each section matches a section there.
+- Summary: Leaftext saves a preference as soon as you change it. Look up the file that holds it before you move settings between computers.
 
 ## Themes in detail
 - Page: https://leaftext.com/docs/09-details/themes.html
 - Markdown: https://leaftext.com/docs/09-details/themes.md
-- Summary: This page holds the full behavior behind Themes. Each section matches a section there.
+- Summary: Preview a family in light and dark mode. The same colors carry through your notes, source code and diagrams.
 
 ## Glossary
 - Page: https://leaftext.com/docs/GLOSSARY.html
 - Markdown: https://leaftext.com/docs/GLOSSARY.md
-- Summary: Click a linked term to open its definition in a bottom sheet. To link a term yourself, use minimap in this folder or minimap one folder down.
+- Summary: Select an underlined term in a guide to open its definition. To make a glossary for your own notes, see how to write one.
 
 ## Leaftext documentation
 - Page: https://leaftext.com/docs/README.html
 - Markdown: https://leaftext.com/docs/README.md
-- Summary: To start an agent, press New and pick Claude Code, Codex or Antigravity. Connect two agents over the intercom or open your first file.
+- Summary: Start with installation or open your first file. If you already have an agent account, choose New to start a conversation.

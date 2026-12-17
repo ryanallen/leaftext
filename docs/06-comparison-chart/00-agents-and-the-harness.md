@@ -1,6 +1,10 @@
 # Agents and the harness
 
-> AI agents in consoles, working as a team, your own bot, and the tools they reach
+> How document apps work with agents
+
+This table compares document tools. For Claude Desktop, Codex, Pi and other agents, use the [agent app comparison](../05-agent-apps.md).
+
+[How to read the marks](../05-compare.md#the-chart) · A question mark means the feature is unconfirmed.
 
 ## Built for agents
 

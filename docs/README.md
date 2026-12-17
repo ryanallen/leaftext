@@ -1,66 +1,40 @@
 # Leaftext documentation
 
-> Start an agent, open a file or find a specific control
+> A guide to working with agents and files
 
-To start an agent, press **New** and pick Claude Code, Codex or Antigravity. [Connect two agents over the intercom](01-features/10-agents.md#agents-in-different-consoles-talk-to-each-other) or [open your first file](03-quickstart.md).
+Start with [installation](02-installation.md#install) or [open your first file](03-quickstart.md). If you already have an agent account, choose **New** to start a conversation.
 
 ## Start here
 
-| Page | What it covers |
-| --- | --- |
-| [Introduction](01-introduction.md) | What Leaftext is and what it can do |
-| [Installation](02-installation.md) | Install it on Windows or macOS |
-| [Quickstart](03-quickstart.md) | Open a file, read it, edit it and come back to it |
-| [Get help](04-help.md) | Where to ask a question |
-| [Privacy](07-privacy.md) | What stays on your computer, and what does not |
-| [How it compares](05-compare.md) | Compare agent apps, then compare readers and editors |
-| [Le Morte d'Arthur](08-examples/le-morte-darthur/le-morte-darthur.epub) | A whole book to open and read, with [its glossary](08-examples/le-morte-darthur/GLOSSARY.md) |
+- [Meet Leaftext](01-introduction.md) — See how two agents can work on one problem.
+- [Work with agents](01-features/10-agents.md) — Start a chat, share a passage or connect a team.
+- [Compare apps](05-compare.md) — Check [agent features](05-agent-apps.md), file support and editing tools.
+- [Get help](04-help.md) — Find an answer or report a problem.
+- [Privacy](07-privacy.md) — Check which services receive your data.
 
 ## What you can do
 
-| Page | What it covers |
-| --- | --- |
-| [Your own AI agent](01-features/10-agents.md) | Run Claude Code, Codex or Antigravity beside your files |
-| [Rendering](01-features/01-rendering.md) | Every kind of file Leaftext draws as a page |
-| [Editing](01-features/07-editing.md) | Write straight into the page, or in its source |
-| [Navigation](01-features/02-navigation.md) | Tabs, history, shortcuts and finding your place |
-| [Library](01-features/03-library.md) | Your folders, search, filters and the link graph |
-| [Minimap](01-features/04-minimap.md) | The whole page drawn small down the side |
-| [Relational tables](01-features/08-relational-tables.md) | Turn a Markdown table into cards or a board |
-| [Themes](01-features/06-themes.md) | Twenty-four color families, light and dark |
-| [Settings](01-features/05-settings.md) | Every preference, updates and where files are kept |
-| [Your Grove](01-features/09-progress.md) | A record of your reading that grows as you use the app |
+| Task | Guide | Reference |
+| --- | --- | --- |
+| Give a task to another agent | [Intercom](01-features/10-agents.md#agents-in-different-consoles-talk-to-each-other) | [Agents](09-details/agents.md) |
+| Open a book, spreadsheet or note | [File formats](01-features/01-rendering.md) | [Rendering](09-details/rendering.md) |
+| Change a paragraph and save | [Edit a file](01-features/07-editing.md) | [Editing](09-details/editing.md) |
+| Find a passage or reopen a tab | [Move around](01-features/02-navigation.md) | [Navigation](09-details/navigation.md) |
+| Search a folder of notes | [Add a vault](01-features/03-library.md) | [Library](09-details/library.md) |
+| Jump to a page or slide | [Use the minimap](01-features/04-minimap.md) | [Minimap](09-details/minimap.md) |
+| Turn rows into a board | [Organize records](01-features/08-relational-tables.md) | [Tables](09-details/relational-tables.md) |
+| Change colors or type | [Pick a theme](01-features/06-themes.md) | [Themes](09-details/themes.md) |
+| Set up reading and voice options | [Preferences](01-features/05-settings.md) | [Settings](09-details/settings.md) |
+| Track reading progress | [Visit your Grove](01-features/09-progress.md) | [Progress](09-details/progress.md) |
 
 ## Every detail
 
-Each page above links to a details page holding its full behavior, every edge case and limit included.
-
-| Page | Details of |
-| --- | --- |
-| [Agents in detail](09-details/agents.md) | [Your own AI agent](01-features/10-agents.md) |
-| [Rendering in detail](09-details/rendering.md) | [Rendering](01-features/01-rendering.md) |
-| [Editing in detail](09-details/editing.md) | [Editing](01-features/07-editing.md) |
-| [Navigation in detail](09-details/navigation.md) | [Navigation](01-features/02-navigation.md) |
-| [Library in detail](09-details/library.md) | [Library](01-features/03-library.md) |
-| [Minimap in detail](09-details/minimap.md) | [Minimap](01-features/04-minimap.md) |
-| [Relational tables in detail](09-details/relational-tables.md) | [Relational tables](01-features/08-relational-tables.md) |
-| [Themes in detail](09-details/themes.md) | [Themes](01-features/06-themes.md) |
-| [Settings in detail](09-details/settings.md) | [Settings](01-features/05-settings.md) and [Installation](02-installation.md) |
-| [Your Grove in detail](09-details/progress.md) | [Your Grove](01-features/09-progress.md) |
+The reference column covers shortcuts, defaults and limits. Use the [glossary](GLOSSARY.md) to look up a term.
 
 ## Shared reference
 
-The [glossary](GLOSSARY.md) names every part of Leaftext. Any of its words on these pages opens its entry in a sheet over the page you are reading.
+Try the [example book](08-examples/le-morte-darthur/le-morte-darthur.epub) with its [glossary of names and old words](08-examples/le-morte-darthur/GLOSSARY.md). Select an underlined word to read its meaning without leaving the chapter.
 
 ## How this folder ships
 
-These pages are plain Markdown. leaftext.com draws them with the app itself, so every page on the site is Leaftext's own page.
-
-Every page a visitor reaches from the front page is written to one standard: a tagline, a short lead and short paragraphs.
-
-| File | Role |
-| --- | --- |
-| `index.html` | Sends an old `#/features/editing` link on to the page it meant |
-| `render-docs-check.mjs` | Draws every page here through the app's renderer and fails on an error. It needs `just build-web` first |
-
-A number at the front of a file name orders it in the library pane. An old link without the numbers still lands on the right page.
+Leaftext displays these Markdown guides with the same reader you use on your computer. You can [publish a folder of your own](01-features/03-library.md#folders-and-the-space-around-them).

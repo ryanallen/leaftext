@@ -1,17 +1,16 @@
 # Editing in detail
 
-> Everything about writing in Leaftext, one fact at a time
+> How Leaftext applies and saves edits
 
-This page holds the full behavior behind [Editing](../01-features/07-editing.md). Each section matches a section there.
+The page and the source show the same document. Check the format before you edit a field, diagram or table.
+
+[Editing guide](../01-features/07-editing.md) · [Writing in the page](#writing-in-the-page) · [Working in the source](#working-in-the-source) · [Saving](#saving) · [Formats](#formats)
 
 ## Overview
 
 ![The same document twice: on the left the rendered page mid-edit with a caret in a paragraph and the green Save button showing, on the right the same file in the code view as raw Markdown](../../imgs/editing.png)
 
-- Leaftext is reading-first, but also editable. Click into a sentence and type, or tick a checkbox, and the change is written back into the source at that spot.
-- When you would rather work in raw text, the **code view** swaps the page for the file's source, for every format the app opens.
-- Both paths share one source of truth and one green **Save** button.
-- There is no autosave for text edits; nothing touches your file until you say so. The one exception is ticking a checkbox, which saves on the spot.
+Text edits stay in memory until you press **Save**. Ticking a task checkbox saves that change immediately. Switch to Source to inspect the text behind an edit.
 
 ## Summary
 

@@ -1,45 +1,20 @@
 # Quickstart
 
-> Open a file, read it, edit it and come back to it, in five minutes
+> Open a note, change a line and find it again
 
-Start with a file you already have. To work with an agent, press **New** and [pick an agent](01-features/10-agents.md#run-the-agent-in-a-console).
-
-> [!NOTE]
-> Not installed yet? [Install it first](02-installation.md#install). On a Mac, [let it through once](02-installation.md#mac-blocks-the-first-launch) the first time it opens.
+Use an existing Markdown note or [try the sample](#try-it-on-this-file). If you need the app, [install Leaftext](02-installation.md#install) first.
 
 ## The five minutes
 
-1. Press `Ctrl+O` on Windows or `Cmd+O` on macOS.
-2. Pick a file: a note, a web page, a data file, an email, an Office document or a book. [Rendering](01-features/01-rendering.md) lists every kind.
-3. Scroll the document, and use the [minimap](#jump) on the right to jump.
-4. Open another file to create a [new tab](#a-second-tab).
-5. Click into a sentence and [type](#4-edit-a-line).
-
-```mermaid
-flowchart LR
-    A[Launch Leaftext] --> B[Open a .md, .xml, .json, .yaml, .eml or .docx file]
-    B --> C[Read in main pane]
-    C --> D[Jump with minimap]
-    C --> E[Open another file]
-    E --> F[New tab]
-    F --> G[Back / Forward keeps history per tab]
-```
+[Open a note](#1-open-a-file), [find a section](#jump), then [edit and save](#4-edit-a-line). To try the same task with an agent, choose **New** and [start a chat](01-features/10-agents.md#run-the-agent-in-a-console).
 
 ## 1. Open a file
 
+Press `Ctrl+O` on Windows or `Cmd+O` on Mac. Choose a note or drag it into the window.
+
 ![The Leaftext home screen with a dotted leaf above the heading, the Choose file, New document and Add your notes folder buttons, and an empty recent files area below](../imgs/dotted-leaf-app-round4-rest-v2.png)
 
-| Method | How |
-| --- | --- |
-| Keyboard | `Ctrl+O` / `Cmd+O` |
-| Drag and drop | Drop any file Leaftext reads onto the window |
-| Recent files | Click a file on the no-file home screen |
-| Command line / Open with | Launch Leaftext with a file path, or double-click an [associated file](02-installation.md#file-associations) |
-| Start a blank one | **New** at the top of the icon rail, or **New document** on the home screen — see [Editing](01-features/07-editing.md#new-document). To make it in a folder you can see instead, right-click that folder in the library and pick [**New file**](01-features/03-library.md#folders-and-the-space-around-them) |
-| Point it at a folder | **Add your notes folder** on the home screen, until you have a [vault](01-features/03-library.md#your-first-vault) |
-
-> [!TIP]
-> Recent files keeps the last 50 files you opened, so reopening one is usually a single click. Keep the ones you come back to as [favorites](01-features/02-navigation.md#favorites).
+The home screen lists [recent files](01-features/02-navigation.md#recent-files). Mark a file as a [favorite](01-features/02-navigation.md#favorites) to keep it nearby.
 
 ## 2. Know what you are looking at
 
@@ -47,33 +22,22 @@ flowchart LR
 
 ### The app bar, across the top
 
-| Area | What it does |
+| Control | What it does |
 | --- | --- |
-| Leaf mark | Returns to the home screen |
-| Library button | Opens and closes the [library pane](01-features/03-library.md) |
-| Back / Forward | Moves through document and scroll history |
-| Vault picker | Names the vault and folder of whatever is in front, in the middle of the bar, and opens the [browse sheet](01-features/03-library.md#the-vault-picker) |
-| Tab bar | Keeps multiple documents open, on the page under the bar; a [new document](01-features/07-editing.md#new-document) starts from **New** at the top of the icon rail |
-| Page header: Open, Export | Names where the document in front sits, under the tabs, then opens a file and [writes the page you are reading as a PDF, a picture, a web page with or without a separate assets folder, a Markdown note with its pictures beside it or an EPUB book](01-features/02-navigation.md#export-the-page). A folder's menu can [export the folder as a site](01-features/03-library.md#folders-and-the-space-around-them). There is no Settings button — every control stands where it applies, so [preferences](01-features/05-settings.md) are wherever they are used, and the [theme](01-features/06-themes.md#choose) picker is a row of More on the floating bar |
+| Leaf | Return to the home screen |
+| Library | Show folders or an outline |
+| Back and Forward | Retrace your steps |
+| Vault picker | [Browse your folders](01-features/03-library.md#the-vault-picker) |
+| Tabs | Switch between open documents |
+| Page header: Open, Export | Open a file or [export a copy](01-features/02-navigation.md#export-the-page) |
 
 ### The page itself
 
-| Area | What it does |
-| --- | --- |
-| Main reader | Shows the rendered Markdown, [XML](01-features/01-rendering.md#xml), [JSON/YAML](01-features/01-rendering.md#data-files-json-and-yaml), or [email](01-features/01-rendering.md#email-eml) |
-| Outline | The document's headings in the library pane, sized by level and labeled with how many there are, for jumping to a section |
-| Minimap | Shows the whole document and your current viewport |
-| Pager | Previous / Next at the foot, where a folder is joined by `README.md` files |
+The outline on the left lists headings. The minimap on the right shows your position in the file.
 
 ### The floating toolbar, over the foot of the page
 
-| Control | What it does |
-| --- | --- |
-| Reading / Code / Graph | The three ways of looking at the open document; the one you are in is filled in the accent color |
-| Padlock | Unlocks the view you are in so you can [type into it](01-features/07-editing.md#the-padlock) — the page and the source have one each |
-| Speed reader | Dims the prose and marks each word's start — see [Speed Reader](01-features/05-settings.md#speed-reader) |
-| Typing help | The wand beside the code view: suggestions drawn from your own notes — see [Typing help](01-features/07-editing.md#typing-help) |
-| Undo / Save | Appear only when there is something to undo or [save](01-features/07-editing.md#save) |
+Use Read for the formatted page, Source for the underlying text and Graph for links between notes. If editing is locked, [unlock the view](01-features/07-editing.md#the-padlock) first.
 
 ## 3. Move around
 
@@ -91,32 +55,14 @@ Click a heading in the [outline](01-features/02-navigation.md#outline), or click
 
 ### Shortcuts worth knowing
 
-| Action | Windows | macOS |
+| Action | Windows | Mac |
 | --- | --- | --- |
-| Open a file | `Ctrl+O` | `Cmd+O` |
-| [A new window](01-features/02-navigation.md#tabs) | `Ctrl+N` | `Cmd+N` |
+| Open | `Ctrl+O` | `Cmd+O` |
+| Save | `Ctrl+S` | `Cmd+S` |
+| Undo | `Ctrl+Z` | `Cmd+Z` |
 | Close tab | `Ctrl+W` | `Cmd+W` |
-| Quit, keeping your tabs and unsaved edits for next time | `Ctrl+Q` | `Cmd+Q` |
-| Next / previous tab | `Ctrl+Tab` / `Ctrl+Shift+Tab` | `Ctrl+Tab` / `Ctrl+Shift+Tab` |
-| [Two documents side by side](01-features/02-navigation.md#two-documents-side-by-side), or bring back the page closed last | `Ctrl+\` | `Cmd+\` |
-| Back | `Alt+Left` | `Cmd+Left` |
-| Forward | `Alt+Right` | `Cmd+Right` |
-| [Full screen](01-features/06-themes.md#windows) | `F11` | Green dot at the top left |
-| Save ([unsaved edits](01-features/07-editing.md#save), your own typing included) | `Ctrl+S` | `Cmd+S` |
-| [Undo](01-features/07-editing.md#undo) — a word of your typing, then the last edit | `Ctrl+Z` | `Cmd+Z` |
-| [Redo](01-features/07-editing.md#undo) a word of typing, or a whole edit, you took back | `Ctrl+Y` or `Ctrl+Shift+Z` | `Cmd+Shift+Z` |
-| [Bold](01-features/07-editing.md#the-format-bar) the highlighted words | `Ctrl+B` | `Cmd+B` |
-| [Italic](01-features/07-editing.md#the-format-bar) the highlighted words | `Ctrl+I` | `Cmd+I` |
-| [Link](01-features/07-editing.md#the-format-bar) the highlighted words | `Ctrl+K` | `Cmd+K` |
-| Select the page — or [the block, its section, the page](01-features/07-editing.md#deleting) with the caret in one | `Ctrl+A` | `Cmd+A` |
-| Copy the words highlighted in the document | `Ctrl+C` | `Cmd+C` |
-| [Open a link in a new page](01-features/02-navigation.md#opening-a-link-in-a-new-page) | `Ctrl`+click | `Cmd`+click |
-| [Find](01-features/02-navigation.md#find-in-this-document) in this document | `Ctrl+F` | `Cmd+F` |
-| [Find and replace](01-features/02-navigation.md#find-in-this-document) | `Ctrl+H` | `Cmd+H` |
-| [Put a cursor on every match](01-features/02-navigation.md#find-in-this-document), from the find field | `Alt+Enter` | `Alt+Enter` |
-| [Add a cursor where you click](01-features/02-navigation.md#find-in-this-document) | `Ctrl`+click | `Cmd`+click |
 
-Mouse side buttons also trigger Back and Forward on Windows.
+For more, see [keyboard shortcuts](01-features/02-navigation.md#shortcuts).
 
 ## 4. Edit a line
 

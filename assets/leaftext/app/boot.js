@@ -114,7 +114,10 @@ try {
   }
   const documents = listing.documents || [];
   const revision = document.body?.dataset?.homeRevision;
-  const sourcePath = (path) => path === listing.frontPage && revision ? at(path) + '?v=' + revision : at(path);
+  const sourcePath = (path) => {
+    const version = path === listing.frontPage ? revision : document.body?.dataset?.guideRevision || revision;
+    return version && path.endsWith('.md') ? at(path) + '?v=' + version : at(path);
+  };
   // Only leaftext.com's listing names one; every other site draws its landing as the app draws any document.
   const frontPage = typeof listing.frontPage === 'string' && listing.frontPage ? await frontPageFor(listing.frontPage) : null;
   // A name no layout answers to is drawn plain, as an older listing's would be.

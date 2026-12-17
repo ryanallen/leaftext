@@ -1594,6 +1594,13 @@ export async function startLeaftext({ documents, name = '', read, loadRenderer, 
     },
   };
 
+  // A chosen reading theme takes precedence over the public guide palette.
+  const guideTheme = (family) => {
+    const body = typeof document === 'undefined' ? null : document.body;
+    if (body?.dataset?.guideRevision || body?.dataset?.homeRevision) body.classList.toggle('guide-custom', !!family && family !== 'random');
+  };
+  guideTheme(window.__leafSettings?.themeFamily);
+
   // Every choice a site can keep, and the key each command owns. The desktop writes these into a file its host owns; a browser keeps its own store, and `assets/settings.js` is what reads it back over the defaults before the first paint. Written out one command at a time so a key belongs to exactly one of them and nothing writes a neighbor.
   const KEPT = {
     setGraphScope: (command) => ({ graphScope: String(command.scope || 'small') }),
@@ -1613,6 +1620,7 @@ export async function startLeaftext({ documents, name = '', read, loadRenderer, 
   for (const [name, keys] of Object.entries(KEPT)) {
     commands[name] = (command) => {
       // Missing on a browser that refuses storage, which leaves the choice holding for this reading and no longer.
+      if (name === 'setThemeFamily') guideTheme(command.family);
       if (typeof window.__leafSaveSettings === 'function') window.__leafSaveSettings(keys(command));
     };
   }

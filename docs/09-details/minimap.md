@@ -1,12 +1,14 @@
 # Minimap in detail
 
-> Everything about the minimap, one fact at a time
+> How the preview follows your place
 
-This page holds the full behavior behind [Minimap](../01-features/04-minimap.md). Each section matches a section there.
+Use the position box to move through a document. The ribbon remembers how far you read.
+
+[Minimap guide](../01-features/04-minimap.md) · [How it works](#how-it-works) · [The ribbon bookmark](#the-ribbon-bookmark) · [Web pages](#web-pages) · [Responsive behavior](#responsive-behavior)
 
 ## Web pages
 
-A [web tab](../01-features/02-navigation.md#web-tabs) keeps the same rail beside its live page. The rail draws a picture of the whole page after it paints and replaces the picture when the page changes height. Its position box follows scrolling without taking another picture.
+A [web tab](../01-features/02-navigation.md#web-tabs) keeps the same rail beside its live page. Leaftext updates the preview when the page height changes. Scrolling moves the position box without taking another picture.
 
 A page too long to draw at its own width is drawn smaller. Its text shows as bands that still mark where sections start and end, and the box follows it all the way down. Click the rail to jump, drag the box to move through the page, or scroll over the rail.
 

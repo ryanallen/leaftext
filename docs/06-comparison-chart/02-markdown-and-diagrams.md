@@ -1,6 +1,12 @@
 # Markdown and diagrams
 
-> Markdown, tables, links, pictures, math and Mermaid
+> Compare the same Markdown across apps
+
+Check whether a table, equation or diagram will still display correctly when you move a note.
+
+[Code blocks](#code-blocks) · [Tables](#tables) · [Math](#math) · [Mermaid diagrams](#mermaid-diagrams)
+
+[How to read the marks](../05-compare.md#the-chart) · A question mark means the feature is unconfirmed.
 
 ## Markdown
 

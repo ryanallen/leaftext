@@ -1,6 +1,12 @@
 # Look and feel
 
-> Themes, fonts, icons, colors, the window and motion
+> Choose a reading environment
+
+Compare type, layout and motion. Preview Leaftext’s [theme gallery](https://leaftext.com/gallery.html) to see the differences.
+
+[Theme families](#theme-families) · [Fonts and icons](#fonts-and-icons) · [The window](#the-window) · [Motion and surfaces](#motion-and-surfaces)
+
+[How to read the marks](../05-compare.md#the-chart) · A question mark means the feature is unconfirmed.
 
 ## Theme families
 

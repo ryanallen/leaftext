@@ -1,6 +1,10 @@
 # Coming
 
-> What Leaftext has planned, or has built and not yet switched on
+> Plans for future versions
+
+These entries describe plans. For features you can use today, see [the comparison index](../05-compare.md#the-chart).
+
+[Reading plans](#reading-plans) · [Writing plans](#writing-plans) · [Library plans](#library-plans) · [AI and agents](#ai-and-agents)
 
 ## Reading plans
 

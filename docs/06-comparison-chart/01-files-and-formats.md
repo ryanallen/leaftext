@@ -1,6 +1,12 @@
 # Files and formats
 
-> Formats, books, email, Office files, encodings and safety
+> Which files open directly?
+
+Start with the file you have. Check the rows for individual formats before relying on conversion.
+
+[Opens](#opens) · [EPUB books](#epub-books) · [Kiwix archives](#kiwix-archives) · [Office files](#office-files)
+
+[How to read the marks](../05-compare.md#the-chart) · A question mark means the feature is unconfirmed.
 
 ## Opens
 

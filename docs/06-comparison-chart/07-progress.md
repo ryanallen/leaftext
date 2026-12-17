@@ -1,6 +1,10 @@
 # Progress
 
-> A private record of your reading and writing, and what it unlocks
+> How each app tracks activity
+
+Use this table to compare reading history and rewards. In Leaftext you can [turn off activity tracking](../01-features/09-progress.md#turn-it-off).
+
+[How to read the marks](../05-compare.md#the-chart) · A question mark means the feature is unconfirmed.
 
 ## Your progress
 

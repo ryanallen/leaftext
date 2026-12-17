@@ -1,6 +1,12 @@
 # Writing and editing
 
-> Typing in the page, tables, the format bar, flowcharts, source, saving and relational tables
+> What can you change without leaving the page?
+
+Compare editing a formatted page with changing its source. The saving section covers what happens to the original file.
+
+[Writing in the page](#writing-in-the-page) · [Table editing](#table-editing) · [Flowchart editor](#flowchart-editor) · [Saving](#saving)
+
+[How to read the marks](../05-compare.md#the-chart) · A question mark means the feature is unconfirmed.
 
 ## New documents
 

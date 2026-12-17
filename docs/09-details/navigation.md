@@ -1,12 +1,14 @@
 # Navigation in detail
 
-> Everything about tabs, history and moving around, one fact at a time
+> Keyboard shortcuts, links and history
 
-This page holds the full behavior behind [Navigation](../01-features/02-navigation.md). Each section matches a section there.
+Each tab remembers the files you opened and the places you visited within them. Use the outline to jump or Back to return.
+
+[Navigation guide](../01-features/02-navigation.md) · [Shortcuts](#shortcuts) · [Tabs](#moving-between-documents) · [Jump to a section](#moving-within-a-document) · [Reload](#reload)
 
 ## Overview
 
-- Each tab keeps its own file history and its own in-document scroll history.
+- Back and Forward follow the history of the active tab.
 - Links inside note and glossary sheets follow the same route as links in the document.
 - Web and mail links open in their usual app, while Leaftext keeps its tabs and controls.
 - `Ctrl`-click (`Cmd`-click on a Mac) or a middle click keeps a local page in the background. `Shift`-click sends a saved web page to the browser.
@@ -136,7 +138,7 @@ Two bars. The one at the top is about the app; the one floating at the foot of t
 
 ![Leaftext reading a document: the app bar with the leaf mark and the word leaftext, the pane button, Back, Refresh and Forward, and the vault picker in the middle; the tabs on the page under it; the page header naming app / README.md, with Open and Export at the right; the icon rail down the left edge with New, Search, Conversations, Documents and Outline; the Outline in the side pane; and the floating bar over the foot of the page with Read, Source, Graph and More](../../imgs/navigation-v5.png)
 
-**New** ([new document](../01-features/07-editing.md#new-document), a [console](../01-features/03-library.md#console) or an agent) is the first press in the icon rail down the window's left edge rather than a button in the tab strip. The page header under the tabs names where the document sits, and at its right Open and [Export](#export-a-pdf).
+**New** ([new document](../01-features/07-editing.md#new-document), a [console](../01-features/03-library.md#console) or an agent) is the first press in the icon rail down the window's left edge rather than a button in the tab strip. The page header under the tabs names where the document sits, and at its right Open and [Export](#export-the-page).
 
 Over a chat or console Open is gone, and over a running agent's chat each folder in the header is a press that [changes the folder the agent works in](../01-features/10-agents.md#the-agents-status-under-its-console).
 
@@ -601,7 +603,7 @@ Nothing else changes: a bar still thickens under the pointer, it still holds the
 
 **An archive adds a third.** While an article from a [Kiwix archive](rendering.md#kiwix-archives) is open, the menu also offers the archive by its own title. Typing there lists the articles whose titles start with the words, and pressing one opens it in the same tab.
 
-All files is the [vault search](../01-features/03-library.md#search) the pane once had its own box for, with the same filters, completion menu and ranked results. The results now hang under the bar that asked. So the [pane](../01-features/03-library.md#browsing) keeps showing your files or [outline](#the-documents-outline) either way.
+All files is the [vault search](../01-features/03-library.md#search) the pane once had its own box for, with the same filters, completion menu and ranked results. The results now hang under the bar that asked. So the [pane](../01-features/03-library.md#browsing) keeps showing your files or [outline](#outline) either way.
 
 Under All files, the document's own controls, the toggles, steps, cursors and replace, stay in the row and go quiet. So nothing you learned the place of moves. Closing the bar takes the results with it.
 

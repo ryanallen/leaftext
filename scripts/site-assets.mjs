@@ -195,10 +195,10 @@ export function marketingPage(page, from = root) {
   // A returning browser can reuse the previous README or layout even after it reloads the new HTML.
   const modules = ['front-page-layout.js', 'compare-chart.js', 'front-page.js', 'mountain.js', 'front-window.js'];
   const hash = createHash('sha256').update(page).update(readFileSync(join(from, FRONT_DOCUMENT)));
-  for (const file of [...modules, 'mountain.css']) hash.update(readFileSync(join(from, 'site', file)));
+  for (const file of [...modules, 'mountain.css', 'guide.css']) hash.update(readFileSync(join(from, 'site', file)));
   const revision = hash.digest('hex').slice(0, 16);
   const imports = {};
-  for (const file of modules) {
+  for (const file of [...modules, 'host.js']) {
     const path = `/${APP_BASE}${file}`;
     imports[path] = `${path}?v=${revision}`;
   }
@@ -235,10 +235,22 @@ export async function bakeSite(leaf, project, from = root, { layout = frontLayou
   if (!/class="reader-layout baked-page">(?:<script>[\s\S]*?<\/script>)?<article class="document-body[^"]*">\s*\S/.test(page)) throw new Error(`the renderer drew no ${FRONT_DOCUMENT} into ${FRONT_PAGE}`);
   // The front page is the one page whose job is to get somebody to press Download, so a publish that lost its layout stops rather than going out as the README drawn plain.
   if (!page.includes(`<article class="document-body ${FRONT_LAYOUT_CLASS}">`)) throw new Error(`${FRONT_PAGE} came out of the bake with ${FRONT_DOCUMENT} drawn plain rather than laid out as the front page`);
+  // A returning reader needs the guide and the Markdown it opens from the same publication.
+  const digest = createHash('sha256').update(readFileSync(join(from, 'site/guide.css')));
+  for (const html of pages.values()) digest.update(html);
+  const revision = digest.digest('hex').slice(0, 16);
+  // Match the landscape on a first visit. The browser restores a saved preference over this default.
+  const appearance = (html) => html.replace('"themeMode":"daylight"', '"themeMode":"system"');
+  const guide = (html) => appearance(html)
+    .replace('<head>', `<head><script type="importmap">${JSON.stringify({ imports: { [`/${APP_BASE}host.js`]: `/${APP_BASE}host.js?v=${revision}` } })}</script>`)
+    .replace('<body class="leaf-app"', `<body class="leaf-app" data-guide-revision="${revision}"`)
+    .replaceAll(`/${APP_BASE}first.css`, `/${APP_BASE}first.css?v=${revision}`)
+    .replaceAll(`/${APP_BASE}app.css`, `/${APP_BASE}app.css?v=${revision}`)
+    .replaceAll(`/${APP_BASE}boot.js`, `/${APP_BASE}boot.js?v=${revision}`);
   return new Map([
-    [FRONT_PAGE, fillMarks(marketingPage(page, from), project)],
+    [FRONT_PAGE, fillMarks(marketingPage(appearance(page), from), project)],
     [LISTING, `${JSON.stringify(listing, null, 2)}\n`],
-    ...[...pages].map(([path, html]) => [path, fillMarks(html, project)]),
+    ...[...pages].map(([path, html]) => [path, fillMarks(guide(html), project)]),
     ...forwards(originOf(readFileSync(fragmentFile, 'utf8')), from),
   ]);
 }
@@ -295,6 +307,7 @@ export function bakeDocsPage(page, paths) {
  * The publish writes these to disk and the local preview answers them straight to a browser, so one table is what stops the preview drawing a page through the copy the last publish left beside it.
  */
 export function publishedAssets(app, plainBytes, colorsBytes, bookBytes) {
+  const guideStyles = '\n' + readFileSync(join(root, 'site/guide.css'), 'utf8');
   return new Map([
     // The repository rides beside the version because the public side has no `Cargo.toml` to read: this file is what a bake over there reads its own project address back out of.
     [VERSION_PATH, `${JSON.stringify({ version: appVersion(), repository: project().url }, null, 2)}\n`],
@@ -304,8 +317,8 @@ export function publishedAssets(app, plainBytes, colorsBytes, bookBytes) {
     [APP_COLORS_PATH, colorsBytes],
     [APP_BOOK_PATH, bookBytes],
     [APP_SCRIPT_PATH, app.script()],
-    [APP_STYLES_PATH, app.styles() + '\n' + readFileSync(join(root, 'site/mountain.css'), 'utf8')],
-    [APP_FIRST_STYLES_PATH, firstSheet(app.styles(), (path) => readFileSync(join(root, path), 'utf8'))],
+    [APP_STYLES_PATH, app.styles() + '\n' + readFileSync(join(root, 'site/mountain.css'), 'utf8') + guideStyles],
+    [APP_FIRST_STYLES_PATH, firstSheet(app.styles(), (path) => readFileSync(join(root, path), 'utf8')) + guideStyles],
     ...HOST_FILES.map(([path, from]) => [path, readFileSync(join(root, from))]),
     ...vendorFiles().map(([path, from]) => [path, readFileSync(join(root, from))]),
   ]);

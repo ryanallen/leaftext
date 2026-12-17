@@ -1,10 +1,16 @@
 # Glossary for Le Morte d'Arthur
 
-The terms below occur in the [Standard Ebooks edition of Sir Thomas Malory's *Le Morte d'Arthur*](le-morte-darthur.epub) beside this page. They explain the old words, the names and the places that can stop a first-time reader. The meanings of most of the old words come from the glossary printed at the back of that edition, which comes with A. W. Pollard's text, written here in US spelling and in plain words; the names, the places and the remaining words were written for this page from the book itself. Character notes say who somebody is when a reader first meets them, not what later happens to them.
+> Names, places and older English words
+
+Look up a character, place or unfamiliar word in the [book](le-morte-darthur.epub). Character entries introduce people as they first appear, without revealing what happens next.
+
+The definitions draw on the glossary in the Standard Ebooks edition of Sir Thomas Malory’s text, edited by A. W. Pollard. Spellings follow US usage.
+
+[A](#abashed) · [B](#bain) · [C](#cameliard) · [D](#dagonet) · [E](#ector-de-maris) · [F](#fain) · [G](#gaheris) · [H](#halp) · [I](#igraine) · [J](#japer) · [K](#kay) · [L](#la-beale-isoud) · [M](#mador-de-la-porte) · [N](#nacien) · [O](#obeissance) · [P](#palfrey) · [Q](#questing-beast) · [R](#raced) · [S](#sacring) · [T](#tatches) · [U](#ulfius) · [V](#varlet) · [W](#wallop) · [Y](#yede)
 
 ## Abashed
 
-Humbled, cast down.
+Humbled or discouraged.
 
 ## Abate
 

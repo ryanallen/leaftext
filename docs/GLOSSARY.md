@@ -1,6 +1,10 @@
 # Glossary
 
-Click a linked term to open its definition in a [bottom sheet](GLOSSARY.md#bottom-sheet). To link a term yourself, use `[minimap](GLOSSARY.md#minimap)` in this folder or `[minimap](../GLOSSARY.md#minimap)` one folder down.
+> A guide to the words used in Leaftext
+
+Select an underlined term in a guide to open its definition. To make a glossary for your own notes, see [how to write one](01-features/02-navigation.md#author-a-glossary).
+
+[A](#alert) · [B](#back-and-forward) · [C](#code-block) · [D](#data-file) · [E](#email-file) · [F](#field-type) · [G](#gfm) · [H](#home-screen) · [I](#icon-pack) · [K](#kiwix-archive) · [L](#landmarks) · [M](#math) · [N](#new-document) · [O](#outline) · [P](#padlock) · [R](#random) · [S](#save) · [T](#tab) · [U](#undo) · [V](#vault) · [W](#web-address-node) · [X](#xml-reader)
 
 ## Alert
 
@@ -92,7 +96,7 @@ An [appearance](GLOSSARY.md#appearance) that shows the light variant between 09:
 
 ## Desktop Control
 
-The strip **+ New → Desktop Control** puts at the top of your screen, holding Claude Code, Codex or Antigravity over any other app. You type or say a request and choose the window to share: for guidance only, the agent circles the control and leaves a note while you press it; with control allowed, it clicks and types, and each action waits for your review first. See [Agents](01-features/10-agents.md#desktop-control).
+Choose **New → Desktop Control** and share a window. Ask an agent to point out a control or review each click and keystroke before it acts. See [Desktop Control](01-features/10-agents.md#desktop-control).
 
 ## Email file
 
@@ -228,7 +232,7 @@ The leaf at the left of the [app bar](GLOSSARY.md#app-bar). Click it to return t
 
 ## Library pane
 
-The pane down the left side: the **New**, **Search** and **Library** rows, the last carrying the [vault switcher](GLOSSARY.md#vault-switcher), then your pinned chats and **All chats**, or the [file tree](GLOSSARY.md#file-tree) while Library is pressed. Vault-wide search is the [find bar](GLOSSARY.md#find-bar)'s **All files** scope. Toggle the pane with the panel button in the [app bar](GLOSSARY.md#app-bar). See [Library](01-features/03-library.md).
+The pane down the left side: the **New**, **Search** and **Library** rows, the last carrying the [vault switcher](GLOSSARY.md#vault-switcher), then your pinned chats and **All chats**, or the [file tree](GLOSSARY.md#file-tree) while Library is pressed. Vault-wide search is the [find bar](01-features/02-navigation.md#find-in-this-document)'s **All files** scope. Toggle the pane with the panel button in the [app bar](GLOSSARY.md#app-bar). See [Library](01-features/03-library.md).
 
 ## Library sheet
 
@@ -264,7 +268,7 @@ A `mermaid` fenced [code block](GLOSSARY.md#code-block), drawn as a diagram by t
 
 ## Minimap
 
-The slim rail down the right edge of the [reading view](GLOSSARY.md#reading-view). It is a real, scaled clone of the page — actual text, not abstract bars — so you can recognize a section by its shape. Click to jump, drag the [viewport indicator](GLOSSARY.md#viewport-indicator) to scroll, or turn the wheel over it to scroll the page as if the pointer were on it. See [Minimap](01-features/04-minimap.md).
+A small preview at the right of the [reading view](GLOSSARY.md#reading-view). Click a heading or picture in the preview to jump there. Drag the [viewport indicator](GLOSSARY.md#viewport-indicator) to scroll. See [Minimap](01-features/04-minimap.md).
 
 ## Missing-image mark
 

@@ -119,22 +119,19 @@ export function chartRowCount(html) {
 
 const explanations = new Map([
   [
-    'Agents can message each other',
-    'Claude Code, Codex and Gemini in Google Antigravity can send each other requests and replies. You can also run local models with Ollama or LM Studio.',
+    'Agent messaging',
+    'Claude Code can ask Codex for a fix and Gemini in Antigravity for a review. Each replies in Leaftext. You can also run local models with Ollama or LM Studio.',
   ],
   [
     'Control desktop apps',
     'Share a window and ask by voice or text. Leaftext can point to a control or click and type with your approval. Jev can help identify the right control.',
   ],
   [
-    'Discord, Slack or iMessage',
+    'Chat integrations',
     'Ask Wisp, your personal assistant, to split a job among your agents and report back via Discord, Slack or iMessage on Mac.',
   ],
 ]);
-const [yes, no] = [
-  '<svg role="img" aria-label="Yes" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>',
-  '<svg role="img" class="no" aria-label="No" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>',
-];
+const yes = '<svg role="img" aria-label="Yes" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>';
 
 export const AGENT_COLUMNS = ['Feature', 'Leaftext', 'Pi', 'Claude Desktop', 'Codex / ChatGPT', 'Cursor / Grok Build', 'Hermes'];
 
@@ -155,8 +152,8 @@ export function agentChart(markdown) {
   });
   const hosts = ['leaftext.com', 'pi.dev', 'claude.com', 'learn.chatgpt.com', 'docs.grok.com', 'hermesagent.com'];
   function sourceMatches(mark, index) {
-    const link = /^\[(✅|❌)\]\(([^)]+)\)$/.exec(mark);
-    if (!link) return false;
+    const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(mark);
+    if (!link || !/^[A-Za-z][A-Za-z ,*-]{1,64}$/.test(link[1])) return false;
     const url = new URL(link[2], 'https://leaftext.com/docs/');
     return url.protocol === 'https:' && (url.hostname === hosts[index] || url.hostname.endsWith('.' + hosts[index]));
   }
@@ -176,13 +173,13 @@ export function agentChart(markdown) {
       shown.add(label);
       const tip = 'agent-tip-' + i;
       const info = `<button type="button" class="define" aria-controls="${tip}" aria-expanded="false" aria-describedby="${tip}">${label}</button><span hidden role="tooltip" id="${tip}">${explanations.get(label)}</span>`;
-      return `<tr><td role="rowheader"><span class="meaning">${info}</span></td>${marks.map((mark) => '<td>' + (mark.includes('✅') ? yes : no) + '</td>').join('')}</tr>`;
+      return `<tr><td role="rowheader"><span class="meaning">${info}</span></td>${marks.map((mark, index) => '<td data-agent="' + AGENT_COLUMNS[index + 1] + '">' + (index === 0 ? yes : '') + mark.slice(1, mark.indexOf(']')) + '</td>').join('')}</tr>`;
     })
     .join('');
   if (shown.size !== explanations.size) throw new Error('Incomplete front page comparison');
   return `<section class="compare-chart"><h2>Compare agent apps</h2><table aria-label="Compare agent apps"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
-    <p class="scope">A check in the last row means at least one service. Wisp supports Discord and Slack, plus iMessage on Mac.</p>
-    <p class="scope">Built-in features only. Pi offers <a href="https://pi.dev/packages/%40ctliz/agent-intercom-pi">Agent Intercom</a> as an extension.</p>
+    <p class="scope">* iMessage requires a Mac for Leaftext. Chat options vary by plan.</p>
+    <p class="scope"><a href="https://pi.dev/packages/pi-intercom">Pi Intercom</a> connects Pi sessions. <a href="https://pi.dev/packages/%40ctliz/agent-intercom-pi">Agent Intercom</a> connects different agent apps.</p>
     <a class="more" href="docs/05-agent-apps.md">Full comparison ↗</a></section>`;
 }
 

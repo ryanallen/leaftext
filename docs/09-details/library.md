@@ -1,16 +1,16 @@
 # Library in detail
 
-> Everything about the library pane, search and vaults, one fact at a time
+> Folders, search and sync
 
-This page holds the full behavior behind [Library](../01-features/03-library.md). Each section matches a section there.
+A vault points to a folder you already have. Search across it, organize tasks by date or sync changes to GitHub.
+
+[Library guide](../01-features/03-library.md) · [Vaults](#vaults) · [Search](#search) · [Scheduled tasks](#scheduled-tasks) · [GitHub sync](#github-sync)
 
 ## Overview
 
 ![The vault picker in the app bar with its browse sheet open under it: the vaults down the left, then the path to the folder and the row saying how it is sorted, and the folder's rows with + New over them; the document stays in front under its own tab](../../imgs/library-v8.png)
 
-- The library helps you find documents, not just read the one already open.
-- It lives in the vault picker at the top of the window, and in the side pane beside the icon rail.
-- Everything it shows is read from disk when you ask for it.
+Use the vault picker to change folders. The side pane shows files, conversations or search results.
 
 ## The icon rail and the side pane
 
@@ -483,7 +483,7 @@ Copying a whole folder is not supported; a folder can be pasted only as a move (
 
 Search covers the active vault, and it is one of the two things the [find bar](../01-features/02-navigation.md#find-in-this-document) searches. Press `Ctrl+F` anywhere and pick **All files** from the menu at the left of the field. On the start screen, with no document, the bar opens on All files already.
 
-The results hang under the bar, so the pane goes on showing your files or your [outline](../01-features/02-navigation.md#the-documents-outline) while you read them. With no vault, All files searches the folder the pane is showing, and the field says which — **Search all files in scholar** — with the cursor already in it.
+The results hang under the bar, so the pane goes on showing your files or your [outline](../01-features/02-navigation.md#outline) while you read them. With no vault, All files searches the folder the pane is showing, and the field says which — **Search all files in scholar** — with the cursor already in it.
 
 That folder is read again each time the bar opens, so a note changed since is found by its new words.
 

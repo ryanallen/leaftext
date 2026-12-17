@@ -1,6 +1,12 @@
 # Library, search and sync
 
-> Vaults, files, search, filters, tasks, calendar, graph and GitHub
+> Find related notes across a folder
+
+Check how each app searches files, follows links and keeps folders up to date.
+
+[Vaults](#vaults) · [Search](#search) · [Graph](#graph) · [GitHub sync](#github-sync)
+
+[How to read the marks](../05-compare.md#the-chart) · A question mark means the feature is unconfirmed.
 
 ## Vaults
 

@@ -1,6 +1,12 @@
 # Reading and moving around
 
-> Tabs, history, find, outline, links, glossary, minimap and speed
+> Find your place in a long document
+
+Look up a shortcut or compare how each reader handles tabs, links and long pages.
+
+[Tabs](#tabs) · [Find](#find) · [Outline](#outline) · [Minimap](#minimap)
+
+[How to read the marks](../05-compare.md#the-chart) · A question mark means the feature is unconfirmed.
 
 ## Shortcuts
 

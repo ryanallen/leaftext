@@ -1,16 +1,14 @@
 # Meet Leaftext
 
-> Run Claude Code, Codex and Antigravity together on Windows or Mac
+> One place for your files and AI agents
 
-![Codex receives an intercom request to fix duplicate map pins](../imgs/intercom-copperleaf-request-v1.png)
+Open a document in Leaftext and start a conversation beside it. You can ask about a passage, edit the text yourself or send part of the job to another agent.
 
-Open two agents in Leaftext. Ask one to find out why importing a trail twice adds duplicate pins. It can send the bug to the other agent over the intercom, wait for the fix and run the import again.
+For example, ask Claude Code why a trail map shows duplicate pins. Claude can ask Codex to fix the import, then run it again to check the result.
 
-- **Agents.** Run [Claude Code, Codex and Antigravity](01-features/10-agents.md) in consoles beside your files.
-- **Your own bot.** The [wisp](01-features/05-settings.md#your-wisp) answers you in Leaftext, Slack or Discord. On Mac it can also answer iMessages.
-- **Every file as a page.** Markdown, web pages, data, email, Office documents and books [open as clean pages](01-features/01-rendering.md).
-- **Write where you read.** [Click into a sentence and type](01-features/07-editing.md), then save when you are ready.
-- **Keep your place.** [Tabs](01-features/02-navigation.md), a [minimap](01-features/04-minimap.md) and a searchable [library](01-features/03-library.md).
+![Codex receives the map request over the intercom](../imgs/intercom-copperleaf-request-v1.png)
+
+[Set up an agent team](01-features/10-agents.md#agents-in-different-consoles-talk-to-each-other) or [send a request from a chat app](01-features/05-settings.md#your-wisp).
 
 ## Your files stay yours
 
@@ -44,7 +42,7 @@ Pick a [theme](01-features/06-themes.md), in light or dark, and see them all fir
 
 ## Words you meet here
 
-Underlined words such as [minimap](GLOSSARY.md#minimap) open their entry from the [glossary](GLOSSARY.md) in a sheet over the page, so you never lose your place.
+Select an underlined term such as [minimap](GLOSSARY.md#minimap) to read its [definition](GLOSSARY.md) without leaving the page.
 
 ## Next
 

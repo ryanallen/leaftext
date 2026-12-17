@@ -1,14 +1,14 @@
 # Themes in detail
 
-> Everything about themes, colors and type, one fact at a time
+> Colors, fonts and icons
 
-This page holds the full behavior behind [Themes](../01-features/06-themes.md). Each section matches a section there.
+Preview a family in light and dark mode. The same colors carry through your notes, source code and diagrams.
+
+[Themes guide](../01-features/06-themes.md) · [Previews](#previews) · [Choose](#choose) · [Fonts](#fonts) · [Add your own](#add-your-own)
 
 ## Overview
 
-- From your side, themes are simple: open the picker, tap a family, pick an appearance, and the app updates at once.
-- Under the hood, every family covers the full `--lt-*` token set and names the icon set it wears.
-- Its font is loaded from Google Fonts the moment you switch to it.
+Choose a family and an appearance to see the change immediately. Each family defines the `--lt-*` colors and its icon set. The first use may download fonts from Google Fonts.
 
 ## Families
 
@@ -169,7 +169,9 @@ While Random is not your choice and the picker is open, the Random card previews
 
 ## Appearance
 
-Each family has a light and a dark variant; the Appearance control picks which:
+Each theme has a light and a dark version. Choose one under **Appearance** or let Leaftext switch for you.
+
+On leaftext.com, the guides follow your system appearance on your first visit. Choose a theme in the reader to use its colors and fonts. Your browser remembers that choice separately from the desktop app.
 
 | Appearance | What it does |
 | --- | --- |

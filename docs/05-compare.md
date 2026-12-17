@@ -6,23 +6,21 @@ Start with [agent apps](05-agent-apps.md) for teamwork and desktop control. Jump
 
 ## The harness chart
 
-Which agents can talk to each other, use desktop apps or keep working while you close your laptop?
+See who can send a task to another agent, what permission each desktop app needs and which chat services you can use. Select any answer to open its source.
 
-✅ means the feature is available. ❌ means the standard app lacks it. The three bold rows appear on the homepage. Each mark links to a source.
-
-Sources checked 16 December 2026, 9:40pm.
+Messaging, desktop and chat sources reviewed 17 December 2026, 9:20am.
 
 1. [Compare agent apps](05-agent-apps.md)
 
 ## The chart
 
-Compare Leaftext with Obsidian, Typora and Calibre for reading and editing files.
+Choose a task to compare Leaftext with Obsidian, Typora and Calibre. These results describe the versions listed [below](#how-the-marks-were-checked).
 
 | Mark | Means |
 | --- | --- |
-| ✅ | The app does this, and the link is where it says so |
-| ❌ | It does not, only converts the file first, or is not that kind of app |
-| ? | Neither its pages nor the app settle it |
+| ✅ | Supported. Select the mark for its source. |
+| ❌ | Unavailable or requires conversion |
+| ? | Unconfirmed in the tested version |
 
 A mark linking to [how the marks were checked](05-compare.md#how-the-marks-were-checked) comes from a test in the app itself.
 
