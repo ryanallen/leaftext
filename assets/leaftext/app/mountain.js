@@ -254,7 +254,7 @@ export function installMountain(root, held, signal) {
     for (let i = 0; i < 5; i++) sky.addColorStop(i / 4, C[i]);
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, 1440, 1000);
-    if (night > 0.02) {
+    if (night > 0) {
       for (let [x, y, size, p] of stars) {
         ctx.globalAlpha = night * (0.53 + 0.36 * sin(a * 4 + p)) * (abs(x - 720) < 400 ? 0.55 : 1);
         point(x, y, size, '#fff3de');
@@ -312,12 +312,13 @@ export function installMountain(root, held, signal) {
         ctx.restore();
       }
     }
+    const cloudColor = mix('fffae6', '7e99c8', night);
     for (let [x, y, w, h, o] of clouds) {
       const X = ((x + t * 1960) % 1960) - 260;
       ctx.globalAlpha = o * (0.38 - night * 0.26);
       ctx.beginPath();
       ctx.ellipse(X, y, w, h, 0, 0, TAU);
-      ctx.fillStyle = night > 0.6 ? '#7e99c8' : '#fffae6';
+      ctx.fillStyle = cloudColor;
       ctx.fill();
     }
     ctx.globalAlpha = 1;
@@ -332,7 +333,7 @@ export function installMountain(root, held, signal) {
       ctx.fillStyle = C[14];
       ctx.fillRect(0, 787, 1440, 213);
     }
-    if (night > 0.12)
+    if (night > 0)
       for (let [x, y, p, v] of sparks) {
         let f = pow(0.5 + 0.5 * sin(a * 5 + p), 3) * night,
           X = x + 18 * cos(a * 3 + p),
@@ -346,16 +347,14 @@ export function installMountain(root, held, signal) {
     ctx.globalAlpha = 0.83 - 0.45 * night;
     ctx.fillRect(0, 0, 1440, 1000);
     ctx.globalAlpha = 1;
-    const mode = night > 0.49;
+    // Start the page fade just before the middle of each crossing so it peaks with the twilight wash.
+    const mode = night > (cos(a) < 0 ? 0.29 : 0.71);
     if (C[0] !== lastTheme || mode !== prevMode) {
       root.style.setProperty('--twilight', String(0.7 * pow(4 * night * (1 - night), 3)));
       const style = root.style;
-      style.setProperty('--ink', mode ? '#fff3d9' : '#142820');
-      style.setProperty('--paper', mode ? '#0e1828' : '#fbf7eb');
       style.setProperty('--sky', C[0]);
       style.setProperty('--forest', C[14]);
-      style.setProperty('--shade', mode ? '#20384b' : '#e5eddb');
-      style.setProperty('--line', mode ? '#aec6e041' : '#21372538');
+      if (lastTheme && mode !== prevMode) root.classList.add('cycle-started');
       root.classList.toggle('night', mode);
       prevMode = mode;
       lastTheme = C[0];

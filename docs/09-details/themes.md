@@ -173,6 +173,8 @@ Each theme has a light and a dark version. Choose one under **Appearance** or le
 
 On leaftext.com, the guides follow your system appearance on your first visit. Choose a theme in the reader to use its colors and fonts. Your browser remembers that choice separately from the desktop app.
 
+The homepage fades from day to night as the sun sets. The guides and theme gallery fade when you switch appearance. Turn on reduced motion in your system settings for an instant switch.
+
 | Appearance | What it does |
 | --- | --- |
 | System | Follows the OS light/dark preference, updating live |

@@ -23401,6 +23401,12 @@ body.leaf-paper .leaf-top-sheet-close {
   display: none;
 }
 
+@property --mountain-night {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 /* Marketing artwork belongs to the site. Keep it out of the installed reader and of the Try the app window. */
 .leaf-app.front-marketing .reader-column .reader-layout {
   padding: 0;
@@ -23429,10 +23435,14 @@ body.leaf-paper .leaf-top-sheet-close {
   }
   & {
     --sky: #eef1e4;
-    --paper: #fbf7eb;
-    --ink: #142820;
-    --shade: #e5eddb;
-    --line: #21372538;
+    --mountain-night: 0;
+    --dusk: calc(var(--mountain-night) * 100%);
+    /* Move the lettering through middle gray quickly while the panels take the full fade. */
+    --lettering: clamp(0%, calc(2.5 * var(--dusk) - 75%), 100%);
+    --paper: color-mix(in srgb, #fbf7eb, #0e1828 var(--dusk));
+    --ink: color-mix(in srgb, #142820, #fff3d9 var(--lettering));
+    --shade: color-mix(in srgb, #e5eddb, #20384b var(--dusk));
+    --line: color-mix(in srgb, #21372538, #aec6e041 var(--dusk));
     isolation: isolate;
   }
 
@@ -23672,10 +23682,11 @@ body.leaf-paper .leaf-top-sheet-close {
   }
 
   &.night {
+    --mountain-night: 1;
     color-scheme: dark;
   }
-  &.night .brand img {
-    filter: brightness(1.35);
+  .brand img, th img {
+    filter: brightness(calc(1 + .35 * var(--mountain-night)));
   }
   a {
     cursor: pointer;
@@ -23773,14 +23784,9 @@ body.leaf-paper .leaf-top-sheet-close {
     margin: 80px auto 0;
     position: relative;
     z-index: 2;
-    --accent: #a8431c;
-    --panel: #fffdf5;
-    --soft: #f1eee3;
-  }
-  &.night .stage {
-    --accent: #ffc185;
-    --panel: #111f31;
-    --soft: #1e3249;
+    --accent: color-mix(in srgb, #a8431c, #ffc185 var(--lettering));
+    --panel: color-mix(in srgb, #fffdf5, #111f31 var(--dusk));
+    --soft: color-mix(in srgb, #f1eee3, #1e3249 var(--dusk));
   }
   .stage input {
     position: absolute;
@@ -23897,16 +23903,22 @@ body.leaf-paper .leaf-top-sheet-close {
     width: 36px;
     height: 36px;
     border-radius: 30%;
-    background: #f3dfcc;
-    color: #a34117;
+    background: color-mix(in srgb, #f3dfcc, #502f25 var(--dusk));
+    color: color-mix(in srgb, #a34117, #ffc69c var(--lettering));
   }
   .badge svg {
     display: block;
     width: 73%;
     height: 73%;
   }
-  .agent-1 { background: #d4e9dc; color: #194f43; }
-  .agent-2 { background: #dce3ff; color: #334eac; }
+  .agent-1 {
+    background: color-mix(in srgb, #d4e9dc, #153c36 var(--dusk));
+    color: color-mix(in srgb, #194f43, #a6eed2 var(--lettering));
+  }
+  .agent-2 {
+    background: color-mix(in srgb, #dce3ff, #263962 var(--dusk));
+    color: color-mix(in srgb, #334eac, #baccff var(--lettering));
+  }
   .request {
     margin: 12px 0 18px auto;
     background: var(--soft);
@@ -24040,6 +24052,7 @@ body.leaf-paper .leaf-top-sheet-close {
     text-underline-offset: 4px;
   }
   @media (prefers-reduced-motion: no-preference) {
+    &.cycle-started { transition: --mountain-night 1650ms ease-in-out; }
     .story {
       transition: opacity 240ms ease, visibility 0s 240ms;
     }
@@ -24372,7 +24385,9 @@ header.top:has(#familyPick) {
     margin: 0 0 14px;
     padding: 14px 12px clamp(80px, 9vw, 110px);
     color: var(--ink);
-    background: radial-gradient(circle at 69% calc(100% - clamp(46px, 5.6vw, 68px)), var(--sun) 0 13px, transparent 14px), linear-gradient(transparent calc(100% - 100px), var(--sky));
+    --guide-sun: var(--sun);
+    --guide-sky: var(--sky);
+    background: radial-gradient(circle at 69% calc(100% - clamp(46px, 5.6vw, 68px)), var(--guide-sun) 0 13px, transparent 14px), linear-gradient(transparent calc(100% - 100px), var(--guide-sky));
     border-radius: 0 0 16px 16px;
     overflow: hidden;
   }
@@ -24414,4 +24429,24 @@ header.top:has(#familyPick) {
   .tabs { margin-bottom: 0; }
   .tabs button { border-radius: 22px; font-size: 14px; }
   .tabs button[aria-selected=true] { background: var(--shade); }
+}
+
+/* Typed stops let the sun and sky fade with the solid fills. */
+@property --guide-sun {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #ed8553;
+}
+@property --guide-sky {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #f7d3ad;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep the existing timing of controls that already have their own transition. */
+  :where(body.leaf-app:is([data-guide-revision], [data-home-revision]):not(.front-marketing, .front-windowed), body:has(> header.top #familyPick)) {
+    &, & *, & *::before, & *::after {
+      transition: color 560ms ease, background-color 620ms ease, border-color 620ms ease, box-shadow 620ms ease, fill 560ms ease, stroke 560ms ease, --guide-sun 620ms ease, --guide-sky 620ms ease;
+    }
+  }
 }

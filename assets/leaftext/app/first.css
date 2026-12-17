@@ -11068,7 +11068,9 @@ header.top:has(#familyPick) {
     margin: 0 0 14px;
     padding: 14px 12px clamp(80px, 9vw, 110px);
     color: var(--ink);
-    background: radial-gradient(circle at 69% calc(100% - clamp(46px, 5.6vw, 68px)), var(--sun) 0 13px, transparent 14px), linear-gradient(transparent calc(100% - 100px), var(--sky));
+    --guide-sun: var(--sun);
+    --guide-sky: var(--sky);
+    background: radial-gradient(circle at 69% calc(100% - clamp(46px, 5.6vw, 68px)), var(--guide-sun) 0 13px, transparent 14px), linear-gradient(transparent calc(100% - 100px), var(--guide-sky));
     border-radius: 0 0 16px 16px;
     overflow: hidden;
   }
@@ -11110,4 +11112,24 @@ header.top:has(#familyPick) {
   .tabs { margin-bottom: 0; }
   .tabs button { border-radius: 22px; font-size: 14px; }
   .tabs button[aria-selected=true] { background: var(--shade); }
+}
+
+/* Typed stops let the sun and sky fade with the solid fills. */
+@property --guide-sun {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #ed8553;
+}
+@property --guide-sky {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #f7d3ad;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep the existing timing of controls that already have their own transition. */
+  :where(body.leaf-app:is([data-guide-revision], [data-home-revision]):not(.front-marketing, .front-windowed), body:has(> header.top #familyPick)) {
+    &, & *, & *::before, & *::after {
+      transition: color 560ms ease, background-color 620ms ease, border-color 620ms ease, box-shadow 620ms ease, fill 560ms ease, stroke 560ms ease, --guide-sun 620ms ease, --guide-sky 620ms ease;
+    }
+  }
 }
