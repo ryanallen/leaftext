@@ -43,6 +43,25 @@ export function installMountain(root, held, signal) {
     ctx.fillStyle = color;
     ctx.fill();
   }
+  function drawMoon(radius) {
+    ctx.scale(radius, radius);
+    const light = ctx.createRadialGradient(-0.32, -0.36, 0.08, 0, 0, 1);
+    light.addColorStop(0, '#fffbe4');
+    light.addColorStop(0.83, '#fff4cf');
+    light.addColorStop(1, '#f6e6c1');
+    point(0, 0, 1, light);
+    ctx.clip();
+    for (const [x, y, size] of [
+      [-0.39, -0.33, 0.21],
+      [-0.58, 0.27, 0.095],
+      [0.31, 0.46, 0.16],
+      [0.56, -0.25, 0.08],
+      [-0.09, 0.72, 0.047],
+    ]) {
+      point(x, y + size * 0.13, size, '#fffde994');
+      point(x, y, size, '#b5a17b35');
+    }
+  }
   function pine(g, x, y, h) {
     g.save();
     g.translate(x, y);
@@ -265,8 +284,13 @@ export function installMountain(root, held, signal) {
       if (u >= 0.5) continue;
 
       let x = 720 - (small ? 399 : 604) * cos(TAU * u);
-      let y = small ? 317 - 133 * sin(u * TAU) : 365 - 247 * (1 - pow(abs(cos(u * TAU)), 23)) + 5 * sin(u * TAU);
-      const radius = small ? (moon ? 53 : 70) : (moon ? 30 : 36) + smooth((y - 165) / 112) * (moon ? 15 : 26);
+      const altitude = sin(u * TAU);
+      const descent = pow(1 - altitude, small ? 2.3 : 3.4);
+      const radius = small ? (moon ? 53 : 70) : (moon ? 30 : 36) + smooth(descent * 2) * (moon ? 15 : 26);
+      // The upright disk has a different vertical radius in canvas coordinates on a wide screen.
+      const belowRidge = (small ? 455 : 515) + radius * ratio / 1.44;
+      const peak = small ? 184 : 123;
+      let y = peak + (belowRidge - peak) * descent;
 
       if (manual) ({ x, y } = manual);
       if (returning) {
@@ -277,22 +301,14 @@ export function installMountain(root, held, signal) {
         if (elapsed >= 1) returning = null;
       }
       positionHandle(x, y, radius, rect);
-      if (y < 635) {
-        glow(x, y, moon ? 180 : 285, moon ? '#abcfff' : '#ffaf4f', moon ? 0.32 : 0.25 + dusk * 0.43);
+      if (y < belowRidge) {
+        const brightness = (moon ? 0.32 : 0.25 + dusk * 0.43) * smooth((belowRidge - y) / 160);
+        glow(x, y, moon ? 180 : 285, moon ? '#abcfff' : '#ffaf4f', brightness);
         ctx.save();
         ctx.translate(x, y);
         ctx.scale(1, ratio / 1.44);
-        point(0, 0, radius, moon ? '#fff5d3' : mix('ef704a', 'ffdd72', dusk));
-        if (moon) {
-          for (let [u, v, radius] of [
-            [-14, -12, 11],
-            [-19, 12, 7],
-            [10, 18, 12],
-            [23, -9, 5],
-            [-6, 31, 4],
-          ])
-            point(u, v, radius, '#f4eaca');
-        }
+        if (moon) drawMoon(radius);
+        else point(0, 0, radius, mix('ef704a', 'ffdd72', dusk));
         ctx.restore();
       }
     }
@@ -414,7 +430,8 @@ export function installMountain(root, held, signal) {
     y = max(small ? 155 : 90, min(small ? 315 : 371, y));
     const half = progress < 0.5 ? 0 : 0.5;
     progress = half + Math.acos(max(-1, min(1, (720 - x) / (small ? 399 : 604)))) / TAU;
-    progress = min(half + 0.499, progress);
+    // Leave enough time to return from a drag before the disk changes sides.
+    progress = min(half + 0.487, progress);
     manual = { x, y };
     returning = null;
     paused = true;

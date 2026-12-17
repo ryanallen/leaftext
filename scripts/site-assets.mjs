@@ -13,6 +13,7 @@
 //
 // **The other site rides on these too.** Emptyguru has no Rust and no build, so its page names `assets/leaftext/app/` on leaftext.com for its whole front end — which works because GitHub Pages sends `access-control-allow-origin: *` on every asset. That is why the names here are a contract with another repository.
 
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -186,13 +187,28 @@ export function frontLayout(leaf, from = root) {
 export { MARKETING_CLASS };
 
 /** The baked front page with its body wearing the marketing class, refused where the page carries no body the app's shell writes. */
-export function marketingPage(page) {
+export function marketingPage(page, from = root) {
   const body = /<body class="leaf-app"/;
   if (!body.test(page)) throw new Error(`${FRONT_PAGE} carries no app body for the marketing class to go on`);
   const head = /<head\b[^>]*>/;
   if (!head.test(page)) throw new Error(`${FRONT_PAGE} carries no head for the marketing page's theme families to go in`);
-  // First in the head, so the theme bootstrap reads it before it draws a family.
-  return page.replace(head, (opened) => `${opened}<script>window.__leafRandomFamilies=${JSON.stringify(MARKETING_FAMILIES)};</script>`).replace(body, `<body class="leaf-app ${MARKETING_CLASS}"`);
+  // A returning browser can reuse the previous README or layout even after it reloads the new HTML.
+  const modules = ['front-page-layout.js', 'compare-chart.js', 'front-page.js', 'mountain.js', 'front-window.js'];
+  const hash = createHash('sha256').update(page).update(readFileSync(join(from, FRONT_DOCUMENT)));
+  for (const file of [...modules, 'mountain.css']) hash.update(readFileSync(join(from, 'site', file)));
+  const revision = hash.digest('hex').slice(0, 16);
+  const imports = {};
+  for (const file of modules) {
+    const path = `/${APP_BASE}${file}`;
+    imports[path] = `${path}?v=${revision}`;
+  }
+  for (const file of ['app.js', 'app.css', 'boot.js']) {
+    const path = `/${APP_BASE}${file}`;
+    page = page.replaceAll(`"${path}"`, `"${path}?v=${revision}"`);
+  }
+  const families = `<script>window.__leafRandomFamilies=${JSON.stringify(MARKETING_FAMILIES)};</script>`;
+  const map = `<script type="importmap">${JSON.stringify({ imports })}</script>`;
+  return page.replace(head, (opened) => opened + families + map).replace(body, `<body class="leaf-app ${MARKETING_CLASS}" data-home-revision="${revision}"`);
 }
 
 /**
@@ -220,7 +236,7 @@ export async function bakeSite(leaf, project, from = root, { layout = frontLayou
   // The front page is the one page whose job is to get somebody to press Download, so a publish that lost its layout stops rather than going out as the README drawn plain.
   if (!page.includes(`<article class="document-body ${FRONT_LAYOUT_CLASS}">`)) throw new Error(`${FRONT_PAGE} came out of the bake with ${FRONT_DOCUMENT} drawn plain rather than laid out as the front page`);
   return new Map([
-    [FRONT_PAGE, fillMarks(marketingPage(page), project)],
+    [FRONT_PAGE, fillMarks(marketingPage(page, from), project)],
     [LISTING, `${JSON.stringify(listing, null, 2)}\n`],
     ...[...pages].map(([path, html]) => [path, fillMarks(html, project)]),
     ...forwards(originOf(readFileSync(fragmentFile, 'utf8')), from),

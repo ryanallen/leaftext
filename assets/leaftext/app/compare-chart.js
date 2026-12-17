@@ -127,8 +127,8 @@ const explanations = new Map([
     'Share a window and ask by voice or text. Leaftext can point to a control or click and type with your approval. Jev can help identify the right control.',
   ],
   [
-    'Keep working with the laptop closed',
-    'Can a task keep running while your computer sleeps? Leaftext runs the agents on your computer, so they pause when it sleeps.',
+    'Discord, Slack or iMessage',
+    'Message your Wisp in Discord, Slack or iMessage on Mac. Ask it to split a job among your agents and send you the results.',
   ],
 ]);
 const [yes, no] = [
@@ -181,6 +181,7 @@ export function agentChart(markdown) {
     .join('');
   if (shown.size !== explanations.size) throw new Error('Incomplete front page comparison');
   return `<section class="compare-chart"><h2>Compare agent apps</h2><table aria-label="Compare agent apps"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
+    <p class="scope">A check in the last row means at least one service. Wisp supports Discord and Slack, plus iMessage on Mac.</p>
     <p class="scope">Built-in features only. Pi offers <a href="https://pi.dev/packages/%40ctliz/agent-intercom-pi">Agent Intercom</a> as an extension.</p>
     <a class="more" href="docs/05-agent-apps.md">Full comparison ↗</a></section>`;
 }

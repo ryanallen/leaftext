@@ -113,6 +113,8 @@ try {
     } catch {}
   }
   const documents = listing.documents || [];
+  const revision = document.body?.dataset?.homeRevision;
+  const sourcePath = (path) => path === listing.frontPage && revision ? at(path) + '?v=' + revision : at(path);
   // Only leaftext.com's listing names one; every other site draws its landing as the app draws any document.
   const frontPage = typeof listing.frontPage === 'string' && listing.frontPage ? await frontPageFor(listing.frontPage) : null;
   // A name no layout answers to is drawn plain, as an older listing's would be.
@@ -128,7 +130,7 @@ try {
     loadRenderer: (url, fetchWith) => loadRenderer(url, fetchWith, url === RENDERER ? rendererCompiling : null),
     fetch: fetched,
     // Documents keep their bytes; the host decodes only a glossary it reads for terms.
-    read: async (path) => new Uint8Array(await (await fetched(at(path))).arrayBuffer()),
+    read: async (path) => new Uint8Array(await (await fetched(sourcePath(path))).arrayBuffer()),
   });
 
   // Where the documents are served from, which is where their pictures are too. A folder export's page sits at the top of the site and every document under `source/`, so a picture beside a document is only reachable through that folder joined with the document's own — without this the page asks the top of the site for it and gets the broken-picture mark. A site served in place tells it nothing, because there the address as written already resolves.
