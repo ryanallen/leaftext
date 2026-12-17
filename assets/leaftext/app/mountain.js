@@ -1,3 +1,40 @@
+// One outline per night. The curved edge flattens at quarter, then bends back into a crescent.
+export function lunarCycle(day) {
+  const age = day % 28;
+  const edge = Math.cos((Math.PI * age) / 14);
+  const lit = new Path2D();
+  if (age !== 14) {
+    const pole = Math.PI / 2;
+    lit.arc(0, 0, 1, -pole, pole, true);
+    if (age === 7 || age === 21) lit.lineTo(0, -1);
+    else lit.ellipse(0, 0, Math.abs(edge), 1, 0, pole, -pole, edge > 0);
+    lit.closePath();
+  }
+  return {
+    light: (1 + edge) / 2,
+    draw(ctx, moon, u, sunColor) {
+      ctx.beginPath();
+      ctx.arc(0, 0, 1, 0, 2 * Math.PI);
+      ctx.fillStyle = moon ? '#06112355' : sunColor;
+      ctx.fill();
+      if (moon) {
+        if (age > 14) ctx.scale(-1, 1);
+        ctx.fillStyle = '#fff4cf';
+        ctx.fill(lit);
+      }
+      // An annular solar eclipse at new moon and a lunar eclipse at full, every other month.
+      if (day !== (moon ? 28 : 14)) return;
+      const x = (u - 0.125) * 55;
+      if (Math.abs(x) > 2.4) return;
+      ctx.clip();
+      ctx.beginPath();
+      ctx.arc(x, moon ? 0.45 : 0, moon ? 1.3 : 0.91, 0, 2 * Math.PI);
+      ctx.fillStyle = moon ? '#26324c' : '#222e42';
+      ctx.fill();
+    },
+  };
+}
+
 // One day takes 88 seconds. Cache the ridge silhouettes and deform each pine from its trunk.
 export function installMountain(root, held, signal) {
   const canvas = root.querySelector('.art');
@@ -42,25 +79,6 @@ export function installMountain(root, held, signal) {
     ctx.arc(x, y, size, 0, TAU);
     ctx.fillStyle = color;
     ctx.fill();
-  }
-  function drawMoon(radius) {
-    ctx.scale(radius, radius);
-    const light = ctx.createRadialGradient(-0.32, -0.36, 0.08, 0, 0, 1);
-    light.addColorStop(0, '#fffbe4');
-    light.addColorStop(0.83, '#fff4cf');
-    light.addColorStop(1, '#f6e6c1');
-    point(0, 0, 1, light);
-    ctx.clip();
-    for (const [x, y, size] of [
-      [-0.39, -0.33, 0.21],
-      [-0.58, 0.27, 0.095],
-      [0.31, 0.46, 0.16],
-      [0.56, -0.25, 0.08],
-      [-0.09, 0.72, 0.047],
-    ]) {
-      point(x, y + size * 0.13, size, '#fffde994');
-      point(x, y, size, '#b5a17b35');
-    }
   }
   function pine(g, x, y, h) {
     g.save();
@@ -302,13 +320,12 @@ export function installMountain(root, held, signal) {
       }
       positionHandle(x, y, radius, rect);
       if (y < belowRidge) {
-        const brightness = (moon ? 0.32 : 0.25 + dusk * 0.43) * smooth((belowRidge - y) / 160);
+        const brightness = (moon ? 0.03 + cycle.light * 0.29 : 0.25 + dusk * 0.43) * smooth((belowRidge - y) / 160);
         glow(x, y, moon ? 180 : 285, moon ? '#abcfff' : '#ffaf4f', brightness);
         ctx.save();
         ctx.translate(x, y);
-        ctx.scale(1, ratio / 1.44);
-        if (moon) drawMoon(radius);
-        else point(0, 0, radius, mix('ef704a', 'ffdd72', dusk));
+        ctx.scale(radius, (radius * ratio) / 1.44);
+        cycle.draw(ctx, moon, u, moon ? null : mix('ef704a', 'ffdd72', dusk));
         ctx.restore();
       }
     }
@@ -367,6 +384,8 @@ export function installMountain(root, held, signal) {
   const start = () => (preferred.matches ? 0.898 : 0.458);
   let progress = held?.progress ?? start(),
     paused = held?.paused ?? reduced.matches;
+  let lunarDay = held?.lunarDay ?? 0,
+    cycle = lunarCycle(lunarDay);
   let manual = held?.manual ?? null,
     pointer = null,
     position,
@@ -396,7 +415,14 @@ export function installMountain(root, held, signal) {
     frame = 0;
     if (!visible || covered || document.hidden || paused || !root.isConnected) return;
     if (now - last >= 40) {
-      if (last) progress = (progress + min(100, now - last) / 88000) % 1;
+      if (last) {
+        progress += min(100, now - last) / 88000;
+        if (progress >= 1) {
+          progress -= 1;
+          lunarDay = (lunarDay + 1) % 56;
+          cycle = lunarCycle(lunarDay);
+        }
+      }
       last = now;
       render(progress);
     }
@@ -513,7 +539,7 @@ export function installMountain(root, held, signal) {
   render(progress);
   play();
   return {
-    state: () => ({ paused, progress, manual }),
+    state: () => ({ paused, progress, manual, lunarDay }),
     cover(value) {
       covered = value;
       play();
