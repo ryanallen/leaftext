@@ -53,6 +53,90 @@ export function installMountain(root, held, signal) {
     el.height = h;
     return el;
   }
+  const title = root.querySelector('.title h1');
+  const beams = surface(1, 1);
+  beams.className = 'rays';
+  beams.setAttribute('aria-hidden', 'true');
+  title.before(beams);
+  const rays = beams.getContext('2d');
+  const letters = surface(1, 1).getContext('2d');
+  const scratch = surface(1, 1).getContext('2d');
+  let lightX, lightY, scale, sunlight, moonlight;
+  // Measure on resize so the rays follow the italic word and both lines on phones.
+  function traceTitle() {
+    const box = title.getBoundingClientRect();
+    const art = canvas.getBoundingClientRect();
+    const parent = title.parentElement.getBoundingClientRect();
+    const size = parseFloat(getComputedStyle(title).fontSize);
+    const w = min(parent.width, size * 11);
+    const h = box.height + size * 2.6;
+    if (!w || !h) return;
+    scale = min(0.5, 384 / w, 128 / h);
+    const x = box.left + (box.width - w) / 2;
+    const y = box.top - size * 1.3;
+    lightX = art.left - x;
+    lightY = art.top - y;
+    beams.style.left = x - parent.left + 'px';
+    beams.style.top = y - parent.top + 'px';
+    beams.style.width = w + 'px';
+    beams.style.height = h + 'px';
+    for (const layer of [letters.canvas, scratch.canvas, beams]) {
+      layer.width = Math.ceil(w * scale);
+      layer.height = Math.ceil(h * scale);
+    }
+    // Fade before the cropped sides on wide screens and before the navigation on phones.
+    function tint(color) {
+      const wide = w < parent.width;
+      const gradient = rays.createLinearGradient(0, 0, wide ? beams.width : 0, wide ? 0 : beams.height);
+      gradient.addColorStop(0, color + '00');
+      gradient.addColorStop(wide ? 0.17 : 0.29, color);
+      gradient.addColorStop(0.83, color);
+      gradient.addColorStop(1, color + '00');
+      return gradient;
+    }
+    sunlight = tint('#ffae44');
+    moonlight = tint('#a7d7ff');
+    const text = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    letters.scale(scale, scale);
+    for (let node; (node = text.nextNode());) {
+      const style = getComputedStyle(node.parentElement);
+      letters.font = style.fontStyle + ' ' + style.fontSize + ' ' + style.fontFamily;
+      letters.letterSpacing = style.letterSpacing;
+      for (const word of node.data.matchAll(/\S+/g)) {
+        range.setStart(node, word.index);
+        range.setEnd(node, word.index + word[0].length);
+        const bounds = range.getBoundingClientRect();
+        letters.fillText(word[0], bounds.left - x, bounds.top - y + bounds.height * 0.8);
+      }
+    }
+  }
+  // Each pass doubles the light samples along the line from the disk through the type.
+  function castLight(x, y, moon, strength) {
+    const w = beams.width, h = beams.height;
+    if (!scale || strength <= 0) {
+      rays.clearRect(0, 0, w, h);
+      return;
+    }
+    const cx = (lightX + x) * scale, cy = (lightY + y) * scale;
+    let source = letters.canvas, zoom = 1.009, fade = 0.958;
+    for (let i = 0; i < 6; i++) {
+      const out = i % 2 ? rays : scratch;
+      out.globalCompositeOperation = 'copy';
+      out.globalAlpha = 1 / (1 + fade);
+      out.drawImage(source, 0, 0);
+      out.globalCompositeOperation = 'lighter';
+      out.globalAlpha = fade / (1 + fade);
+      out.drawImage(source, cx * (1 - zoom), cy * (1 - zoom), w * zoom, h * zoom);
+      source = out.canvas;
+      zoom *= zoom;
+      fade *= fade;
+    }
+    rays.globalCompositeOperation = 'source-in';
+    rays.globalAlpha = strength * (moon ? 0.58 : 0.74);
+    rays.fillStyle = moon ? moonlight : sunlight;
+    rays.fillRect(0, 0, w, h);
+  }
   const ctx = canvas.getContext('2d', { alpha: false });
   const rgb = (s) => s.match(/../g).map((v) => parseInt(v, 16));
   function blend(a, b, x) {
@@ -183,10 +267,11 @@ export function installMountain(root, held, signal) {
     pine(g, 130, 556, 536);
     return { x, y, h, pic, phase: r() * TAU };
   });
-  const forest = surface(1440, 1000),
+  // The moving pines only occupy the two lower corners. Pack those strips side by side.
+  const forest = surface(640, 620),
     fg = forest.getContext('2d');
   function wind(t, col) {
-    fg.clearRect(0, 0, 1440, 1000);
+    fg.clearRect(0, 0, 640, 620);
     for (let { x, y, h, pic, phase } of trees) {
       let wave = t * TAU,
         gust = sin(3 * wave - x * 0.005) * 0.45 + sin(5 * wave - x * 0.008 + phase * 0.23) * 0.27 + sin(9 * wave + phase) * 0.12;
@@ -196,7 +281,7 @@ export function installMountain(root, held, signal) {
           bend = (0.025 + 0.074 * gust + 0.008 * sin(wave * 9 + phase + u)) * u * u * h;
         const height = h / 14;
         fg.save();
-        fg.translate(x + last, y - i * height);
+        fg.translate((x < 720 ? x : x - 800) + last, y - 380 - i * height);
         fg.transform(1, 0, (last - bend) / height, 1, 0, 0);
         fg.drawImage(pic, 0, 556 - (i + 1) * 38, 260, 39, -h * 0.244, -height, h * 0.488, (height * 39) / 38);
         fg.restore();
@@ -205,9 +290,10 @@ export function installMountain(root, held, signal) {
     }
     fg.globalCompositeOperation = 'source-in';
     fg.fillStyle = col;
-    fg.fillRect(0, 0, 1440, 1000);
+    fg.fillRect(0, 0, 640, 620);
     fg.globalCompositeOperation = 'source-over';
-    ctx.drawImage(forest, 0, 0);
+    ctx.drawImage(forest, 0, 0, 320, 620, 0, 380, 320, 620);
+    ctx.drawImage(forest, 320, 0, 320, 620, 1120, 380, 320, 620);
   }
   const stars = Array.from({ length: 430 }, () => [r() * 1440, r() * 560, 0.35 + 1.35 * r() ** 4, r() * TAU]);
   const sparks = Array.from({ length: 54 }, () => [r() < 0.5 ? r() * 235 : 1440 - r() * 235, 530 + r() * 425, r() * TAU, r()]);
@@ -222,27 +308,28 @@ export function installMountain(root, held, signal) {
   gg.putImageData(dust, 0, 0);
   const fleck = ctx.createPattern(grain, 'repeat');
   function birds(t, dark) {
+    // The flight spans dawn. Only reset its clock with the entire formation offscreen.
     const u = (t + 0.14) % 1;
-    if (u > 0.47) return;
-    const x = (u / 0.47) * 1650 - 90;
+    const x = u * 3300 - 90;
+    if (dark === 1 || x > 1440 + 3 * 51 + 15) return;
     for (let i = 0; i < 7; i++) {
       let k = i % 2 ? 1 : -1,
         dx = (i + 1) >> 1,
-        y = 370 + sin(16 * t + i * 0.23) * 19 + dx * k * 22;
-      let z = sin(t * TAU * 94 - i * 2.7),
+        y = 370 + sin(16 * u + i * 0.23) * 19 + dx * k * 22;
+      let z = sin(u * TAU * 82 - i * 2.7),
         a = 11 + 4 * cos(i * 5),
-        lift = a * (0.3 + 0.5 * z);
+        lift = a * (0.32 + 0.43 * z);
       ctx.save();
       ctx.translate(x - dx * 51, y);
-      ctx.rotate(-0.18 + 0.065 * sin(t * TAU * 4 + i));
+      ctx.rotate(-0.18 + 0.065 * sin(u * TAU * 4 + i));
       ctx.globalAlpha = (1 - dark) * (0.86 - 0.11 * dx) * (0.14 + 0.86 * smooth((abs(x - dx * 51 - 720) - 236) / 115));
       ctx.fillStyle = '#162921';
       ctx.beginPath();
       ctx.moveTo(-a, -lift);
       ctx.quadraticCurveTo(-a * 0.5, -lift - 3, 0, 0);
       ctx.quadraticCurveTo(a * 0.48, -lift - 3, a, -lift);
-      ctx.quadraticCurveTo(a * 0.6, -lift, 0, 3);
-      ctx.quadraticCurveTo(-a * 0.54, -lift, -a, -lift);
+      ctx.quadraticCurveTo(a * 0.6, -lift * 0.75, 0, 3);
+      ctx.quadraticCurveTo(-a * 0.54, -lift * 0.75, -a, -lift);
       ctx.fill();
       ctx.restore();
     }
@@ -319,8 +406,10 @@ export function installMountain(root, held, signal) {
         if (elapsed >= 1) returning = null;
       }
       positionHandle(x, y, radius, rect);
+      const visibleLight = smooth((belowRidge - y) / 160);
+      castLight((x * rect.width) / 1440, (y * rect.height) / 1000, moon, visibleLight * (moon ? cycle.light : 1));
       if (y < belowRidge) {
-        const brightness = (moon ? 0.03 + cycle.light * 0.29 : 0.25 + dusk * 0.43) * smooth((belowRidge - y) / 160);
+        const brightness = (moon ? 0.03 + cycle.light * 0.29 : 0.25 + dusk * 0.43) * visibleLight;
         glow(x, y, moon ? 180 : 285, moon ? '#abcfff' : '#ffaf4f', brightness);
         ctx.save();
         ctx.translate(x, y);
@@ -514,6 +603,7 @@ export function installMountain(root, held, signal) {
     }
   });
   const resize = () => {
+    traceTitle();
     if (manual) move(manual.x, manual.y);
     else render(progress);
   };
@@ -524,6 +614,7 @@ export function installMountain(root, held, signal) {
   observer.observe(scene);
   const resizer = new ResizeObserver(resize);
   resizer.observe(scene);
+  resizer.observe(title);
   on(document, 'visibilitychange', play);
   on(reduced, 'change', () => {
     paused = reduced.matches;
@@ -548,6 +639,7 @@ export function installMountain(root, held, signal) {
       observer.disconnect();
       resizer.disconnect();
       cancelAnimationFrame(frame);
+      beams.remove();
     },
   };
 }

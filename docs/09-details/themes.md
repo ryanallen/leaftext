@@ -173,7 +173,7 @@ Each theme has a light and a dark version. Choose one under **Appearance** or le
 
 On leaftext.com, the guides follow your system appearance on your first visit. Choose a theme in the reader to use its colors and fonts. Your browser remembers that choice separately from the desktop app.
 
-On the homepage, a day lasts 88 seconds. The first moon is full. It shrinks a little each night, then grows back to full over 28 nights. Click the sun or moon to pause the sky. Drag it to move it, then click again to resume.
+On the homepage, a day lasts 88 seconds. The first moon is full. It shrinks a little each night, then grows back to full over 28 nights. Click the sun or moon to pause the sky. Drag it to change the angle of the light through the title. Click again to resume.
 
 The homepage fades at sunrise and sunset. The guides and theme gallery fade when you switch appearance. Turn on reduced motion in your system settings for an instant switch and a still sky.
 

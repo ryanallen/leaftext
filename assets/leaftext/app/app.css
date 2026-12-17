@@ -23776,6 +23776,11 @@ body.leaf-paper .leaf-top-sheet-close {
     position: relative;
     z-index: 2;
   }
+  .title .rays {
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+  }
   .actions {
     justify-content: center;
   }
