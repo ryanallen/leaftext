@@ -1,6 +1,6 @@
 # Leaftext
 
-> Claude, meet Codex. Choose your chief of staff. Your Wisp can run on Claude Code, Codex or Antigravity and put all three to work. Source Markdown for every page is linked below.
+> Claude, meet Codex. Pick a chief of staff to coordinate Claude Code, Codex and Antigravity. Source Markdown for every page is linked below.
 
 ## Pages
 

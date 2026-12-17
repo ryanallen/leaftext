@@ -1,11 +1,11 @@
 # Leaftext — full page index
 
-> Claude, meet Codex. Choose your chief of staff. Your Wisp can run on Claude Code, Codex or Antigravity and put all three to work. Every canonical page, its human URL, its raw Markdown source, and a short description. Fetch the .md URLs for clean, JS-free text.
+> Claude, meet Codex. Pick a chief of staff to coordinate Claude Code, Codex and Antigravity. Every canonical page, its human URL, its raw Markdown source, and a short description. Fetch the .md URLs for clean, JS-free text.
 
 ## Claude, meet Codex.
 - Page: https://leaftext.com/
 - Markdown: https://leaftext.com/README.md
-- Summary: Choose your chief of staff. Your Wisp can run on Claude Code, Codex or Antigravity and put all three to work.
+- Summary: Pick a chief of staff to coordinate Claude Code, Codex and Antigravity.
 
 ## Rendering
 - Page: https://leaftext.com/docs/01-features/01-rendering.html

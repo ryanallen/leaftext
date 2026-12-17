@@ -23993,6 +23993,11 @@ body.leaf-paper .leaf-top-sheet-close {
     margin: 12px 0 0;
     text-wrap: pretty;
   }
+  .details p + p {
+    margin-top: 6px;
+    font-size: 13px;
+    opacity: .78;
+  }
   h3 {
     font:
       normal 31px/1.1 'Times New Roman',
@@ -24091,7 +24096,7 @@ body.leaf-paper .leaf-top-sheet-close {
     /* Anchor the sky to the downloads so a taller story never moves the moon behind the picker. */
     .art {
       grid-row: 3;
-      top: -54px;
+      top: -40px;
       height: max(480px, 75vw);
       width: 112%;
       left: -6%;

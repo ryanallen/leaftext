@@ -53,6 +53,8 @@ The settings button beside each row opens that account's own view in the same me
 - A text from that number then reaches the wisp with no @ and no command word. Its answer comes back in the same Messages conversation.
 - Nobody else who texts the Mac is answered. **Check everything** sends you a one-line test message.
 
+![Example of a Wisp assigning research, maps, writing and production for a field guide to twelve agents.](../../imgs/wisp-factory-v1.png)
+
 ### Adding an account
 
 - **Add account** sits at the foot of the list. Pick the agent and name the account.

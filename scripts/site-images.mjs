@@ -1,17 +1,9 @@
 #!/usr/bin/env node
-// The pictures the published pages serve, written as lossless WebP on the runner and named that way by the pages the deploy uploads. The site serves 61 paletted PNGs weighing 5,336 KB; the same pixels as lossless WebP weigh 3,318 KB, and every one of the 61 decodes back identical.
+// The hand-over supplies verified lossless WebPs next to the PNG masters in the public repository. The deploy fills any gaps with cwebp and rewrites document references. Original addresses and social previews keep their PNGs.
 //
-//   node scripts/site-images.mjs           name what a publish would write and rewrite
-//   node scripts/site-images.mjs --write    encode every picture and move the pages onto it
-//   node scripts/site-images.mjs --check    self-test the rewrite, offline (`just verify`)
-//
-// **Nothing here ever reaches the repository.** The masters stay PNG, so the three hand-written PNG codecs that read them — `scripts/capture-screenshot.ps1`, `scripts/compose-shots.mjs` and `scripts/check-shot-edges.mjs` — never learn a second format. The publish writes a WebP beside each master and rewrites the pages in the workspace `actions/upload-pages-artifact` takes, the same way `scripts/site-assets.mjs` bakes the front page.
-//
-// The PNG stays beside the WebP in the deployed copy, so an address somebody has already linked to still answers.
-//
-// `index.html`, `docs/index.html` and everything `scripts/seo-gen.mjs` writes are left alone: both pages name `imgs/leaftext.png` as their `og:image` and `twitter:image`, and a social scraper is not the reader's browser.
-//
-// The references come from `scripts/doc-images.mjs`, which is the one scanner for what a page asks for. A second one would rewrite the two worked examples on the theming page into advice naming a file the author does not have.
+//   node scripts/site-images.mjs           report which references would change
+//   node scripts/site-images.mjs --write   prepare missing pictures and rewrite the pages
+//   node scripts/site-images.mjs --check   test the rewrite offline
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
@@ -24,7 +16,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 /** The one folder every picture the site serves lives in. */
 export const PICTURE_DIR = 'imgs';
 
-/** libwebp at full effort. Lossless beats the PNG on all 61 pictures and lossy comes out larger on the set, so there is one setting for every kind of picture. Method 6 is where the saving lives: method 0 leaves 1,372 KB of it on the table. */
+/** Match the lossless settings used when preparing pictures before the push. */
 export const ENCODE = ['-lossless', '-q', '100', '-m', '6'];
 
 /** Every picture under `imgs/`, repo-relative. */
@@ -79,7 +71,7 @@ export function rewritePage(page, text) {
 /**
  * Every reference a rewrite of this page would leave pointing at nothing.
  *
- * A page naming a picture nobody encoded is a broken frame, which is worse than the heavier picture this replaces — so the publish stops on one. Whether a picture is there is handed in rather than read, because the encoder only ever runs on the runner and this is the half `just verify` can prove.
+ * The offline test supplies the available pictures. Publication checks the actual files before writing any page.
  */
 export function strandedIn(page, text, there = (path) => existsSync(join(root, path))) {
   return rewritePage(page, text)
@@ -130,7 +122,7 @@ function writePublished() {
   for (const picture of found) {
     const webp = asWebp(picture);
     before += statSync(join(root, picture)).size;
-    // A cache restored from an earlier run has already paid for this one. The key is the contents of the pictures folder, so a restored WebP is always the one this master would produce.
+    // Only older publications without prepared pictures need the fallback encoder.
     if (existsSync(join(root, webp))) already += 1;
     else {
       try {

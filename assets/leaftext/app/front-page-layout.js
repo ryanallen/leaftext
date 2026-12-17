@@ -117,7 +117,7 @@ const docs = '<a href="docs/">Docs</a>';
 const agents = ['Claude Code', 'Codex', 'Antigravity'];
 const iconsByAgent = [
   Array.from({ length: 12 }, (_, i) => '<path transform="rotate(' + i * 30 + ' 12 12)" d="M12 3v6"/>').join(''),
-  '<path d="m5 7 5 5-5 5m8 0h6"/>',
+  '<path fill="currentColor" stroke="none" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/>',
   '<path d="M2 18C8 18 7 5 12 5s4 13 10 13c-7 0-7-7-10-7s-3 7-10 7" fill="currentColor" stroke="none"/>',
 ];
 
@@ -139,32 +139,32 @@ function stories() {
   ).join('');
   const views = [
     ['chief', 'Chief of staff', 'Your chief of staff', `
-      <h2>Who runs your Wisp?</h2>
+      <h2>Who leads the team?</h2>
       <div class="agents">${team}</div>
-      <div class="request">Turn my podcast into a newsletter. Pull the best quotes, too.</div>
-      <div class="speaker">Wisp <small>Running on Codex</small></div>
-      <p>I’ll have Claude draft the newsletter and Antigravity pull quotes. I’ll check each quote against the recording and send you the draft.</p>`],
+      <div class="request">Turn my podcast into a newsletter with the best quotes.</div>
+      <div class="speaker">Codex <small>Chief of staff</small></div>
+      <p>Claude will draft the newsletter. Antigravity will pick the quotes. I’ll check each one against the recording.</p>`],
     ['factory', 'AI factory', '12 agents · 1 field guide', `
       <div class="assignment"><h2>Build a guide to Sedona.</h2><div class="legend">${team}</div></div>
-      <div class="lead">✦ Wisp · Chief of staff</div>
+      <div class="lead">✦ Codex · Chief of staff</div>
       <div class="teams">${groups}</div>
-      <p>Wisp brings all twelve agents together over the Leaftext intercom and sends you the finished guide.</p>`],
-    ['night', 'Night shift', 'Your night shift', `
+      <p>Codex combines the four teams’ work into one guide and sends it to you.</p>`],
+    ['night', 'Night shift', 'Wisp, your overnight assistant', `
       <div class="overnight">
         <div><div class="time">10:18 PM · Discord</div>
-          <div class="request">We launch tomorrow. Check the store while I sleep. Flag anything that needs me.</div>
+          <div class="request">Check the store before tomorrow’s launch. What needs my attention?</div>
           <div class="speaker">Wisp <small>10:19 PM</small></div>
-          <p>Codex is testing checkout. Claude has the product pages and Antigravity is checking stock. I’ll send you one report.</p>
+          <p>I’ll check prices, stock and checkout. You’ll have a report by 7.</p>
         </div>
         <div><div class="time">7:00 AM · Wisp</div>
-          <h2>One call before launch.</h2>
-          <p>All six test orders went through. Claude caught two outdated shipping dates.</p>
-          <p class="decision">The blue jacket sold out overnight. Should I hide it or take preorders?</p>
+          <h2>One decision before launch.</h2>
+          <p>Prices match the catalog. All six test orders went through.</p>
+          <p class="decision">The blue jacket sold out. Hide it or take preorders?</p>
         </div>
       </div>
-      <small class="awake">Wisp can keep working with the window closed while your computer stays awake.</small>`],
+      <small class="awake">Wisp keeps working with the window closed while your computer stays awake.</small>`],
   ];
-  return `<div class="stage" role="group" aria-label="Wisp examples">
+  return `<div class="stage" role="group" aria-label="Agent teamwork examples">
     ${views.map(([id], i) => `<input type="radio" name="wisp-story" id="show-${id}" aria-controls="story-${id}"${i === 0 ? ' checked' : ''}>`).join('')}
     <div class="picker">${views.map(([id, label]) => `<label for="show-${id}">${label}</label>`).join('')}</div>
     <div class="stories">${views.map(([id, , title, content]) =>
@@ -201,7 +201,9 @@ export function layoutFrontPage(html) {
   const line = paragraphs(intro)[0];
   const buttons = [...intro.matchAll(/<a\b[^>]*href="([^"]+\.(?:exe|dmg))"[^>]*>/g)];
   if (!title || !line || buttons.length !== 2 || !buttons[0][1].endsWith('.exe')) throw new Error('Missing README title, lead or downloads');
-  const features = [...sectionOf(all, PRINCIPLES_ID).matchAll(/<li>\s*<strong>(.*?)<\/strong>\s*([\s\S]*?)<\/li>/g)];
+  const principles = sectionOf(all, PRINCIPLES_ID);
+  const features = [...principles.matchAll(/<li>\s*<strong>(.*?)<\/strong>\s*([\s\S]*?)<\/li>/g)];
+  const note = paragraphs(principles).find(p => p.includes('iMessage')) || '';
   if (features.length !== 3) throw new Error('Expected three features under Working together');
   const chart = sectionOf(all, COMPARE_ID).match(/<section class="compare-chart">[\s\S]*?<\/section>/)?.[0];
   if (!chart) throw new Error('Missing comparison');
@@ -219,7 +221,7 @@ export function layoutFrontPage(html) {
       </div>
       ${stories()}
     </div>
-    <div class="wrap details">${features.map(([, name, words]) => '<section><h3>' + name + '</h3><p>' + words + '</p></section>').join('')}</div>
+    <div class="wrap details">${features.map(([, name, words]) => '<section><h3>' + name + '</h3><p>' + words + '</p>' + (words.includes('iMessage') ? note : '') + '</section>').join('')}</div>
     <div id="compare" class="wrap compare">${chart.replace(/\sdata-leaf-proof="[^"]*"/g, '')}</div>
     <footer class="wrap">${brand}<div class="links">${docs}<a href="${INSTALL_GUIDE}#install">Install help</a><a href="#get">Download ↑</a></div></footer>
   </div>${pager}</article>`;

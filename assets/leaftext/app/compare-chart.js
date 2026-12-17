@@ -128,7 +128,7 @@ const explanations = new Map([
   ],
   [
     'Discord, Slack or iMessage',
-    'Message your Wisp in Discord, Slack or iMessage on Mac. Ask it to split a job among your agents and send you the results.',
+    'Ask Wisp, your personal assistant, to split a job among your agents and report back via Discord, Slack or iMessage on Mac.',
   ],
 ]);
 const [yes, no] = [

@@ -1,6 +1,6 @@
 # Claude, meet Codex.
 
-Choose your chief of staff. Your Wisp can run on Claude Code, Codex or Antigravity and put all three to work.
+Pick a chief of staff to coordinate Claude Code, Codex and Antigravity.
 
 {{{icon:windows[Download for Windows](https://github.com/ryanallen/leaftext/releases/latest/download/leaftext-windows-x86_64.exe)}}} {{{icon:apple[Download for macOS](https://github.com/ryanallen/leaftext/releases/latest/download/leaftext-macos-universal.dmg)}}}
 
@@ -12,9 +12,11 @@ Free · Windows 10+ and macOS Universal · **[Installation help](docs/02-install
 
 ## Working together
 
-- **Message your agent** Chat in Leaftext, Slack or Discord. On Mac, you can use iMessage too.
-- **Control desktop apps** Say what you want. Jev can help find the right control. You approve each click.
-- **Edit the work yourself** Change a Word paragraph, an Excel cell or a PowerPoint slide. Open code in Monaco.
+- **Message your agent** Chat in Leaftext, Slack, Discord or iMessage\*.
+- **Control desktop apps** Your agent finds the right button. You approve each click.
+- **Edit your files** Work on Word, Excel and PowerPoint files alongside your code.
+
+\* iMessage requires a Mac.
 
 ## Running in your browser
 
@@ -67,9 +69,9 @@ Every feature is an app you open in the same window.
 
 Claude Code, Codex and Google Antigravity can send requests to each other over the intercom. One agent can edit a file while another checks the result. [Choose an agent and model](docs/01-features/10-agents.md#run-the-agent-in-a-console).
 
-Give your Wisp a field guide to produce. It can divide research, maps, writing and production among a dozen agents, then send you one finished book.
+Ask Codex for a field guide to Sedona. It can split the work among twelve agents and send you one finished book.
 
-![Wisp assigns twelve agents to research, map, write and publish a Sedona field guide.](imgs/wisp-factory-v1.png)
+![Codex assigns twelve agents to research, map, write and publish a Sedona field guide.](imgs/wisp-factory-v2.png)
 
 ## Your own bot
 
