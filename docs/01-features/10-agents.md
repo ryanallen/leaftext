@@ -11,6 +11,7 @@ Each agent runs in a console next to the page you are reading. It uses your own 
 - **Teams** — agents message each other, start helpers and wait on them.
 - **Schedules** — an agent started on a clock, every morning or once.
 - **Checks** — a turn ends only when your project's checks pass.
+- **Desktop Control** — an agent over any app on your screen, by voice or text.
 
 ## Run the agent in a console
 
@@ -87,6 +88,12 @@ See [the details →](../09-details/agents.md#an-agent-starts-another-and-waits-
 An agent can look at another window on your computer and click and type in it, such as a browser you are signed in to. It asks you first, in a box only you can answer. A notice says which window it is driving, with a Stop button.
 
 See [the details →](../09-details/agents.md#an-agent-drives-your-other-windows)
+
+### Desktop Control
+
+**+ New → Desktop Control** puts a small strip at the top of your screen with Claude Code, Codex or Antigravity. Type or say what you want, then choose the window to share. Shared for guidance only, the agent circles the control and writes a note, and you press it yourself. With control allowed, it clicks and types, and you review each action first. Stop ends the sharing at once.
+
+See [the details →](../09-details/agents.md#desktop-control)
 
 ### Closing the last window
 

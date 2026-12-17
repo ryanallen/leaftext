@@ -90,6 +90,10 @@ A `.json`, `.yaml` or `.yml` file. Leaftext reads it as a page — headed sectio
 
 An [appearance](GLOSSARY.md#appearance) that shows the light variant between 09:00 and 18:00 local time and the dark variant otherwise.
 
+## Desktop Control
+
+The strip **+ New → Desktop Control** puts at the top of your screen, holding Claude Code, Codex or Antigravity over any other app. You type or say a request and choose the window to share: for guidance only, the agent circles the control and leaves a note while you press it; with control allowed, it clicks and types, and each action waits for your review first. See [Agents](01-features/10-agents.md#desktop-control).
+
 ## Email file
 
 An `.eml`, `.mht` or `.mhtml` file — what Gmail, Outlook and Apple Mail export. Leaftext opens it as the message it carries: subject, address fields, the body, inline images and a list of attachments. Nothing in it reaches the network. See [Rendering](01-features/01-rendering.md#email-eml).

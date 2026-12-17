@@ -77,7 +77,7 @@ Free, on macOS and Windows.
 
 ## Run your agents as a team
 
-Claude Code, Codex and Antigravity run in consoles beside your files, each on its own account. They message each other, start helpers and wait on them, and drive your other windows, with nobody carrying messages between them, and the installed app is a tool server they reach to read, edit and save the page in front of you. **[Your own AI agent in Leaftext →](docs/01-features/10-agents.md)**
+Claude Code, Codex and Antigravity run in consoles beside your files, each on its own account. They message each other, start helpers and wait on them, and drive your other windows, or work over any app through Desktop Control by voice or text, with nobody carrying messages between them, and the installed app is a tool server they reach to read, edit and save the page in front of you. **[Your own AI agent in Leaftext →](docs/01-features/10-agents.md)**
 
 ## Your own bot
 

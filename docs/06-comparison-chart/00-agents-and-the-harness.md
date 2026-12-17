@@ -30,6 +30,7 @@
 | Helpers ask their starter | [✅][l-agent-start] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Remote agents join | [✅][l-agent-tell] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Agents drive other windows | [✅][l-agent-drive] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Agent over any app | [✅][l-desktop-control] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Ask agent about passage | [✅][l-agent-passage] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Circling agent warned | [✅][l-agent-circle] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Agent plugin install | [✅][l-agent-plugin] | ? | [❌][t-seen] | [❌][c-seen] |
@@ -78,6 +79,7 @@
 [l-agent-close]: ../01-features/10-agents.md#closing-the-last-window
 [l-agent-schedule]: ../01-features/10-agents.md#scheduled
 [l-agent-drive]: ../01-features/10-agents.md#an-agent-drives-your-other-windows
+[l-desktop-control]: ../01-features/10-agents.md#desktop-control
 [l-agent-drop]: ../01-features/10-agents.md#run-the-agent-in-a-console
 [l-agent-folder]: ../01-features/10-agents.md#the-agents-status-under-its-console
 [l-agent-fork]: ../01-features/10-agents.md#fork-and-compare

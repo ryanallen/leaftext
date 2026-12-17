@@ -82,6 +82,7 @@ export const COMMANDS = {
   consoleAgentState: [REFUSED, 'a published page has no console, so no agent runs in one'],
   consolePrompt: [REFUSED, 'a published page has no console, so no agent is sent a prompt in one'],
   focusConsole: [REFUSED, 'a published page has no console to bring forward'],
+  driveSession: [REFUSED, 'a published page has no local console or desktop permissions'],
   driveStop: [REFUSED, 'a published page has no console whose agent could drive a window'],
   sendPassage: [REFUSED, 'a published page has no console, so no agent can be sent a passage'],
   defineTerm: [REFUSED, 'a published page writes no file beside the document and has no console agent to write a glossary entry'],

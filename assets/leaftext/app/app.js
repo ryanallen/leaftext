@@ -48190,6 +48190,37 @@ function consoleHistoryReady(id, entry) {
   startConsoleCommand(id, entry, null, record, '/resume');
 }
 
+let desktopPalette;
+window.leafDesktopPaint = () => {
+  const style = getComputedStyle(document.documentElement);
+  const token = name => style.getPropertyValue('--lt-' + name).trim();
+  const names = ['chevron-down', 'check', 'close', 'microphone', 'open-outside'];
+  const colors = ['surface-elevated', 'surface', 'foreground', 'border', 'danger', 'danger-foreground'];
+  const urls = names.map(name => token('icon-' + name).match(/^url\(["']?(data:image\/svg\+xml,[^"]+?)["']?\)$/)?.[1]);
+  if (urls.some(url => !url || url.length > 8192)) return null;
+  const key = JSON.stringify([...urls, ...colors.map(token)]);
+  if (desktopPalette?.key === key) return desktopPalette.result;
+  const pending = desktopPalette = { key, result: null };
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 32;
+  const paint = canvas.getContext('2d', { willReadFrequently: true });
+  const rgb = colors.map(name => {
+    paint.fillStyle = token(name);
+    paint.fillRect(0, 0, 1, 1);
+    return Array.from(paint.getImageData(0, 0, 1, 1).data.slice(0, 3));
+  });
+  Promise.all(urls.map(async url => {
+    const icon = new Image(32, 32);
+    icon.src = url;
+    await icon.decode();
+    paint.clearRect(0, 0, 32, 32);
+    paint.drawImage(icon, 0, 0, 32, 32);
+    const pixels = paint.getImageData(0, 0, 32, 32).data;
+    return Array.from({ length: 1024 }, (_, i) => pixels[4 * i + 3]);
+  })).then(masks => { pending.result = { rgb, masks }; }).catch(() => { if (desktopPalette === pending) desktopPalette = null; });
+  return null;
+};
+
 var newMenuButton = document.getElementById('newButton');
 
 function newMenuHostAnswers(command) {
@@ -48490,6 +48521,8 @@ window.leafNewMenuFolderListed = (request, listing) => {
   if (first) leafFocusForKeyboard(first);
 };
 
+window.leafDesktopFolderMissing = path => openNewMenuFolder(path);
+
 window.leafNewMenuFolderChosen = (request, path) => {
   if (path && request === newMenuFolder.request) openNewMenuFolder(path);
 };
@@ -48548,6 +48581,11 @@ function newMenuMainRows() {
       run: () => send({ command: 'newConsole', path: folder }),
     });
   }
+  if (newMenuHostAnswers('driveSession')) rows.push({
+    label: 'Desktop Control',
+    icon: '<span class="lt-icon lt-icon-computer" aria-hidden="true"></span>',
+    run: () => send({ command: 'driveSession', path: newMenuFolderPath() || '' }),
+  });
   if (newMenuHostAnswers('agentLaunch')) rows.push('separator', ...agentLaunchRows());
   if (starts && newMenuHostAnswers('newMenuFolderList')) rows.push(newMenuDesignsRow());
   if (newMenuHostAnswers('consoleCompare')) rows.push({ label: 'Compare agents', title: 'Send one prompt to two agents side by side', icon: '<span class="lt-icon lt-icon-split" aria-hidden="true"></span>', keepOpen: true, run: () => agentLaunchShow('compare') });

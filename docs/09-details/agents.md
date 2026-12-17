@@ -465,6 +465,36 @@ The settings button beside each row opens that account's own view in the same me
 - On a Mac, macOS asks once whether Leaftext may record the screen, which is how it sees. It asks once more for Accessibility, which is how it clicks and types.
 - Allow both in **System Settings → Privacy & Security**, then start the agent again. Looking at a window on a Mac needs macOS 14 or later.
 
+## Desktop Control
+
+### Opening it
+
+- **+ New → Desktop Control**, the row under Console, opens a strip at the top of the screen. The agent starts in the folder New starts in.
+- The first time, choose Claude Code, Codex or Antigravity, each on an account already signed in on this computer. Leaftext remembers the last one and starts it next time.
+- The agent runs in a console of its own, behind the window. If it asks something there before it is ready, such as whether to trust the folder, that console comes forward and the strip says so.
+- The agent's name on the strip opens its settings: agent, model, reasoning, click and typing speed, instructions and Jev. A change applies in place.
+
+### Asking
+
+- Type a request in the strip and press Return, or turn on **Mic** and say it.
+- Nothing is shared until you choose. **Choose a window** lists the windows on screen, and **Share this window?** offers **Share for guidance only**, **Allow control** or **Cancel**.
+- Shared for guidance, the agent draws a circle round the control and a note beside it. Your clicks pass through the circle, and the note's close button dismisses it. Nothing is pressed.
+- With control allowed, each click, drag or typed text first shows **Review this action**, naming the window, the control and what will happen.
+- **Allow once** lets that one action through. Any change to the window cancels the approval, and a review nobody answers ends after 25 seconds.
+- Moving the mouse or typing yourself pauses the agent. **Continue** checks the window again before it goes on.
+
+### Stopping
+
+- **Stop**, or Escape pressed twice within a second, ends the task and the sharing at once. The strip and your unsent words stay.
+- The strip's close button hides it. The notification area icon or the Dock menu brings it back, and quits.
+- When the agent's own usage passes half of its allowance, Desktop Control pauses once and shows the meter. **Continue** goes on with the microphone off.
+
+### Jev and permissions
+
+- **Jev** is optional and off until you connect it. Paste a Vercel AI Gateway key once in the strip's settings, then turn it on for each account that may use it.
+- On a Mac, macOS asks once for screen recording and Accessibility, and for the microphone the first time Mic is on.
+- Without a permission, the strip names it and keeps your request. A microphone taken away mid-task turns Mic off and keeps the share.
+
 ## The board
 
 ### Opening a board
