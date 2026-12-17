@@ -2,7 +2,7 @@ import { FRONT_LAYOUT_CLASS } from './front-page-layout.js';
 import { installMountain } from './mountain.js';
 import { installAppWindow } from './front-window.js';
 
-/** The class the front page's body wears while the landing is what the reading column holds: `front-page.css` draws the page under it with none of the app's chrome. The bake (`scripts/site-assets.mjs`) reads this name and writes it into the first response; this keeps it true once the app is running. */
+/** The first response and the running page use the same body class to hide the reader controls. */
 export const MARKETING_CLASS = 'front-marketing';
 
 /** The theme families the marketing page draws from when the visitor's theme is Random: the clean, good-looking ones, never the terminal green (`ivy`), on the owner's word of 18 November 2026, 6:29pm. A visitor who chose a family keeps it. The bake writes this list into the front page ahead of the theme bootstrap. */
@@ -38,8 +38,13 @@ export function installFrontMotion(root, held = null) {
   const canvas = page.querySelector('.art');
   const scene = canvas?.getContext?.('2d', { alpha: false }) ? installMountain(page, held, events.signal) : null;
   const stopWindow = installAppWindow(root, { marketing: MARKETING_CLASS, onShow: () => scene?.cover(true), onHide: () => scene?.cover(false) });
-  const second = page.querySelector('.frame2');
-  if (held?.result) second.checked = true;
+  const choices = page.querySelectorAll('input[name="wisp-story"]');
+  for (const choice of choices) {
+    if (choice.id === held?.story) choice.checked = true;
+    on(choice, 'keydown', (e) => {
+      if (e.key.startsWith('Arrow')) e.stopPropagation();
+    });
+  }
   const tips = page.querySelectorAll('.define');
   // Let native controls take Tab and activation keys before the reader handles them.
   on(page, 'keydown', (e) => {
@@ -105,5 +110,5 @@ export function installFrontMotion(root, held = null) {
     if (!root.isConnected || !root.contains(page)) stop();
   });
   watch.observe(root.closest('.reader-column') || root, { childList: true, subtree: true });
-  return { root, stop, hold: () => ({ ...scene?.state(), result: second.checked }) };
+  return { root, stop, hold: () => ({ ...scene?.state(), story: page.querySelector('input[name="wisp-story"]:checked')?.id }) };
 }

@@ -114,28 +114,62 @@ const icons = [
 const brand = '<a class="brand" href="#top"><img alt="" src="/assets/leaf-icon.png">leaftext</a>';
 const docs = '<a href="docs/">Docs</a>';
 
-function exchange(body) {
-  // The image pass switches the README from PNG to WebP before publishing.
-  const frames = ['request', 'result'].map((step, i) => {
-    const shots = ['copperleaf', 'bloodleaf']
-      .map((theme, j) => {
-        const name = 'intercom-' + theme + '-' + step + '-v1';
-        const source = new RegExp('src="([^"]*' + name + '\\.(?:png|webp))"').exec(body);
-        if (!source) throw new Error('Missing intercom picture ' + name);
-        const alt = i ? 'Codex runs the checks. Two pins remain after two imports.' : 'Codex receives an intercom request and fixes duplicate map pins.';
-        return `<img class="${j ? 'afterdark' : 'daylight'}" src="${source[1]}" alt="${j ? '' : alt}" width="1584" height="1194" decoding="async">`;
-      })
-      .join('');
-    const excerpt = i
-      ? '<b>Codex · Test results</b>2 pins remain after importing twice. Console 3 fixed the duplicates in pins.js, and node test.js passed all 3 checks.'
-      : '<b>Intercom · Incoming</b>Please fix the duplicate pins in TrailMapDemo4816/pins.js…<b>Codex · Reply</b>Fixed and saved pins.js. Each pin ID now appears once, with existing pins taking precedence.';
-    return `<figure class="${i ? 'last' : 'first'}">${shots}<figcaption>${excerpt}</figcaption></figure>`;
-  });
-  return `<div class="stage" role="group" aria-label="A real exchange between two Codex agents">
-    <input type="radio" class="frame1" id="fix-pins" name="intercom-view" checked>
-    <input type="radio" class="frame2" id="test-pins" name="intercom-view">
-    <div class="shots">${frames.join('')}</div>
-    <div class="picker"><label for="fix-pins" class="one">1 &nbsp; Codex fixes</label><label for="test-pins" class="two">2 &nbsp; Codex checks</label></div>
+const agents = ['Claude Code', 'Codex', 'Antigravity'];
+const iconsByAgent = [
+  Array.from({ length: 12 }, (_, i) => '<path transform="rotate(' + i * 30 + ' 12 12)" d="M12 3v6"/>').join(''),
+  '<path d="m5 7 5 5-5 5m8 0h6"/>',
+  '<path d="M2 18C8 18 7 5 12 5s4 13 10 13c-7 0-7-7-10-7s-3 7-10 7" fill="currentColor" stroke="none"/>',
+];
+
+function badge(i) {
+  return `<span class="badge agent-${i}"><svg aria-label="${agents[i]}" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${iconsByAgent[i]}</svg></span>`;
+}
+
+function stories() {
+  const team = agents.map((name, i) => '<span>' + badge(i) + name + '</span>').join('');
+  const work = [
+    ['Research', [2, 'Find trailheads'], [0, 'Check permits'], [2, 'Check closures']],
+    ['Maps', [1, 'Plot routes'], [2, 'Mark water stops'], [1, 'Check distances']],
+    ['Writing', [0, 'Draft walks'], [2, 'Write captions'], [0, 'Edit chapters']],
+    ['Production', [0, 'Lay out pages'], [1, 'Test links'], [1, 'Build EPUB']],
+  ];
+  const groups = work.map(([name, ...tasks]) =>
+    '<div class="team"><strong>' + name + '</strong>' +
+    tasks.map(([i, job]) => '<div class="task">' + badge(i) + job + '</div>').join('') + '</div>'
+  ).join('');
+  const views = [
+    ['chief', 'Chief of staff', 'Your chief of staff', `
+      <h2>Who runs your Wisp?</h2>
+      <div class="agents">${team}</div>
+      <div class="request">Turn my podcast into a newsletter. Pull the best quotes, too.</div>
+      <div class="speaker">Wisp <small>Running on Codex</small></div>
+      <p>I’ll have Claude draft the newsletter and Antigravity pull quotes. I’ll check each quote against the recording and send you the draft.</p>`],
+    ['factory', 'AI factory', '12 agents · 1 field guide', `
+      <div class="assignment"><h2>Build a guide to Sedona.</h2><div class="legend">${team}</div></div>
+      <div class="lead">✦ Wisp · Chief of staff</div>
+      <div class="teams">${groups}</div>
+      <p>Wisp brings all twelve agents together over the Leaftext intercom and sends you the finished guide.</p>`],
+    ['night', 'Night shift', 'Your night shift', `
+      <div class="overnight">
+        <div><div class="time">10:18 PM · Discord</div>
+          <div class="request">We launch tomorrow. Check the store while I sleep. Flag anything that needs me.</div>
+          <div class="speaker">Wisp <small>10:19 PM</small></div>
+          <p>Codex is testing checkout. Claude has the product pages and Antigravity is checking stock. I’ll send you one report.</p>
+        </div>
+        <div><div class="time">7:00 AM · Wisp</div>
+          <h2>One call before launch.</h2>
+          <p>All six test orders went through. Claude caught two outdated shipping dates.</p>
+          <p class="decision">The blue jacket sold out overnight. Should I hide it or take preorders?</p>
+        </div>
+      </div>
+      <small class="awake">Wisp can keep working with the window closed while your computer stays awake.</small>`],
+  ];
+  return `<div class="stage" role="group" aria-label="Wisp examples">
+    ${views.map(([id], i) => `<input type="radio" name="wisp-story" id="show-${id}" aria-controls="story-${id}"${i === 0 ? ' checked' : ''}>`).join('')}
+    <div class="picker">${views.map(([id, label]) => `<label for="show-${id}">${label}</label>`).join('')}</div>
+    <div class="stories">${views.map(([id, , title, content]) =>
+      `<section class="story" id="story-${id}"><div class="story-bar"><strong>${title}</strong><small>Example</small></div><div class="story-body">${content}</div></section>`
+    ).join('')}</div>
   </div>`;
 }
 
@@ -183,7 +217,7 @@ export function layoutFrontPage(html) {
           <a class="btn light" aria-label="Download for macOS" href="${buttons[1][1]}">${icons[1]}macOS</a>
         </div>
       </div>
-      ${exchange(body)}
+      ${stories()}
     </div>
     <div class="wrap details">${features.map(([, name, words]) => '<section><h3>' + name + '</h3><p>' + words + '</p></section>').join('')}</div>
     <div id="compare" class="wrap compare">${chart.replace(/\sdata-leaf-proof="[^"]*"/g, '')}</div>

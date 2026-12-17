@@ -1,11 +1,11 @@
 # Leaftext — full page index
 
-> Claude, meet Codex. Leaftext’s intercom lets Claude ask Codex for a fix, then run the tests when Codex replies. Every canonical page, its human URL, its raw Markdown source, and a short description. Fetch the .md URLs for clean, JS-free text.
+> Claude, meet Codex. Choose your chief of staff. Your Wisp can run on Claude Code, Codex or Antigravity and put all three to work. Every canonical page, its human URL, its raw Markdown source, and a short description. Fetch the .md URLs for clean, JS-free text.
 
 ## Claude, meet Codex.
 - Page: https://leaftext.com/
 - Markdown: https://leaftext.com/README.md
-- Summary: Leaftext’s intercom lets Claude ask Codex for a fix, then run the tests when Codex replies.
+- Summary: Choose your chief of staff. Your Wisp can run on Claude Code, Codex or Antigravity and put all three to work.
 
 ## Rendering
 - Page: https://leaftext.com/docs/01-features/01-rendering.html

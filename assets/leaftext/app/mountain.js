@@ -353,6 +353,7 @@ export function installMountain(root, held, signal) {
       style.setProperty('--ink', mode ? '#fff3d9' : '#142820');
       style.setProperty('--paper', mode ? '#0e1828' : '#fbf7eb');
       style.setProperty('--sky', C[0]);
+      style.setProperty('--forest', C[14]);
       style.setProperty('--shade', mode ? '#20384b' : '#e5eddb');
       style.setProperty('--line', mode ? '#aec6e041' : '#21372538');
       root.classList.toggle('night', mode);

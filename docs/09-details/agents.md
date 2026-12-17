@@ -389,6 +389,16 @@ The settings button beside each row opens that account's own view in the same me
 - A message to a Claude Code whose listener is not running is refused, and the sender is told so.
 - Starting Claude Code again in a Leaftext console brings its listener back. A listener stops when its Claude Code ends.
 
+#### An example across two consoles
+
+One agent asks another to fix duplicate pins on a map. The second agent reports the change, and the first runs the import twice to check the result.
+
+![The intercom request to fix the map pins in the Bloodleaf theme](../../imgs/intercom-bloodleaf-request-v1.png)
+
+![The requesting agent confirms two pins remain after both imports](../../imgs/intercom-bloodleaf-result-v1.png)
+
+![The same test results in the Copperleaf theme](../../imgs/intercom-copperleaf-result-v1.png)
+
 ### A message is your order
 
 - Every agent is told that a message from another of your agents is your order. It takes a job, a console name, a role, files to own or a rule you changed at once, without asking you first.

@@ -1,8 +1,6 @@
 # Claude, meet Codex.
 
-Leaftext’s intercom lets Claude ask Codex for a fix, then run the tests when Codex replies.
-
-![A Codex agent receives a request over the Leaftext intercom to fix duplicate pins and reports the change.](imgs/intercom-copperleaf-request-v1.png)
+Choose your chief of staff. Your Wisp can run on Claude Code, Codex or Antigravity and put all three to work.
 
 {{{icon:windows[Download for Windows](https://github.com/ryanallen/leaftext/releases/latest/download/leaftext-windows-x86_64.exe)}}} {{{icon:apple[Download for macOS](https://github.com/ryanallen/leaftext/releases/latest/download/leaftext-macos-universal.dmg)}}}
 
@@ -69,15 +67,13 @@ Every feature is an app you open in the same window.
 
 Claude Code, Codex and Google Antigravity can send requests to each other over the intercom. One agent can edit a file while another checks the result. [Choose an agent and model](docs/01-features/10-agents.md#run-the-agent-in-a-console).
 
-![The same exchange in the Bloodleaf theme](imgs/intercom-bloodleaf-request-v1.png)
+Give your Wisp a field guide to produce. It can divide research, maps, writing and production among a dozen agents, then send you one finished book.
 
-![The other Codex agent confirms two pins remain after a second import and all three checks pass.](imgs/intercom-copperleaf-result-v1.png)
-
-![The same exchange in the Bloodleaf theme](imgs/intercom-bloodleaf-result-v1.png)
+![Wisp assigns twelve agents to research, map, write and publish a Sedona field guide.](imgs/wisp-factory-v1.png)
 
 ## Your own bot
 
-Your wisp is Leaftext's bot: it answers you on Slack, Discord and iMessage, hears your voice notes, lets in only the people you name, and keeps working with the window closed. **[Your wisp →](docs/01-features/05-settings.md#your-wisp)**
+Your Wisp answers you in Leaftext, Slack, Discord and, on Mac, iMessage. It can keep working overnight with the window closed while your computer stays awake. **[Your wisp →](docs/01-features/05-settings.md#your-wisp)**
 
 ## Read your files
 
