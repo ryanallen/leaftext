@@ -36,7 +36,6 @@ header.top:has(#familyPick) {
     background: var(--paper);
     color: var(--ink);
   }
-  .brand-button .brand-word { font: 650 18px/1 Inter, Arial, sans-serif; letter-spacing: -.06em; }
   .reader-layout .document-body {
     color: var(--ink);
     font: 400 17px/1.62 Inter, Arial, sans-serif;
