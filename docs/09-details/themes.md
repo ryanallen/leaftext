@@ -28,28 +28,43 @@ Each family is also a plain Markdown file that opens with a screenshot of its ow
 
 | Family | Palette | Icons |
 | --- | --- | --- |
-| [Amaranth](https://github.com/ryanallen/leaftext/blob/main/themes/amaranth.md) | Clean light/dark base ramps with a violet accent | Heroicons |
+| [Amaranth](https://github.com/ryanallen/leaftext/blob/main/themes/amaranth.md) | White and a faintly violet dark, with violet headings and blue links | Heroicons |
 | [Arabica](https://github.com/ryanallen/leaftext/blob/main/themes/arabica.md) | A coffee palette — creamy latte light, dark-roast espresso dark — with an AnuPpuccin mauve accent | Remix |
 | [Artemisia](https://github.com/ryanallen/leaftext/blob/main/themes/artemisia.md) | Structured silver with graphite controls — the one mid-tone family, set in IBM Plex Sans | Feather |
 | [Bloodleaf](https://github.com/ryanallen/leaftext/blob/main/themes/bloodleaf.md) | Blood-red veins on a white ground — an over-exposed white light with a red accent and a sky-blue second hue, against a blue-black night dark | Remix |
 | [Bluebell](https://github.com/ryanallen/leaftext/blob/main/themes/bluebell.md) | Deep blue with a periwinkle accent, Manrope headings over Sora | Phosphor |
 | [Camellia](https://github.com/ryanallen/leaftext/blob/main/themes/camellia.md) | A rose palette — blush paper and wine ink light, deep plum dark — with a camellia-pink accent and Cormorant Garamond headings | Phosphor |
-| [Copperleaf](https://github.com/ryanallen/leaftext/blob/main/themes/copperleaf.md) | Warm graphite with a copper accent and Fraunces headings | Heroicons |
+| [Copperleaf](https://github.com/ryanallen/leaftext/blob/main/themes/copperleaf.md) | Warm cream and warm graphite with a copper accent and Fraunces headings | Heroicons |
 | [Eucalyptus](https://github.com/ryanallen/leaftext/blob/main/themes/eucalyptus.md) | A teal palette — cool blue-green paper light, near-black blue-green dark — with a eucalyptus-teal accent, set in Lato | Remix |
 | [Fern](https://github.com/ryanallen/leaftext/blob/main/themes/fern.md) | **Fallback family.** An Amaranth-based palette with a fern-green cast | Tabler |
 | [Ginger](https://github.com/ryanallen/leaftext/blob/main/themes/ginger.md) | A warm palette — cream light, cool slate dark — with a ginger-orange accent | Tabler |
-| [GitHub](https://github.com/ryanallen/leaftext/blob/main/themes/github.md) | GitHub's light/dark palette, in its own system-font stack | Feather |
-| [Goldenrod](https://github.com/ryanallen/leaftext/blob/main/themes/goldenrod.md) | A stark black-and-gold palette — honey-on-white light, near-black dark — with a golden-yellow accent | Lucide |
+| [GitHub](https://github.com/ryanallen/leaftext/blob/main/themes/github.md) | GitHub's light/dark palette, ink headings and blue links, in its own system-font stack | Feather |
+| [Goldenrod](https://github.com/ryanallen/leaftext/blob/main/themes/goldenrod.md) | A black-and-gold palette — honey paper with deep gold headings light, gold on near-black dark — with a golden-yellow accent | Lucide |
 | [Halcyon](https://github.com/ryanallen/leaftext/blob/main/themes/halcyon.md) | A calm, clean palette with one blue accent and a cool blue-gray dark mode | Heroicons |
 | [Ivy](https://github.com/ryanallen/leaftext/blob/main/themes/ivy.md) | A terminal palette set in monospace throughout — green ink on near-black dark, green-bar paper light | Feather |
-| [Nightshade](https://github.com/ryanallen/leaftext/blob/main/themes/nightshade.md) | The classic Dracula palette (light "Alucard" and dark) | Phosphor |
-| [Pippin](https://github.com/ryanallen/leaftext/blob/main/themes/pippin.md) | A crisp, macOS-style palette — clean neutral grays with a system-blue accent | Lucide |
+| [Nightshade](https://github.com/ryanallen/leaftext/blob/main/themes/nightshade.md) | The classic Dracula palette (light "Alucard" and dark), violet headings and teal links | Phosphor |
+| [Pippin](https://github.com/ryanallen/leaftext/blob/main/themes/pippin.md) | A crisp, macOS-style palette — pale cool gray with system-blue headings and accent | Lucide |
 | [Sage](https://github.com/ryanallen/leaftext/blob/main/themes/sage.md) | A neutral grayscale palette with a muted-blue (Minimal-style) accent | Leaftext |
 | [Spearmint](https://github.com/ryanallen/leaftext/blob/main/themes/spearmint.md) | Ceramic dark with a mint accent, Inter headings over Lexend | Tabler |
 
 A nineteenth picker entry, **Random**, is a preference rather than a palette — see [Random](#random).
 
-In every family, the icon rail on the left, the side pane beside it and the page are three different tones. So the three read apart at a glance, in light and dark alike.
+The icon rail, the side pane and the page are one paper in every family, in light and dark alike.
+
+### Where the color goes
+
+The window is quiet, and the color goes where you already look. Each family wears its own on:
+
+- every heading, in a page and in a chat
+- links and the main button
+- the bar beside a quote and a ticked box
+- the line under the tab in front
+- the keywords and headings in Source, and the row picked in a list there
+- the bars, the days and the grown branches in [the Grove](../01-features/09-progress.md)
+
+Lines, quiet fills and code grounds lean toward the same color. The paper itself is tinted in most families, and white in a few.
+
+**Birch** is the exception it was made to be: black, white and gray. **GitHub** keeps its headings in ink, the way GitHub draws them, with its links blue and its buttons green. No two families in one appearance show the same paper, headings and links.
 
 **Foxglove is gone.** A window that was wearing it opens on Fern in the same appearance, and Random no longer draws it.
 
@@ -59,75 +74,75 @@ Every family rendering the same reference document, split diagonally so the ligh
 
 ### Amaranth
 
-![Amaranth — the same document in the light and dark variants](../../imgs/themes/amaranth-v2.png)
+![Amaranth — the same document in the light and dark variants](../../imgs/themes/amaranth-v4.png)
 
 ### Arabica
 
-![Arabica — the same document in the light and dark variants](../../imgs/themes/arabica-v2.png)
+![Arabica — the same document in the light and dark variants](../../imgs/themes/arabica-v4.png)
 
 ### Artemisia
 
-![Artemisia — the same document in the light and dark variants](../../imgs/themes/artemisia-v2.png)
+![Artemisia — the same document in the light and dark variants](../../imgs/themes/artemisia-v4.png)
 
 ### Bloodleaf
 
-![Bloodleaf — the same document in the light and dark variants](../../imgs/themes/bloodleaf-v2.png)
+![Bloodleaf — the same document in the light and dark variants](../../imgs/themes/bloodleaf-v4.png)
 
 ### Bluebell
 
-![Bluebell — the same document in the light and dark variants](../../imgs/themes/bluebell-v2.png)
+![Bluebell — the same document in the light and dark variants](../../imgs/themes/bluebell-v4.png)
 
 ### Camellia
 
-![Camellia — the same document in the light and dark variants](../../imgs/themes/camellia-v2.png)
+![Camellia — the same document in the light and dark variants](../../imgs/themes/camellia-v4.png)
 
 ### Copperleaf
 
-![Copperleaf — the same document in the light and dark variants](../../imgs/themes/copperleaf-v2.png)
+![Copperleaf — the same document in the light and dark variants](../../imgs/themes/copperleaf-v4.png)
 
 ### Eucalyptus
 
-![Eucalyptus — the same document in the light and dark variants](../../imgs/themes/eucalyptus-v2.png)
+![Eucalyptus — the same document in the light and dark variants](../../imgs/themes/eucalyptus-v4.png)
 
 ### Fern
 
-![Fern — the same document in the light and dark variants](../../imgs/themes/fern-v2.png)
+![Fern — the same document in the light and dark variants](../../imgs/themes/fern-v4.png)
 
 ### Ginger
 
-![Ginger — the same document in the light and dark variants](../../imgs/themes/ginger-v2.png)
+![Ginger — the same document in the light and dark variants](../../imgs/themes/ginger-v4.png)
 
 ### GitHub
 
-![GitHub — the same document in the light and dark variants](../../imgs/themes/github-v2.png)
+![GitHub — the same document in the light and dark variants](../../imgs/themes/github-v4.png)
 
 ### Goldenrod
 
-![Goldenrod — the same document in the light and dark variants](../../imgs/themes/goldenrod-v2.png)
+![Goldenrod — the same document in the light and dark variants](../../imgs/themes/goldenrod-v4.png)
 
 ### Halcyon
 
-![Halcyon — the same document in the light and dark variants](../../imgs/themes/halcyon-v2.png)
+![Halcyon — the same document in the light and dark variants](../../imgs/themes/halcyon-v4.png)
 
 ### Ivy
 
-![Ivy — the same document in the light and dark variants](../../imgs/themes/ivy-v2.png)
+![Ivy — the same document in the light and dark variants](../../imgs/themes/ivy-v4.png)
 
 ### Nightshade
 
-![Nightshade — the same document in the light and dark variants](../../imgs/themes/nightshade-v2.png)
+![Nightshade — the same document in the light and dark variants](../../imgs/themes/nightshade-v4.png)
 
 ### Pippin
 
-![Pippin — the same document in the light and dark variants](../../imgs/themes/pippin-v2.png)
+![Pippin — the same document in the light and dark variants](../../imgs/themes/pippin-v4.png)
 
 ### Sage
 
-![Sage — the same document in the light and dark variants](../../imgs/themes/sage-v2.png)
+![Sage — the same document in the light and dark variants](../../imgs/themes/sage-v4.png)
 
 ### Spearmint
 
-![Spearmint — the same document in the light and dark variants](../../imgs/themes/spearmint-v2.png)
+![Spearmint — the same document in the light and dark variants](../../imgs/themes/spearmint-v4.png)
 
 ### Earned families
 
@@ -135,27 +150,27 @@ The six one-color families are bought with seeds in the Grove's Foraging area. U
 
 ### Birch
 
-![Birch — the same document in the light and dark variants](../../imgs/themes/birch-v2.png)
+![Birch — the same document in the light and dark variants](../../imgs/themes/birch-v4.png)
 
 ### Laurel
 
-![Laurel — the same document in the light and dark variants](../../imgs/themes/laurel-v2.png)
+![Laurel — the same document in the light and dark variants](../../imgs/themes/laurel-v4.png)
 
 ### Lavender
 
-![Lavender — the same document in the light and dark variants](../../imgs/themes/lavender-v2.png)
+![Lavender — the same document in the light and dark variants](../../imgs/themes/lavender-v4.png)
 
 ### Saffron
 
-![Saffron — the same document in the light and dark variants](../../imgs/themes/saffron-v2.png)
+![Saffron — the same document in the light and dark variants](../../imgs/themes/saffron-v4.png)
 
 ### Sumac
 
-![Sumac — the same document in the light and dark variants](../../imgs/themes/sumac-v2.png)
+![Sumac — the same document in the light and dark variants](../../imgs/themes/sumac-v4.png)
 
 ### Woad
 
-![Woad — the same document in the light and dark variants](../../imgs/themes/woad-v2.png)
+![Woad — the same document in the light and dark variants](../../imgs/themes/woad-v4.png)
 
 ## Random
 
@@ -199,11 +214,11 @@ flowchart LR
 
 ## Choose
 
-![The theme picker open as a bottom sheet: the appearance control across the top, then a scrolling grid of family cards, each wearing its own paper, ink, five-swatch strip and heading font, with the current family ringed and ticked](../../imgs/theme-picker-v2.png)
+![The theme picker open as a bottom sheet: the appearance control across the top, then a scrolling grid of family cards, each wearing its own paper, ink, link color and lettering, with the current family ringed and ticked](../../imgs/theme-picker-v4.png)
 
 Press **More** at the foot of the icon rail and choose **Themes** to slide up the theme picker. That works whatever is in front: a document, a chat, a web page or nothing. It lists every family as a preview card — plus [Random](#random) at the end — with an Appearance control (System / Light / Dark / Daylight) at the top.
 
-Each card wears its own theme: its paper and ink, a strip of five swatches, and its heading font, all following the current appearance. The swatches are background, text, brand and two code colors.
+Each card is a small page of its own theme: a line of words on its paper, in its ink and its heading font. One word wears its color, and all of it follows the current appearance.
 
 Changes apply at once, to the window the picker was opened in and no other. So two windows can wear two themes, family and appearance both, and be told apart at a glance.
 
@@ -223,8 +238,6 @@ Leaftext does not bundle fonts. Instead, the active theme's font is fetched from
 - **Goldenrod** pairs Space Grotesk with Space Mono, and **Ginger** pairs Nunito with Inconsolata.
 - **Pippin** pairs DM Sans with DM Mono, and **Bloodleaf** pairs Archivo with Roboto Mono.
 - **Ivy** sets every word in IBM Plex Mono, headings included.
-- **Foxglove** sets Instrument Serif headings over IBM Plex Sans and Mono.
-- Instrument Serif has one weight, so its heading levels differ by size alone.
 - **Eucalyptus** sets Lato over IBM Plex Mono.
 - **Camellia** sets Cormorant Garamond headings over Karla, with IBM Plex Mono for code.
 - The **GitHub** family is the exception: it uses your OS's native font stack (like github.com) and fetches nothing.
@@ -243,12 +256,12 @@ Seven icon sets are drawn on, and the **Icons** column in [Families](#families) 
 | Set | Where it comes from |
 |---|---|
 | Leaftext | Drawn for this app. **Sage** wears it |
-| [Feather](https://feathericons.com) | **GitHub**, **Ivy**, **Foxglove** |
-| [Lucide](https://lucide.dev) | **Goldenrod**, **Pippin** |
-| [Tabler](https://tabler.io/icons) | **Fern**, **Ginger** |
-| [Remix Icon](https://remixicon.com) | **Arabica**, **Bloodleaf**, **Eucalyptus** |
-| [Phosphor](https://phosphoricons.com) | **Nightshade**, **Camellia** |
-| [Heroicons](https://heroicons.com) | **Amaranth**, **Halcyon** |
+| [Feather](https://feathericons.com) | **Artemisia**, **GitHub**, **Ivy** and **Woad** |
+| [Lucide](https://lucide.dev) | **Goldenrod**, **Pippin** and **Saffron** |
+| [Tabler](https://tabler.io/icons) | **Birch**, **Fern**, **Ginger**, **Lavender** and **Spearmint** |
+| [Remix Icon](https://remixicon.com) | **Arabica**, **Bloodleaf** and **Eucalyptus** |
+| [Phosphor](https://phosphoricons.com) | **Bluebell**, **Camellia**, **Laurel** and **Nightshade** |
+| [Heroicons](https://heroicons.com) | **Amaranth**, **Copperleaf**, **Halcyon** and **Sumac** |
 
 The drawings ship inside the app, so nothing is fetched when you switch. Where an outside set has no drawing for a control, that control keeps Leaftext's own — a set is never partly blank.
 
@@ -280,11 +293,11 @@ Every fill under the pointer is one wash, mixed from the family's hover ink and 
 
 Being transparent, it lightens a dark family and darkens a light one, whatever it sits over. So a hovered row never comes out the same tone as the panel behind it.
 
-A family that names no hover ink gets its own quiet-text color, the normal case. **Goldenrod** names its own, so its hovers wash in gold rather than gray.
+A family that names no hover ink gets its own quiet-text color, which is what every shipped family does.
 
 ## Diagrams
 
-![One page of diagrams shown twice under two different themes: the same flowchart and pie chart, each drawn in that theme's own surfaces, ink and categorical color scale](../../imgs/theme-diagrams-v2.png)
+![One page of diagrams cut corner to corner, dark above and light below: the same flowchart and pie chart, drawn in each appearance's own ink and colors](../../imgs/theme-diagrams-v4.png)
 
 [Mermaid diagrams](../01-features/01-rendering.md#mermaid-diagrams) are drawn in the theme's own colors, so every family themes every kind of diagram without saying anything about diagrams at all:
 
@@ -331,9 +344,9 @@ On Windows, Leaftext uses a frameless window with its own title bar rather than 
 
 The app bar doubles as the title bar: drag it to move the window, and double-click to maximize or restore. Its right edge carries minimize, maximize and close, with the same rounded hover chip as other toolbar icons. Close turns red instead of the accent color.
 
-They quiet with the rest of the window while [another app is in front](../01-features/02-navigation.md#when-another-app-is-in-front). Press `F11` for full screen, with the taskbar, shadow band, edge and corner gone; the middle square becomes the way back out, then means maximize again in the ordinary window. The taskbar still shows the leaf icon outside full screen.
+They quiet with the rest of the window while [another app is in front](../01-features/02-navigation.md#when-another-app-is-in-front). Press `F11` for full screen, with the taskbar, shadow, edge and corner gone; the middle square becomes the way back out, then means maximize again in the ordinary window. The taskbar still shows the leaf icon outside full screen.
 
-The window has no border or system shadow of its own; the app draws both. A hairline in the theme's divider color runs around a rounded surface. Outside it falls the same dot-grain shadow every floating surface throws, curving round each corner at the sides' weight. It stays black on every family, since a band on the desktop is read against whatever lies behind. So the app's own language, not the platform's, separates it from the desktop.
+The window has no border or system shadow of its own; the app draws both. A hairline in the theme's divider color runs around a rounded surface. Outside it falls the same soft shadow every menu and sheet casts, even on all four sides. So the app's own language, not the platform's, separates it from the desktop.
 
 Where two floating surfaces overlap inside the window, such as a popup from the view bar or a link card over a menu, their shadows meet at one weight. They do not darken where they cross.
 
@@ -353,7 +366,7 @@ Press it again to come back. The three dots stay on the bar in full screen, beca
 
 Hold `Option` and press it to zoom instead, filling the room the menu bar and Dock leave. Drag empty bar space to move the window, or double-click it to zoom, as on Windows. The cost of drawing our own dots is the green one's tiling menu: it has none.
 
-The window keeps its native frame but not its system shadow. In its place is the app's dot-grain band, the same as on Windows. In full screen it is gone, since nothing lies behind the window to cast onto.
+The window keeps its native frame but not its system shadow. In its place is the app's own soft shadow, the same as on Windows. In full screen it is gone, since nothing lies behind the window to cast onto.
 
 ## Next
 

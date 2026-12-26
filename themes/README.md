@@ -5,9 +5,9 @@
 
 Every theme in Leaftext is plain data — one Markdown file per family, right here in this folder. Because they are Markdown, they render as the color tables below in Leaf itself and at [leaftext.com/themes](https://leaftext.com/themes).
 
-18 families ship free and 6 more are earned with seeds in the Grove, listed alphabetically (the order the theme picker uses). Each links to its full file; the screenshot is the same document split across the light and dark variants, and the table previews the key colors — every family also defines the full 96-color contract inside its file.
+18 families ship free and 6 more are earned with seeds in the Grove, listed alphabetically (the order the theme picker uses). Each links to its full file; the screenshot is the same document split across the light and dark variants, and the table previews the key colors — every family also defines the full 94-color contract inside its file.
 
-14 of the 96 are optional, and a family that says nothing about one gets another of its own colors copied in: `hover-tint`, the ink every fill under the pointer is mixed from, takes the quiet-text color; `primary-ink` and `accent-ink`, the inks printed on those two fills, take the primary and the accent themselves; and `markdown-table-row-background`, the band every other table row wears, takes the sunken surface; the ten diff-card colors, `diff-added` and `diff-removed` with their backgrounds, changed words and the ink on those words, and `diff-moved` with its background, take the matching inserted, deleted and changed syntax colors. Set `hover-tint`, as Goldenrod does, and every menu row, toolbar button and file in the pane washes in that hue instead.
+13 of the 94 are optional, and a family that says nothing about one gets another of its own colors copied in: `hover-tint`, the ink every fill under the pointer is mixed from, takes the quiet-text color; `primary-ink` and `accent-ink`, the inks printed on those two fills, take the primary and the accent themselves; and the ten diff-card colors, `diff-added` and `diff-removed` with their backgrounds, changed words and the ink on those words, and `diff-moved` with its background, take the matching inserted, deleted and changed syntax colors. No family sets `hover-tint` today; one that did would wash every menu row, toolbar button and file in the pane in that hue instead of gray.
 
 Mermaid diagrams take these same tokens, so a family says nothing about diagrams and gets them anyway: boxes the muted surface, subgraphs the sunken one, arrows the muted foreground, and a Gantt chart the theme's own active / done / critical colors. Text printed inside one of those fills takes whichever of the theme's inks reads on it, measured rather than assumed. The twelve-color categorical scale a mindmap or pie chart cycles through is the family's own primary, its hue stepped around the wheel with every entry held to the same weight, so one ink reads on all twelve.
 
@@ -17,58 +17,58 @@ Mermaid diagrams take these same tokens, so a family says nothing about diagrams
 
 [`amaranth.md`](amaranth.md) · Heading **Source Serif 4** · Body **Source Sans 3** · Reading **Source Serif 4** · Code **Source Code Pro** · Google Fonts
 
-![Amaranth — the same document in the light and dark variants](../imgs/themes/amaranth-v2.png)
+![Amaranth — the same document in the light and dark variants](../imgs/themes/amaranth-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
-| Background | `#ffffff` | `#1e1e1e` |
+| Background | `#ffffff` | `#1f1c2a` |
 | Foreground | `#222222` | `#dadada` |
-| Heading    | `#11111a` | `#ffffff` |
+| Heading    | `#6d45e0` | `#ac89fc` |
 | Primary    | `#6d45e0` | `#a882ff` |
-| Accent     | `#086ddd` | `#4c9dff` |
-| Link       | `#086ddd` | `#4c9dff` |
+| Accent     | `#6d45e0` | `#a882ff` |
+| Link       | `#0b63c9` | `#4c9dff` |
 | Success    | `#087a34` | `#44cf6e` |
-| Warning    | `#8a6d00` | `#e0de71` |
-| Danger     | `#d3243a` | `#fb4f55` |
-| Border     | `#e0e0e0` | `#363636` |
+| Warning    | `#866a01` | `#e0de71` |
+| Danger     | `#cf243a` | `#f85d62` |
+| Border     | `#dbdaee` | `#3d394a` |
 
 ### Arabica
 
 [`arabica.md`](arabica.md) · Heading **Rubik** · Body **Rubik** · Code **JetBrains Mono** · Google Fonts
 
-![Arabica — the same document in the light and dark variants](../imgs/themes/arabica-v2.png)
+![Arabica — the same document in the light and dark variants](../imgs/themes/arabica-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
 | Background | `#f5ece0` | `#241c17` |
 | Foreground | `#3d2f26` | `#ece0d2` |
-| Heading    | `#8839ef` | `#cba6f7` |
+| Heading    | `#7737c3` | `#cba6f7` |
 | Primary    | `#8839ef` | `#cba6f7` |
 | Accent     | `#8839ef` | `#cba6f7` |
-| Link       | `#8839ef` | `#cba6f7` |
+| Link       | `#7737c3` | `#cba6f7` |
 | Success    | `#46671f` | `#b7d38a` |
-| Warning    | `#8a5a12` | `#e8c07a` |
-| Danger     | `#c0392b` | `#e8917f` |
-| Border     | `#dbcab4` | `#3a2d23` |
+| Warning    | `#885912` | `#e8c07a` |
+| Danger     | `#b3382b` | `#e8917f` |
+| Border     | `#dbcebc` | `#49392f` |
 
 ### Artemisia
 
 [`artemisia.md`](artemisia.md) · Heading **IBM Plex Sans** · Body **IBM Plex Sans** · Code **IBM Plex Mono** · Google Fonts
 
-![Artemisia — the same document in the light and dark variants](../imgs/themes/artemisia-v2.png)
+![Artemisia — the same document in the light and dark variants](../imgs/themes/artemisia-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
 | Background | `#f8faf9` | `#1b2024` |
 | Foreground | `#29333a` | `#e3e8eb` |
-| Heading    | `#29333a` | `#e3e8eb` |
+| Heading    | `#3d5866` | `#9fb4c2` |
 | Primary    | `#435d6b` | `#9fb4c2` |
-| Accent     | `#3d5866` | `#9fb4c2` |
+| Accent     | `#435d6b` | `#9fb4c2` |
 | Link       | `#3d5866` | `#9fb4c2` |
-| Success    | `#1a7f37` | `#3fb950` |
-| Warning    | `#9a6700` | `#d29922` |
-| Danger     | `#d1242f` | `#ff7b72` |
-| Border     | `#c6d1d4` | `#39434a` |
+| Success    | `#1b7a37` | `#3fb950` |
+| Warning    | `#8f6206` | `#d29922` |
+| Danger     | `#ce242f` | `#ff7b72` |
+| Border     | `#c8dde9` | `#32414d` |
 
 ### Birch
 
@@ -76,159 +76,159 @@ Earned with seeds in the Grove, under Foraging: its card joins the picker once B
 
 [`birch.md`](birch.md) · Heading **Public Sans** · Body **Public Sans** · Code **Noto Sans Mono** · Google Fonts
 
-![Birch — the same document in the light and dark variants](../imgs/themes/birch-v2.png)
+![Birch — the same document in the light and dark variants](../imgs/themes/birch-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
 | Background | `#ffffff` | `#1e1e1e` |
 | Foreground | `#222222` | `#dadada` |
-| Heading    | `#121212` | `#ffffff` |
+| Heading    | `#222222` | `#dadada` |
 | Primary    | `#6e6e6e` | `#a2a2a2` |
-| Accent     | `#6e6e6e` | `#bbbbbb` |
-| Link       | `#6e6e6e` | `#bbbbbb` |
+| Accent     | `#6e6e6e` | `#a2a2a2` |
+| Link       | `#636363` | `#bbbbbb` |
 | Success    | `#087a34` | `#44cf6e` |
-| Warning    | `#8a6d00` | `#e0de71` |
-| Danger     | `#d3243a` | `#fb4f55` |
-| Border     | `#e0e0e0` | `#363636` |
+| Warning    | `#866a01` | `#e0de71` |
+| Danger     | `#cf243a` | `#f85d62` |
+| Border     | `#dcdcdc` | `#3c3c3c` |
 
 ### Bloodleaf
 
 [`bloodleaf.md`](bloodleaf.md) · Heading **Archivo** · Body **Archivo** · Code **Roboto Mono** · Google Fonts
 
-![Bloodleaf — the same document in the light and dark variants](../imgs/themes/bloodleaf-v2.png)
+![Bloodleaf — the same document in the light and dark variants](../imgs/themes/bloodleaf-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
 | Background | `#ffffff` | `#0f141a` |
 | Foreground | `#15181c` | `#dfe6ee` |
-| Heading    | `#0c0f12` | `#ffffff` |
+| Heading    | `#c41d27` | `#ff6b70` |
 | Primary    | `#d81e28` | `#ff4b52` |
 | Accent     | `#d81e28` | `#ff4b52` |
-| Link       | `#d81e28` | `#ff6b70` |
+| Link       | `#c41d27` | `#ff6b70` |
 | Success    | `#1a7a3a` | `#3fd07a` |
 | Warning    | `#8a6100` | `#ffc043` |
 | Danger     | `#b81420` | `#ff5f63` |
-| Border     | `#dde5ec` | `#28323d` |
+| Border     | `#edd4d1` | `#2b3644` |
 
 ### Bluebell
 
 [`bluebell.md`](bluebell.md) · Heading **Manrope** · Body **Sora** · Code **Source Code Pro** · Google Fonts
 
-![Bluebell — the same document in the light and dark variants](../imgs/themes/bluebell-v2.png)
+![Bluebell — the same document in the light and dark variants](../imgs/themes/bluebell-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
 | Background | `#f7f8fd` | `#101525` |
 | Foreground | `#18296b` | `#eff2ff` |
-| Heading    | `#11111a` | `#ffffff` |
+| Heading    | `#3a4fb8` | `#93a9ff` |
 | Primary    | `#3f55c4` | `#7491ff` |
 | Accent     | `#3f55c4` | `#7491ff` |
 | Link       | `#3a4fb8` | `#93a9ff` |
 | Success    | `#087a34` | `#44cf6e` |
-| Warning    | `#8a6d00` | `#e0de71` |
-| Danger     | `#d3243a` | `#fb5d62` |
-| Border     | `#cfd6ec` | `#384966` |
+| Warning    | `#7f660b` | `#e0de71` |
+| Danger     | `#c8243d` | `#fb5d62` |
+| Border     | `#d3d6eb` | `#343848` |
 
 ### Camellia
 
 [`camellia.md`](camellia.md) · Heading **Cormorant Garamond** · Body **Karla** · Code **IBM Plex Mono** · Google Fonts
 
-![Camellia — the same document in the light and dark variants](../imgs/themes/camellia-v2.png)
+![Camellia — the same document in the light and dark variants](../imgs/themes/camellia-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
 | Background | `#fff7fa` | `#1a1016` |
 | Foreground | `#3a1f2b` | `#e8d4de` |
-| Heading    | `#2a1520` | `#fff0f8` |
+| Heading    | `#9a1f78` | `#f58fd0` |
 | Primary    | `#b0248a` | `#f58fd0` |
-| Accent     | `#2f6a4a` | `#8fd4a8` |
+| Accent     | `#b0248a` | `#f58fd0` |
 | Link       | `#9a1f78` | `#f58fd0` |
 | Success    | `#2d6e31` | `#8fdc8a` |
 | Warning    | `#7a5200` | `#e8c872` |
 | Danger     | `#b42318` | `#ff8a7a` |
-| Border     | `#e3c2d1` | `#43293a` |
+| Border     | `#e7d0d9` | `#3e2e37` |
 
 ### Copperleaf
 
 [`copperleaf.md`](copperleaf.md) · Heading **Fraunces** · Body **Work Sans** · Code **IBM Plex Mono** · Google Fonts
 
-![Copperleaf — the same document in the light and dark variants](../imgs/themes/copperleaf-v2.png)
+![Copperleaf — the same document in the light and dark variants](../imgs/themes/copperleaf-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
-| Background | `#fbf6f1` | `#171313` |
+| Background | `#f9efe6` | `#171313` |
 | Foreground | `#2e231f` | `#f2e6d8` |
-| Heading    | `#9b4e1d` | `#f1af70` |
+| Heading    | `#954919` | `#f1a770` |
 | Primary    | `#9b4e1d` | `#f1af70` |
 | Accent     | `#9b4e1d` | `#f1af70` |
-| Link       | `#9a4c1c` | `#f1a770` |
+| Link       | `#954919` | `#f1a770` |
 | Success    | `#46671f` | `#b7d38a` |
 | Warning    | `#8a5a12` | `#e8c07a` |
-| Danger     | `#c0392b` | `#e8917f` |
-| Border     | `#dbc6b4` | `#4e3931` |
+| Danger     | `#bd392b` | `#e8917f` |
+| Border     | `#ddccbd` | `#443131` |
 
 ### Eucalyptus
 
 [`eucalyptus.md`](eucalyptus.md) · Heading **Lato** · Body **Lato** · Code **IBM Plex Mono** · Google Fonts
 
-![Eucalyptus — the same document in the light and dark variants](../imgs/themes/eucalyptus-v2.png)
+![Eucalyptus — the same document in the light and dark variants](../imgs/themes/eucalyptus-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
 | Background | `#f3fbfa` | `#0e1a1c` |
 | Foreground | `#173536` | `#d5e7e6` |
-| Heading    | `#0d2a2b` | `#eefaf9` |
+| Heading    | `#00696c` | `#5fd6d2` |
 | Primary    | `#00787b` | `#5fd6d2` |
-| Accent     | `#2f6b45` | `#9ad08a` |
+| Accent     | `#00787b` | `#5fd6d2` |
 | Link       | `#00696c` | `#5fd6d2` |
 | Success    | `#2d6e31` | `#8fdc8a` |
 | Warning    | `#765300` | `#e8c872` |
 | Danger     | `#b3261e` | `#ff8a80` |
-| Border     | `#b9d6d2` | `#24403f` |
+| Border     | `#c5dfdc` | `#263c40` |
 
 ### Fern
 
 [`fern.md`](fern.md) · Heading **Noto Serif** · Body **Noto Sans** · Code **Noto Sans Mono** · Google Fonts
 
-![Fern — the same document in the light and dark variants](../imgs/themes/fern-v2.png)
+![Fern — the same document in the light and dark variants](../imgs/themes/fern-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
 | Background | `#ffffff` | `#1e1e1e` |
 | Foreground | `#222222` | `#dadada` |
-| Heading    | `#11111a` | `#ffffff` |
+| Heading    | `#1b7434` | `#56d364` |
 | Primary    | `#1a7f37` | `#3fb950` |
-| Accent     | `#1a7f37` | `#56d364` |
-| Link       | `#1a7f37` | `#56d364` |
+| Accent     | `#1a7f37` | `#3fb950` |
+| Link       | `#1b7434` | `#56d364` |
 | Success    | `#087a34` | `#44cf6e` |
-| Warning    | `#8a6d00` | `#e0de71` |
-| Danger     | `#d3243a` | `#fb4f55` |
-| Border     | `#e0e0e0` | `#363636` |
+| Warning    | `#866a01` | `#e0de71` |
+| Danger     | `#cf243a` | `#f85d62` |
+| Border     | `#d0e2d2` | `#334033` |
 
 ### Ginger
 
 [`ginger.md`](ginger.md) · Heading **Nunito** · Body **Nunito** · Code **Inconsolata** · Google Fonts
 
-![Ginger — the same document in the light and dark variants](../imgs/themes/ginger-v2.png)
+![Ginger — the same document in the light and dark variants](../imgs/themes/ginger-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
 | Background | `#fdf7ef` | `#2a2d3d` |
 | Foreground | `#43382e` | `#c6ceef` |
-| Heading    | `#b5461a` | `#f2934e` |
+| Heading    | `#a5441d` | `#ee995e` |
 | Primary    | `#f0662e` | `#f2934e` |
 | Accent     | `#f0662e` | `#f2934e` |
-| Link       | `#b5461a` | `#f2934e` |
+| Link       | `#a5441d` | `#ee995e` |
 | Success    | `#46671f` | `#38c68d` |
 | Warning    | `#8a5e12` | `#f9e2af` |
 | Danger     | `#c0392b` | `#ff777f` |
-| Border     | `#e6dac6` | `#414559` |
+| Border     | `#e4d7c5` | `#434759` |
 
 ### GitHub
 
 [`github.md`](github.md) · Heading **-apple-system** · Body **-apple-system** · Code **ui-monospace** · System fonts
 
-![GitHub — the same document in the light and dark variants](../imgs/themes/github-v2.png)
+![GitHub — the same document in the light and dark variants](../imgs/themes/github-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
@@ -236,69 +236,69 @@ Earned with seeds in the Grove, under Foraging: its card joins the picker once B
 | Foreground | `#1f2328` | `#f0f6fc` |
 | Heading    | `#1f2328` | `#f0f6fc` |
 | Primary    | `#1f883d` | `#238636` |
-| Accent     | `#0969da` | `#4493f8` |
-| Link       | `#0969da` | `#4493f8` |
-| Success    | `#1a7f37` | `#3fb950` |
-| Warning    | `#9a6700` | `#d29922` |
+| Accent     | `#1f883d` | `#238636` |
+| Link       | `#0964cf` | `#4493f8` |
+| Success    | `#1a7d37` | `#3fb950` |
+| Warning    | `#936302` | `#d29922` |
 | Danger     | `#d1242f` | `#f85149` |
-| Border     | `#d1d9e0` | `#39435f` |
+| Border     | `#d1ddef` | `#2d3644` |
 
 ### Goldenrod
 
 [`goldenrod.md`](goldenrod.md) · Heading **Space Grotesk** · Body **Space Grotesk** · Code **Space Mono** · Google Fonts
 
-![Goldenrod — the same document in the light and dark variants](../imgs/themes/goldenrod-v2.png)
+![Goldenrod — the same document in the light and dark variants](../imgs/themes/goldenrod-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
-| Background | `#fffdf7` | `#131210` |
+| Background | `#fffae5` | `#131210` |
 | Foreground | `#1c1a15` | `#eceae2` |
-| Heading    | `#1c1a15` | `#ffc300` |
+| Heading    | `#835a04` | `#ffc300` |
 | Primary    | `#f0b400` | `#ffc300` |
 | Accent     | `#f0b400` | `#ffc300` |
-| Link       | `#9a6800` | `#ffc300` |
+| Link       | `#835a04` | `#ffc300` |
 | Success    | `#46671f` | `#b7d38a` |
 | Warning    | `#8a6000` | `#ffce5a` |
 | Danger     | `#c0392b` | `#f0857a` |
-| Border     | `#e6ddc6` | `#2b2820` |
+| Border     | `#dbd6c2` | `#3b3424` |
 
 ### Halcyon
 
 [`halcyon.md`](halcyon.md) · Heading **IBM Plex Sans** · Body **IBM Plex Sans** · Code **IBM Plex Mono** · Google Fonts
 
-![Halcyon — the same document in the light and dark variants](../imgs/themes/halcyon-v2.png)
+![Halcyon — the same document in the light and dark variants](../imgs/themes/halcyon-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
 | Background | `#ffffff` | `#1c2127` |
 | Foreground | `#222222` | `#dadada` |
-| Heading    | `#11111a` | `#ffffff` |
+| Heading    | `#0c62c3` | `#57a2fc` |
 | Primary    | `#086ddd` | `#4c9dff` |
 | Accent     | `#086ddd` | `#4c9dff` |
-| Link       | `#086ddd` | `#4c9dff` |
+| Link       | `#0c62c3` | `#57a2fc` |
 | Success    | `#087a34` | `#44cf6e` |
-| Warning    | `#8a6d00` | `#e0de71` |
-| Danger     | `#d3243a` | `#fb5d62` |
-| Border     | `#e6e9ee` | `#353b44` |
+| Warning    | `#866a01` | `#e0de71` |
+| Danger     | `#cf243a` | `#fa6064` |
+| Border     | `#d1ddef` | `#343f4d` |
 
 ### Ivy
 
 [`ivy.md`](ivy.md) · Heading **IBM Plex Mono** · Body **IBM Plex Mono** · Code **IBM Plex Mono** · Google Fonts
 
-![Ivy — the same document in the light and dark variants](../imgs/themes/ivy-v2.png)
+![Ivy — the same document in the light and dark variants](../imgs/themes/ivy-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
 | Background | `#cfe8c9` | `#0a0f0a` |
 | Foreground | `#1b2b1d` | `#9ff29f` |
-| Heading    | `#0f2413` | `#d9ffd9` |
+| Heading    | `#145c20` | `#3ae04f` |
 | Primary    | `#145c20` | `#3ae04f` |
-| Accent     | `#0b5d63` | `#7ff0e0` |
+| Accent     | `#145c20` | `#3ae04f` |
 | Link       | `#145c20` | `#3ae04f` |
 | Success    | `#145c20` | `#3ae04f` |
 | Warning    | `#6e5200` | `#e8d07a` |
 | Danger     | `#a3161c` | `#ff6b6b` |
-| Border     | `#9dbf97` | `#1f3a1f` |
+| Border     | `#b2caad` | `#223322` |
 
 ### Laurel
 
@@ -306,20 +306,20 @@ Earned with seeds in the Grove, under Foraging: its card joins the picker once L
 
 [`laurel.md`](laurel.md) · Heading **Figtree** · Body **Figtree** · Code **Noto Sans Mono** · Google Fonts
 
-![Laurel — the same document in the light and dark variants](../imgs/themes/laurel-v2.png)
+![Laurel — the same document in the light and dark variants](../imgs/themes/laurel-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
-| Background | `#ffffff` | `#17201a` |
+| Background | `#ebf7ed` | `#17201a` |
 | Foreground | `#15261a` | `#d0ddd4` |
-| Heading    | `#0b140e` | `#ffffff` |
+| Heading    | `#0a702b` | `#1bd753` |
 | Primary    | `#108031` | `#17bb48` |
-| Accent     | `#108031` | `#1bd753` |
-| Link       | `#108031` | `#1bd753` |
+| Accent     | `#108031` | `#17bb48` |
+| Link       | `#0a702b` | `#1bd753` |
 | Success    | `#087a34` | `#44cf6e` |
-| Warning    | `#8a6d00` | `#e0de71` |
-| Danger     | `#d3243a` | `#fb4f55` |
-| Border     | `#d1e5d7` | `#2a3a2f` |
+| Warning    | `#856a01` | `#e0de71` |
+| Danger     | `#cf2439` | `#f75d62` |
+| Border     | `#c3d5c6` | `#304035` |
 
 ### Lavender
 
@@ -327,58 +327,58 @@ Earned with seeds in the Grove, under Foraging: its card joins the picker once L
 
 [`lavender.md`](lavender.md) · Heading **Outfit** · Body **Outfit** · Code **Noto Sans Mono** · Google Fonts
 
-![Lavender — the same document in the light and dark variants](../imgs/themes/lavender-v2.png)
+![Lavender — the same document in the light and dark variants](../imgs/themes/lavender-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
-| Background | `#ffffff` | `#251734` |
+| Background | `#f7f1ff` | `#251734` |
 | Foreground | `#281d34` | `#ddd8e3` |
-| Heading    | `#150f1b` | `#ffffff` |
+| Heading    | `#8038cc` | `#ceadf5` |
 | Primary    | `#9043e8` | `#bc8ef1` |
-| Accent     | `#9043e8` | `#ceadf5` |
-| Link       | `#9043e8` | `#ceadf5` |
+| Accent     | `#9043e8` | `#bc8ef1` |
+| Link       | `#8038cc` | `#ceadf5` |
 | Success    | `#087a34` | `#44cf6e` |
-| Warning    | `#8a6d00` | `#e0de71` |
-| Danger     | `#d3243a` | `#fb4f55` |
-| Border     | `#e4ddec` | `#402c55` |
+| Warning    | `#846803` | `#e0de71` |
+| Danger     | `#d0243a` | `#f95a60` |
+| Border     | `#d5cde0` | `#423650` |
 
 ### Nightshade
 
 [`nightshade.md`](nightshade.md) · Heading **Fraunces** · Body **Inter** · Code **Fira Code** · Google Fonts
 
-![Nightshade — the same document in the light and dark variants](../imgs/themes/nightshade-v2.png)
+![Nightshade — the same document in the light and dark variants](../imgs/themes/nightshade-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
 | Background | `#f7f5ef` | `#282a36` |
 | Foreground | `#26222e` | `#f8f8f2` |
-| Heading    | `#171320` | `#ffffff` |
+| Heading    | `#723cd2` | `#c49ff8` |
 | Primary    | `#7b3fe4` | `#bd93f9` |
-| Accent     | `#0c6f8c` | `#8be9fd` |
-| Link       | `#0c6f8c` | `#8be9fd` |
-| Success    | `#1c7d3f` | `#50fa7b` |
-| Warning    | `#956600` | `#f1fa8c` |
-| Danger     | `#cf2e3f` | `#ff8f8f` |
-| Border     | `#d8d0e6` | `#6272a4` |
+| Accent     | `#7b3fe4` | `#bd93f9` |
+| Link       | `#086883` | `#8be9fd` |
+| Success    | `#1d763e` | `#50fa7b` |
+| Warning    | `#8a5f05` | `#f1fa8c` |
+| Danger     | `#c12d3e` | `#ff8f8f` |
+| Border     | `#dad3bf` | `#484a5b` |
 
 ### Pippin
 
 [`pippin.md`](pippin.md) · Heading **DM Sans** · Body **DM Sans** · Code **DM Mono** · Google Fonts
 
-![Pippin — the same document in the light and dark variants](../imgs/themes/pippin-v2.png)
+![Pippin — the same document in the light and dark variants](../imgs/themes/pippin-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
-| Background | `#ffffff` | `#1c1c1e` |
+| Background | `#f3f3f6` | `#19191b` |
 | Foreground | `#1d1d1f` | `#f5f5f7` |
-| Heading    | `#1d1d1f` | `#f5f5f7` |
+| Heading    | `#005ec0` | `#51a1ff` |
 | Primary    | `#0a6fe0` | `#4a9eff` |
 | Accent     | `#0a6fe0` | `#4a9eff` |
-| Link       | `#0a63c9` | `#4a9eff` |
+| Link       | `#005ec0` | `#51a1ff` |
 | Success    | `#1f7a34` | `#32d74b` |
 | Warning    | `#a05a00` | `#ffb340` |
 | Danger     | `#d70015` | `#ff5c52` |
-| Border     | `#d8d8dd` | `#3a3a3c` |
+| Border     | `#c5d1e3` | `#323d4b` |
 
 ### Saffron
 
@@ -386,58 +386,58 @@ Earned with seeds in the Grove, under Foraging: its card joins the picker once S
 
 [`saffron.md`](saffron.md) · Heading **Libre Franklin** · Body **Libre Franklin** · Code **Noto Sans Mono** · Google Fonts
 
-![Saffron — the same document in the light and dark variants](../imgs/themes/saffron-v2.png)
+![Saffron — the same document in the light and dark variants](../imgs/themes/saffron-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
-| Background | `#ffffff` | `#211e18` |
+| Background | `#fcf1e0` | `#211e18` |
 | Foreground | `#282117` | `#ded9d2` |
-| Heading    | `#15110c` | `#ffffff` |
+| Heading    | `#85570e` | `#eab059` |
 | Primary    | `#986313` | `#e0911c` |
-| Accent     | `#986313` | `#eab059` |
-| Link       | `#986313` | `#eab059` |
+| Accent     | `#986313` | `#e0911c` |
+| Link       | `#85570e` | `#eab059` |
 | Success    | `#087a34` | `#44cf6e` |
-| Warning    | `#8a6d00` | `#e0de71` |
-| Danger     | `#d3243a` | `#fb4f55` |
-| Border     | `#e7dfd4` | `#3c352b` |
+| Warning    | `#846801` | `#e0de71` |
+| Danger     | `#d02439` | `#f85d62` |
+| Border     | `#dacebc` | `#433b2b` |
 
 ### Sage
 
 [`sage.md`](sage.md) · Heading **Inter** · Body **Inter** · Code **JetBrains Mono** · Google Fonts
 
-![Sage — the same document in the light and dark variants](../imgs/themes/sage-v2.png)
+![Sage — the same document in the light and dark variants](../imgs/themes/sage-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
 | Background | `#f7f6f4` | `#1a1a1a` |
 | Foreground | `#222222` | `#d6d4d0` |
-| Heading    | `#11111a` | `#ffffff` |
+| Heading    | `#376385` | `#82a9c9` |
 | Primary    | `#3f7aa8` | `#82a9c9` |
 | Accent     | `#3f7aa8` | `#82a9c9` |
-| Link       | `#3f7aa8` | `#82a9c9` |
-| Success    | `#087a34` | `#44cf6e` |
-| Warning    | `#8a6d00` | `#e0de71` |
-| Danger     | `#d3243a` | `#fb4f55` |
-| Border     | `#dcdad5` | `#363636` |
+| Link       | `#376385` | `#82a9c9` |
+| Success    | `#097834` | `#44cf6e` |
+| Warning    | `#7e6404` | `#e0de71` |
+| Danger     | `#c52438` | `#fb4f55` |
+| Border     | `#c5d7e6` | `#2c3a46` |
 
 ### Spearmint
 
 [`spearmint.md`](spearmint.md) · Heading **Inter** · Body **Lexend** · Code **Fira Code** · Google Fonts
 
-![Spearmint — the same document in the light and dark variants](../imgs/themes/spearmint-v2.png)
+![Spearmint — the same document in the light and dark variants](../imgs/themes/spearmint-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
 | Background | `#f6faf9` | `#0c1114` |
 | Foreground | `#17302b` | `#e7f0ed` |
-| Heading    | `#0d2a2b` | `#eefaf9` |
+| Heading    | `#1a6a5a` | `#9ce6d4` |
 | Primary    | `#196253` | `#9ce6d4` |
-| Accent     | `#2f6b45` | `#9ad08a` |
+| Accent     | `#196253` | `#9ce6d4` |
 | Link       | `#1a6a5a` | `#9ce6d4` |
 | Success    | `#2d6e31` | `#8fdc8a` |
 | Warning    | `#765300` | `#e8c872` |
 | Danger     | `#b3261e` | `#ff8a80` |
-| Border     | `#c4d6d2` | `#2b4142` |
+| Border     | `#c6ded7` | `#253640` |
 
 ### Sumac
 
@@ -445,20 +445,20 @@ Earned with seeds in the Grove, under Foraging: its card joins the picker once S
 
 [`sumac.md`](sumac.md) · Heading **Karla** · Body **Karla** · Code **Noto Sans Mono** · Google Fonts
 
-![Sumac — the same document in the light and dark variants](../imgs/themes/sumac-v2.png)
+![Sumac — the same document in the light and dark variants](../imgs/themes/sumac-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
-| Background | `#ffffff` | `#251c1b` |
+| Background | `#fdf0ec` | `#251c1b` |
 | Foreground | `#301e1b` | `#e2d8d7` |
-| Heading    | `#19100e` | `#ffffff` |
+| Heading    | `#b52812` | `#f3a89d` |
 | Primary    | `#cf321a` | `#ee8575` |
-| Accent     | `#cf321a` | `#f3a89d` |
-| Link       | `#cf321a` | `#f3a89d` |
+| Accent     | `#cf321a` | `#ee8575` |
+| Link       | `#b52812` | `#f3a89d` |
 | Success    | `#087a34` | `#44cf6e` |
-| Warning    | `#8a6d00` | `#e0de71` |
-| Danger     | `#d3243a` | `#fb4f55` |
-| Border     | `#ebdddb` | `#423230` |
+| Warning    | `#866a01` | `#e0de71` |
+| Danger     | `#d02439` | `#f95a5f` |
+| Border     | `#e1cac3` | `#4a3735` |
 
 ### Woad
 
@@ -466,20 +466,20 @@ Earned with seeds in the Grove, under Foraging: its card joins the picker once W
 
 [`woad.md`](woad.md) · Heading **Manrope** · Body **Manrope** · Code **Noto Sans Mono** · Google Fonts
 
-![Woad — the same document in the light and dark variants](../imgs/themes/woad-v2.png)
+![Woad — the same document in the light and dark variants](../imgs/themes/woad-v4.png)
 
 | Role       | Light     | Dark      |
 | ---------- | --------- | --------- |
-| Background | `#ffffff` | `#1b1e25` |
+| Background | `#ebf2ff` | `#1b1e25` |
 | Foreground | `#1b222f` | `#d6dae1` |
-| Heading    | `#0e1219` | `#ffffff` |
+| Heading    | `#1b5ac6` | `#9cbcf3` |
 | Primary    | `#2068e3` | `#77a3ee` |
-| Accent     | `#2068e3` | `#9cbcf3` |
-| Link       | `#2068e3` | `#9cbcf3` |
+| Accent     | `#2068e3` | `#77a3ee` |
+| Link       | `#1b5ac6` | `#9cbcf3` |
 | Success    | `#087a34` | `#44cf6e` |
-| Warning    | `#8a6d00` | `#e0de71` |
-| Danger     | `#d3243a` | `#fb4f55` |
-| Border     | `#dbe0eb` | `#303642` |
+| Warning    | `#836903` | `#e0de71` |
+| Danger     | `#cf243a` | `#f75d63` |
+| Border     | `#c6d0e3` | `#353c4b` |
 
 ## Adding or editing a theme
 

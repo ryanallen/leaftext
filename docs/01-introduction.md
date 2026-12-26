@@ -6,7 +6,7 @@ Open a document in Leaftext and start a conversation beside it. You can ask abou
 
 For example, ask Claude Code why a trail map shows duplicate pins. Claude can ask Codex to fix the import, then run it again to check the result.
 
-![Codex receives the map request over the intercom](../imgs/intercom-copperleaf-request-v1.png)
+![Codex receives the map request over the intercom](../imgs/intercom-copperleaf-request-v3.png)
 
 [Set up an agent team](01-features/10-agents.md#agents-in-different-consoles-talk-to-each-other) or [send a request from a chat app](01-features/05-settings.md#your-wisp).
 
@@ -18,7 +18,7 @@ Leaftext edits the files in the folder you opened. See [Privacy](07-privacy.md) 
 
 ### Read
 
-![A Markdown file with its headings on the left and the minimap on the right](../imgs/leaftext-v3.png)
+![A Markdown file with its headings on the left and the minimap on the right](../imgs/leaftext-v6.png)
 
 Leaftext draws [Markdown](01-features/01-rendering.md) the way GitHub does, with diagrams, math and highlighted code. It also reads [XML](01-features/01-rendering.md#xml), [JSON and YAML](01-features/01-rendering.md#data-files-json-and-yaml), [saved emails](01-features/01-rendering.md#email-eml), [Word, Excel and PowerPoint files](01-features/01-rendering.md#office-and-opendocument-files) and [EPUB books](01-features/01-rendering.md#epub-books).
 

@@ -8,7 +8,7 @@ Give each row a unique name in the first column. You can then link to a record f
 
 See the [full reference](../09-details/relational-tables.md).
 
-![A reading-list table in the page with its bar above it: Table, Cards and Board in one segmented control with Table raised, then Sort and Filter, and the copy and whole-window buttons at its right end, over a table of id, title, author, status, pages, read and due columns whose author cells are green links](../../imgs/relational-table-bar-3.png)
+![A reading-list table in the page with its bar above it: Table and Cards with Table marked, then Sort, Filter and Describe, and the copy and whole-window buttons at its right end, over a table of id, title, author, status, pages, read and due columns whose author cells are green links](../../imgs/relational-table-bar-v5.png)
 
 ## Open a relational table
 
@@ -16,7 +16,7 @@ Hover over a table with a header and at least two rows. A toolbar appears with T
 
 ## Views, sort and filter
 
-![The same records as a grid of cards two across, each led by its id with its title, author, status, pages, read and due listed under it, and Cards raised in the layout control with a Card fields button beside it](../../imgs/relational-cards-2.png)
+![The same records as a grid of cards two across, each led by its title with its id, author, status, pages, read and due listed under it, and Cards marked in the bar with a Card fields button beside it](../../imgs/relational-cards-v4.png)
 
 Show the records as cards. Sort and filter without changing the file. [Details →](../09-details/relational-tables.md#views-sort-and-filter)
 

@@ -1796,6 +1796,21 @@ function writeChatGroup(holder, markup) {
   if (!holder || chatGroupsDrawn.get(holder) === markup) return;
   chatGroupsDrawn.set(holder, markup);
   holder.innerHTML = markup;
+  
+  const tab = holder.querySelector('.chat-head-tab.is-front');
+  const front = tab ? `${tab.dataset.chatTab} ${tab.textContent}` : null;
+  if (front === chatGroupFronts.get(holder)) return;
+  chatGroupFronts.set(holder, front);
+  if (front !== null) requestAnimationFrame(() => bringChatTabIntoView(holder));
+}
+const chatGroupFronts = new Map();
+function bringChatTabIntoView(holder) {
+  const tab = holder.querySelector('.chat-head-tab.is-front');
+  if (!tab) return;
+  const box = holder.getBoundingClientRect();
+  const seat = tab.getBoundingClientRect();
+  if (seat.left < box.left) holder.scrollLeft -= box.left - seat.left;
+  else if (seat.right > box.right) holder.scrollLeft += seat.right - box.right;
 }
 
 function drawChatGroups(state = currentState) {
@@ -1869,7 +1884,7 @@ function applyChat(state) {
     
     savedChatFollowsFront();
     
-    if (consoleAgentRows.length) drawConsoleRecents();
+    if (consoleAgentRows.length) queueMicrotask(drawConsoleRecents);
     else markWispRow();
     
     if (wispChatInFront()) paneFollowsFront();
@@ -1903,10 +1918,15 @@ function bindChatRailLog(log) {
   if (chatRailSizeWatch) chatRailSizeWatch.disconnect();
   chatRailSizeWatch = null;
   if (log && typeof ResizeObserver === 'function') {
-    chatRailSizeWatch = new ResizeObserver(() => {
-      if (!chatRailFrame) chatRailFrame = requestAnimationFrame(drawChatRail);
+    chatRailSizeWatch = new ResizeObserver((changes) => {
+      if (chatRailFrame) return;
+      
+      if (changes.some((change) => change.target === log)) chatRailFrame = requestAnimationFrame(drawChatRail);
+      else drawChatRailSoon();
     });
     chatRailSizeWatch.observe(log);
+    const turns = log.querySelector('.console-chat-turns');
+    if (turns) chatRailSizeWatch.observe(turns);
   }
 }
 let chatRailSizeWatch = null;
@@ -2022,8 +2042,15 @@ function drawChatRail(state) {
   if (log) placeChatRailWindow();
 }
 
+function redrawChatRailForTheme() {
+  if (chatColumnOpen && !chatRailFrame) chatRailFrame = requestAnimationFrame(drawChatRail);
+}
+
 function scheduleChatRail(id) {
   if (!chatColumnOpen || (id !== chatConsoleId() && id !== 'saved') || chatRailFrame) return;
+  drawChatRailSoon();
+}
+function drawChatRailSoon() {
   const wait = Math.max(0, 250 - (Date.now() - chatRailDrawnAt));
   chatRailFrame = setTimeout(() => requestAnimationFrame(drawChatRail), wait);
 }
@@ -2075,6 +2102,18 @@ function chatTracks() {
   if (chatSide === 'right') return { lead: '', trail: `var(--reader-split-track) ${card} ${rail}`, pages: 1 - share };
   
   return { lead: `var(--reader-gutter) ${card} ${rail} var(--reader-split-track)`, trail: '', pages: 1 - share };
+}
+
+function markColumnLines() {
+  const keyed = (Number.parseFloat(drawnMinimapColumn) || 0) > 0
+    || (document.documentElement.dataset.codeView === 'true' && window.leafMinimap.getEnabled());
+  const beside = (Number.parseFloat(drawnBesideMinimapColumn) || 0) > 0;
+  const standing = besideColumn();
+  const besideOnTheLeft = !!standing && standing.side === 'left';
+  if (readerSplitLine) readerSplitLine.classList.toggle('has-map-beside', besideOnTheLeft ? beside : keyed);
+  if (!chatSplitLine) return;
+  const lastPage = splitColumnsOpen && !besideOnTheLeft ? beside : keyed;
+  chatSplitLine.classList.toggle('has-map-beside', chatSide === 'right' ? lastPage : chatRailAllowance() > 0);
 }
 
 function writeChatBand() {
@@ -2301,6 +2340,11 @@ const chatHeadTabs = document.getElementById('chatHeadTabs');
 const windowChats = document.getElementById('windowChats');
 if (chatHeadTabs) chatHeadTabs.addEventListener('click', (event) => pressChatGroup(event, false));
 if (windowChats) windowChats.addEventListener('click', (event) => pressChatGroup(event, true));
+
+if (typeof ResizeObserver === 'function') {
+  const chatRowSizes = new ResizeObserver((changes) => changes.forEach((change) => bringChatTabIntoView(change.target)));
+  for (const row of [chatHeadTabs, windowChats]) if (row) chatRowSizes.observe(row);
+}
 const chatGrip = document.getElementById('chatGrip');
 const chatLanding = document.getElementById('chatLanding');
 if (chatSplitLine) chatSplitLine.addEventListener('pointerdown', startChatDrag);
@@ -8854,7 +8898,6 @@ function openFlowMenuWith(x, y, items, host) {
   const top = Math.min(y - sheet.top, sheet.height - size.height - 8);
   menu.style.left = Math.max(8, left) + 'px';
   menu.style.top = Math.max(8, top) + 'px';
-  markShadowCrossing(menu);
   flowMenu = menu;
   document.addEventListener('pointerdown', onFlowMenuOutside, true);
 }
@@ -10717,6 +10760,9 @@ if (window.__leafSite) {
   }
   
   document.getElementById('libraryNav')?.remove();
+  
+  const eye = document.getElementById('quietEye');
+  if (eye) document.getElementById('appSurface')?.append(eye);
   document.getElementById('appRail')?.remove();
   
   document.body.classList.add('is-site');
@@ -11741,121 +11787,7 @@ function leafPlaceFloating(el, x, y) {
   const at = leafClampToApp(x, y, el.offsetWidth, el.offsetHeight, LEAF_FLOAT_MARGIN);
   el.style.left = at.left + 'px';
   el.style.top = at.top + 'px';
-  markShadowCrossing(el);
 }
-
-const SHADOW_CROSSING_LEFT_OUT = /ghost|docs-pager|table-lens-menu|reader-tool-tray/;
-let shadowCrossingHosts = '';
-let shadowCrossingObserver = null;
-const shadowCrossingObserved = new WeakSet();
-const shadowCrossingSurfaces = new Set();
-function shadowCrossingHostSelector() {
-  if (shadowCrossingHosts) return shadowCrossingHosts;
-  const hosts = [];
-  for (const sheet of document.styleSheets || []) {
-    let rules;
-    try {
-      rules = sheet.cssRules;
-    } catch {
-      continue;
-    }
-    for (const rule of rules || []) {
-      if (!rule.selectorText || !rule.cssText.includes('--lt-shadow-under-x')) continue;
-      
-      for (const part of rule.selectorText.split(',')) {
-        const band = part.trim();
-        if (!band.endsWith('::before')) continue;
-        const host = band.slice(0, -'::before'.length);
-        if (!SHADOW_CROSSING_LEFT_OUT.test(host)) hosts.push(host);
-      }
-    }
-  }
-  
-  shadowCrossingHosts = hosts.join(', ');
-  return shadowCrossingHosts;
-}
-function observeShadowHost(host) {
-  if (shadowCrossingObserved.has(host) || typeof ResizeObserver !== 'function') return;
-  if (!shadowCrossingObserver) shadowCrossingObserver = new ResizeObserver((entries) => entries.forEach((entry) => markShadowCrossing(entry.target)));
-  shadowCrossingObserved.add(host);
-  shadowCrossingObserver.observe(host);
-}
-function keepShadowSurface(host) {
-  const selector = shadowCrossingHostSelector();
-  if (host.matches && (host.matches('.leaf-sheet') || (selector && host.matches(selector)))) shadowCrossingSurfaces.add(host);
-}
-
-function shownShadowBand(host, spread) {
-  if (host.hidden) return null;
-  const box = host.getBoundingClientRect();
-  if (!box.width || !box.height) return null;
-  if (typeof host.checkVisibility === 'function' && !host.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return null;
-  const edge = host.clientLeft || 0;
-  const top = host.clientTop || 0;
-  return { left: box.left + edge - spread, top: box.top + top - spread, right: box.right - edge + spread, bottom: box.bottom - top + spread };
-}
-
-function writeShadowCrossing(host, x, y, w, h) {
-  const key = x + ',' + y + ',' + w + ',' + h;
-  if (host.__shadowCrossing === key) return;
-  host.__shadowCrossing = key;
-  host.style.setProperty('--lt-shadow-under-x', x + 'px');
-  host.style.setProperty('--lt-shadow-under-y', y + 'px');
-  host.style.setProperty('--lt-shadow-under-w', w + 'px');
-  host.style.setProperty('--lt-shadow-under-h', h + 'px');
-}
-function markShadowCrossing(host) {
-  if (!host || !host.style) return;
-  const selector = shadowCrossingHostSelector();
-  if (!selector || !host.matches(selector)) return;
-  keepShadowSurface(host);
-  observeShadowHost(host);
-  const spread = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lt-shadow-spread')) || 0;
-  const mine = shownShadowBand(host, spread);
-  let under = null;
-  let most = 0;
-  if (mine) {
-    for (const other of shadowCrossingSurfaces) {
-      if (!other.isConnected) {
-        shadowCrossingSurfaces.delete(other);
-        continue;
-      }
-      if (other.matches('.leaf-sheet') && !other.matches('.open')) continue;
-      
-      if (other === host || host.contains(other)) continue;
-      const theirs = shownShadowBand(other, spread);
-      if (!theirs) continue;
-      const across = Math.min(mine.right, theirs.right) - Math.max(mine.left, theirs.left);
-      const down = Math.min(mine.bottom, theirs.bottom) - Math.max(mine.top, theirs.top);
-      if (across > 0 && down > 0 && across * down > most) {
-        most = across * down;
-        under = { other, theirs };
-      }
-    }
-  }
-  if (!under) {
-    host.__shadowUnder = null;
-    writeShadowCrossing(host, 0, 0, 0, 0);
-    return;
-  }
-  
-  if (under.other.__shadowUnder === host) {
-    under.other.__shadowUnder = null;
-    writeShadowCrossing(under.other, 0, 0, 0, 0);
-  }
-  host.__shadowUnder = under.other;
-  const { theirs } = under;
-  writeShadowCrossing(host, Math.round(theirs.left - mine.left), Math.round(theirs.top - mine.top), Math.round(theirs.right - theirs.left), Math.round(theirs.bottom - theirs.top));
-}
-
-requestAnimationFrame(() => {
-  const selector = shadowCrossingHostSelector();
-  if (selector) document.querySelectorAll(selector + ', .leaf-sheet').forEach((host) => {
-    keepShadowSurface(host);
-    if (!host.matches('.leaf-sheet')) observeShadowHost(host);
-  });
-  new MutationObserver((entries) => entries.forEach((entry) => entry.addedNodes.forEach(keepShadowSurface))).observe(appSurface, { childList: true });
-});
 
 function durationTokenMilliseconds(token) {
   const value = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
@@ -12208,7 +12140,6 @@ function drawHintBubble(hint, target) {
   bubble.classList.add('is-' + placement.side);
   bubble.style.left = placement.left + 'px';
   bubble.style.top = placement.top + 'px';
-  markShadowCrossing(bubble);
   bubble.style.setProperty('--hint-tail', placement.tail + 'px');
   hintBubble = bubble;
   hintShowing = hint.name;
@@ -13761,7 +13692,6 @@ function placeNameBox(anchored) {
   const at = leafClampToApp(left, top, 240, 40, 8);
   renameBox.style.left = at.left + 'px';
   renameBox.style.top = at.top + 'px';
-  markShadowCrossing(renameBox);
 }
  
 function libraryRowFor(path) {
@@ -14360,6 +14290,9 @@ if (elevenLabsSheet) {
   };
   document.getElementById('elevenLabsClose').addEventListener('click', close);
   elevenLabsBackdrop.addEventListener('click', close);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !elevenLabsSheet.hidden) close();
+  });
   document.getElementById('elevenLabsConnect').addEventListener('click', () => {
     const key = elevenLabsKey.value.trim();
     elevenLabsKey.value = '';
@@ -15665,6 +15598,7 @@ function writePaneWidth(width) {
   
   appBar.style.setProperty('--library-rail-width', `${width + appRailWidth()}px`);
   writeStripShares();
+  markColumnLines();
 }
 function writeRestingPaneWidth() {
   writePaneWidth(libraryIsClosed() ? 0 : clampOpenPaneWidth(libraryWidth));
@@ -19628,10 +19562,6 @@ function lightConsoleViews(entry) {
     const on = button === current;
     button.setAttribute('aria-pressed', String(on));
     button.classList.toggle('is-active', on);
-    if (on) {
-      consoleViewsGroup.style.setProperty('--reader-tool-chip-x', `${Math.round(button.offsetLeft)}px`);
-      consoleViewsGroup.style.setProperty('--reader-tool-chip-w', `${Math.round(button.offsetWidth)}px`);
-    }
   }
 }
 for (const button of [consoleChatButton, consoleTerminalButton]) {
@@ -19777,7 +19707,6 @@ function renderReaderToolbar(viewsStand) {
     button.setAttribute('aria-pressed', String(on));
     button.classList.toggle('is-active', on);
   }
-  placeReaderChip();
   renderViewTools(readerToolTrayView || current);
   drawPageHead();
   syncReaderToolTrayState();
@@ -19785,19 +19714,6 @@ function renderReaderToolbar(viewsStand) {
   pressHeldTrayTool(rendered);
   coverLivePageWithReaderToolbar();
   refreshSourcePairEditor();
-}
-
-function placeReaderChip() {
-  const activeButton = [viewReadingButton, viewCodeButton, viewGraphButton].find(
-    (button) => button && button.dataset.view === readerViewDrawn
-  );
-  if (!activeButton || !activeButton.parentElement) return;
-  activeButton.parentElement.style.setProperty('--reader-tool-chip-x', `${Math.round(activeButton.offsetLeft)}px`);
-  activeButton.parentElement.style.setProperty('--reader-tool-chip-w', `${Math.round(activeButton.offsetWidth)}px`);
-}
-if (typeof ResizeObserver === 'function') {
-  const chipWatch = new ResizeObserver(() => placeReaderChip());
-  for (const button of [viewReadingButton, viewCodeButton, viewGraphButton]) if (button) chipWatch.observe(button);
 }
 
 function coverLivePageWithReaderToolbar() {
@@ -20075,7 +19991,7 @@ if (viewCodeButton) {
   viewCodeButton.addEventListener('focus', warmSourceEditor);
 }
 if (readerToolTray) readerToolTray.addEventListener('pointerenter', retireViewToolsHint);
-registerHint('viewTools', () => readerToolTray && !readerToolTray.hidden ? readerToolTray : null, 'The view tools live under this edge.');
+registerHint('viewTools', () => (readerToolTray && !readerToolTray.hidden && !eyeIsShut() ? readerToolbar.querySelector('.reader-tool.is-active') : null), 'Rest here for this view’s tools.');
 
 function anchorToolTray(current) {
   if (!readerToolTray || readerToolTray.hidden) return;
@@ -21631,7 +21547,6 @@ function renderFilterMenu() {
   const origin = pane.getBoundingClientRect();
   filterMenu.style.left = `${box.left - origin.left}px`;
   filterMenu.style.top = `${box.bottom - origin.top}px`;
-  markShadowCrossing(filterMenu);
   filterMenu.style.minWidth = `${box.width}px`;
   filterMenu.hidden = false;
   filterMenu.querySelectorAll('[data-filter-pick]').forEach((button) => {
@@ -22477,15 +22392,8 @@ function unloadThemeCardFonts() {
 function paintThemeRandomFrom(card) {
   const random = themeSheetGrid.querySelector('.theme-item-random');
   if (!random || !card) return;
-  ['--card-bg-light', '--card-bg-dark', '--card-fg-light', '--card-fg-dark', '--card-font'].forEach((name) => {
+  ['--card-bg-light', '--card-bg-dark', '--card-fg-light', '--card-fg-dark', '--card-link-light', '--card-link-dark', '--card-font'].forEach((name) => {
     random.style.setProperty(name, card.style.getPropertyValue(name));
-  });
-  const src = card.querySelectorAll('.theme-swatch');
-  random.querySelectorAll('.theme-swatch').forEach((sw, i) => {
-    const from = src[i];
-    if (!from) return;
-    sw.style.setProperty('--sw-light', from.style.getPropertyValue('--sw-light'));
-    sw.style.setProperty('--sw-dark', from.style.getPropertyValue('--sw-dark'));
   });
   const name = firstFontName(random.style.getPropertyValue('--card-font'));
   const ready = !name || (document.fonts && document.fonts.check('700 1em "' + name + '"'));
@@ -22649,6 +22557,7 @@ function loadReadingFaces() {
 function applyThemeToPage(theme, color) {
   loadReadingFaces();
   refreshConsoleTheme();
+  redrawChatRailForTheme();
   updateThemeSelection();
   sendWindowChrome(color, theme);
   refreshGraphColors();
@@ -23932,6 +23841,7 @@ function updateEditingChrome() {
     
     saveButton.hidden = !(hasDocument && isDocumentDirty(path));
   }
+  drawQuietSave();
   if (undoButton) {
     
     undoButton.hidden = !(hasDocument && undoableByPath.get(path) === true);
@@ -24075,7 +23985,7 @@ function saveActiveDocument() {
     flushSourceUpdate();
     if (isMacPlatform && activeDocumentIsUntitled() && saveButton) {
       
-      if (openSaveFormatMenu(saveButton, (ext) => send({ command: 'saveDocument', format: ext }))) return;
+      if (openSaveFormatMenu(eyeIsShut() ? quietSave : saveButton, (ext) => send({ command: 'saveDocument', format: ext }))) return;
     }
     send({ command: 'saveDocument' });
     
@@ -24534,6 +24444,47 @@ function registerJsonColoringOnce(monaco) {
 }
 
 
+function quietMarkdownMarks(language) {
+  const isMark = (name) => name === 'keyword' || /^keyword\.table\.(left|middle|right)$/.test(name);
+  const quiet = (action) => {
+    if (typeof action === 'string') return isMark(action) ? 'mark' : action;
+    
+    if (Array.isArray(action)) return action.map((one, at) => (at === 2 && one === 'keyword' ? one : quiet(one)));
+    if (!action || typeof action !== 'object') return action;
+    const made = { ...action };
+    if (typeof made.token === 'string') made.token = quiet(made.token);
+    if (made.cases) made.cases = Object.fromEntries(Object.entries(made.cases).map(([when, then]) => [when, quiet(then)]));
+    return made;
+  };
+  const tokenizer = {};
+  for (const [state, rules] of Object.entries(language.tokenizer)) {
+    tokenizer[state] = rules.map((one) => (Array.isArray(one) ? [one[0], quiet(one[1]), ...one.slice(2)] : one));
+  }
+  
+  if (tokenizer.linecontent) tokenizer.linecontent.unshift([/\[[ xX]\](?![[(])/, 'mark'], [/\[![A-Za-z]+\](?![[(])/, 'mark']);
+  
+  if (tokenizer.table_body) tokenizer.table_body.unshift([/\w+(?:[-:]\w+)+/, '']);
+  return { ...language, tokenizer };
+}
+
+let markdownMarksRegistered = false;
+
+
+async function registerMarkdownMarksOnce(monaco) {
+  if (markdownMarksRegistered) return;
+  markdownMarksRegistered = true;
+  const markdown = monaco.languages.getLanguages().find((language) => language.id === 'markdown' && typeof language.loader === 'function');
+  if (!markdown) return;
+  try {
+    const loaded = await markdown.loader();
+    if (loaded && loaded.language && loaded.language.tokenizer) monaco.languages.setMonarchTokensProvider('markdown', quietMarkdownMarks(loaded.language));
+  } catch (error) {
+    
+    console.error('code view: the Markdown grammar would not load', error);
+  }
+}
+
+
 
 
 
@@ -24733,6 +24684,7 @@ function defineLeafMonacoTheme(monaco) {
   const rules = [
     rule('', fg),
     rule('keyword', t('--lt-syntax-keyword'), 'bold'),
+    rule('mark', t('--lt-syntax-punctuation')),
     rule('strong', fg, 'bold'),
     rule('emphasis', fg, 'italic'),
     rule('variable', t('--lt-syntax-string')),
@@ -24741,7 +24693,8 @@ function defineLeafMonacoTheme(monaco) {
     rule('string.link', t('--lt-markdown-link')),
     rule('comment', t('--lt-syntax-comment'), 'italic'),
     rule('meta.separator', t('--lt-syntax-punctuation')),
-    rule('tag', t('--lt-syntax-function')),
+    rule('tag', t('--lt-syntax-keyword')),
+    rule('metatag', t('--lt-syntax-punctuation')),
     rule('attribute.name', t('--lt-syntax-function')),
     rule('attribute.value', t('--lt-syntax-string')),
     rule('number', t('--lt-syntax-number')),
@@ -24761,12 +24714,28 @@ function defineLeafMonacoTheme(monaco) {
     'editor.selectionBackground': hash('--lt-editor-code-selection-background'),
     'editorCursor.foreground': '#' + fg,
     
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((depth) => [`editorBracketHighlight.foreground${depth}`, hash('--lt-syntax-punctuation')])),
+    
     'minimap.background': '#00000000',
     
     'scrollbar.shadow': '#00000000',
     
     ...codeViewScrollThumbColors(),
     'widget.shadow': '#00000000',
+    
+    'editorWidget.background': hash('--lt-surface-elevated'),
+    'editorWidget.border': hash('--lt-border-strong'),
+    'editorHoverWidget.background': hash('--lt-surface-elevated'),
+    'editorHoverWidget.border': hash('--lt-border-strong'),
+    'editorSuggestWidget.selectedBackground': hash('--lt-surface-sunken'),
+    'editorSuggestWidget.selectedForeground': '#' + fg,
+    'editorSuggestWidget.highlightForeground': hash('--lt-markdown-link'),
+    'editorSuggestWidget.focusHighlightForeground': hash('--lt-markdown-link'),
+    'list.activeSelectionBackground': hash('--lt-surface-sunken'),
+    'list.activeSelectionForeground': '#' + fg,
+    'list.hoverBackground': hash('--lt-surface-muted'),
+    'textLink.foreground': hash('--lt-markdown-link'),
+    'editorLink.activeForeground': hash('--lt-markdown-link'),
     
     focusBorder: '#00000000',
     contrastBorder: '#00000000',
@@ -24775,7 +24744,7 @@ function defineLeafMonacoTheme(monaco) {
     if (colors[key] == null) delete colors[key];
   });
   const name = dark ? 'leaf-dark' : 'leaf-light';
-  monaco.editor.defineTheme(name, { base: dark ? 'vs-dark' : 'vs', inherit: true, rules, colors });
+  monaco.editor.defineTheme(name, { base: dark ? 'vs-dark' : 'vs', inherit: false, rules, colors });
   return name;
 }
 
@@ -25174,6 +25143,7 @@ function renderCodeView(state) {
     if (codeViewActive && !window.LeafMonaco) beginReaderLoading();
   });
   loadMonacoOnce()
+    .then((monaco) => registerMarkdownMarksOnce(monaco).then(() => monaco))
     .then(inThisColumn((monaco) => {
       if (!codeViewActive || !container.isConnected) {
         clearReaderLoading();
@@ -31575,6 +31545,7 @@ function bindFrontmatterSheet(root, path) {
   const kept = app.dataset.frontmatterSheetOpen;
   delete app.dataset.frontmatterSheetOpen;
   if (!handle) return;
+  sheet.classList.add('leaf-scroll');
   sheet.dataset.frontmatterFor = path || '';
   handle.setAttribute('role', 'button');
   handle.setAttribute('tabindex', '0');
@@ -36121,7 +36092,6 @@ function positionSelectionToolbar(range) {
   selectionToolbar.style.top = (below ? rect.bottom + SELECTION_TOOLBAR_LIFT : rect.top - SELECTION_TOOLBAR_LIFT) - layoutRect.top + 'px';
   
   selectionToolbar.style.setProperty('--selection-arrow', Math.round(wanted - left + half) + 'px');
-  markShadowCrossing(selectionToolbar);
 }
 
 
@@ -37401,6 +37371,12 @@ function startDocumentComment(range) {
   if (!block || !quote) return;
   const { start } = rangeOf(block, 'block');
   if (!Number.isFinite(start)) return;
+  
+  const body = block.closest('.document-body');
+  if (!commentLayer && body) {
+    commentLayer = commentElement('div', 'comment-layer');
+    body.appendChild(commentLayer);
+  }
   openCommentPanel(block, (panel) => {
     panel.appendChild(commentElement('div', 'comment-quote', quote));
     panel.appendChild(commentReplyField('Comment', (text) => {
@@ -39432,8 +39408,11 @@ function groveTreeRoutes(places, rectOf, frame = {}) {
     const segment = { route, at, a, b, low: Math.min(a[axis], b[axis]), high: Math.max(a[axis], b[axis]), line: a[1 - axis] };
     (flat ? horizontal : vertical).push(segment);
   });
+  
+  vertical.sort((a, b) => a.line - b.line);
   for (const h of horizontal) for (const v of vertical) {
-    if (v.line <= h.low || v.line >= h.high || h.line <= v.low || h.line >= v.high || h.route === v.route) continue;
+    if (v.line >= h.high) break;
+    if (v.line <= h.low || h.line <= v.low || h.line >= v.high || h.route === v.route) continue;
     const x = v.line;
     const y = h.line;
     const lower = h.route.limb !== v.route.limb ? (h.route.limb ? h : v) : (h.route.key < v.route.key ? v : h);
@@ -39451,8 +39430,7 @@ function groveTreePathData(route, radius = 2) {
   for (const length of lengths) offsets.push(offsets[offsets.length - 1] + length);
   const breaks = route.cuts.flatMap((cuts, at) => cuts.map(([from, to]) => [offsets[at] + from, offsets[at] + to]));
   const rounding = offsets.map((offset, at) => at && at < points.length - 1 && !breaks.some(([from, to]) => from < offset + radius && to > offset - radius) ? Math.min(radius, lengths[at - 1] / 2, lengths[at] / 2) : 0);
-  const moved = (a, b, distance) => {
-    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const moved = (a, b, distance, length) => {
     return length ? [a[0] + (b[0] - a[0]) * distance / length, a[1] + (b[1] - a[1]) * distance / length] : a;
   };
   const word = (point) => `${Math.round(point[0] * 1000) / 1000} ${Math.round(point[1] * 1000) / 1000}`;
@@ -39464,19 +39442,19 @@ function groveTreePathData(route, radius = 2) {
     const start = rounding[at];
     const stop = length - rounding[at + 1];
     let held = start;
-    const cuts = breaks.filter(([from, to]) => to > offsets[at] && from < offsets[at + 1]).map(([from, to]) => [from - offsets[at], to - offsets[at]]).sort((a, b) => a[0] - b[0]);
+    const cuts = !breaks.length ? breaks : breaks.filter(([from, to]) => to > offsets[at] && from < offsets[at + 1]).map(([from, to]) => [from - offsets[at], to - offsets[at]]).sort((a, b) => a[0] - b[0]);
     for (const [from, to] of cuts) {
       if (to <= held || from >= stop) continue;
       const end = Math.max(held, from);
-      if (end > held) d += ` L ${word(moved(a, b, end))}`;
+      if (end > held) d += ` L ${word(moved(a, b, end, length))}`;
       held = Math.min(stop, Math.max(held, to));
-      d += ` M ${word(moved(a, b, held))}`;
+      d += ` M ${word(moved(a, b, held, length))}`;
     }
-    d += ` L ${word(moved(a, b, stop))}`;
+    d += ` L ${word(moved(a, b, stop, length))}`;
     if (rounding[at + 1]) {
       const next = points[at + 2];
       const reach = rounding[at + 1];
-      d += ` Q ${word(b)} ${word(moved(b, next, reach))}`;
+      d += ` Q ${word(b)} ${word(moved(b, next, reach, lengths[at + 1]))}`;
     }
   }
   return d;
@@ -41851,7 +41829,11 @@ function bindContainedPageLinks(page) {
     return { target: event.target, relatedTarget: event.relatedTarget, clientX: at.x, clientY: at.y };
   };
   page.addEventListener('pointerover', (event) => startLinkHover(carried(event)));
-  page.addEventListener('pointermove', (event) => moveLinkHover(carried(event)));
+  page.addEventListener('pointermove', (event) => {
+    const at = carried(event);
+    moveLinkHover(at);
+    quietPointerMoved({ ...at, target: null, buttons: event.buttons, pointerType: event.pointerType });
+  });
   page.addEventListener('pointerout', (event) => endLinkHover(carried(event)));
 }
 
@@ -45032,7 +45014,7 @@ function consoleAgentOf(title) {
 
 const consoleAgentAsks = {
   
-  claude: { lines: 4, asks: line => line.trim().split(' · ').includes('Esc to cancel') },
+  claude: { lines: 4, asks: line => line.trim().toLowerCase().split(' · ').includes('esc to cancel') },
   
   codex: { lines: 12, asks: line => /^\W*Would you like to /.test(line) || /^\W*\d\. Yes, proceed \(y\)/.test(line) || /^\s*Allow the .+ (?:MCP )?server\b/.test(line) || /^\s*Press enter to confirm or esc to\b/.test(line) || /^\s*enter to submit\s*$/.test(line) || /^\s*(?:enter confirm · esc skip|enter continue · esc skip|t trust all · enter review · esc close|space\/enter toggle · esc back)\s*$/.test(line) },
   
@@ -45345,6 +45327,7 @@ window.leafConsoleAgents = rows => {
   consoleAgentRows = Array.isArray(rows) ? rows : [];
   heldHostAgents();
   drawConsoleRecents();
+  drawQuietCall();
   
   if (currentState?.tabs) renderTabs(currentState);
 };
@@ -48199,7 +48182,7 @@ window.leafDesktopPaint = () => {
   const style = getComputedStyle(document.documentElement);
   const token = name => style.getPropertyValue('--lt-' + name).trim();
   const names = ['chevron-down', 'check', 'close', 'microphone', 'open-outside'];
-  const colors = ['surface-elevated', 'surface', 'foreground', 'border', 'danger', 'danger-foreground'];
+  const colors = ['surface-elevated', 'surface-muted', 'foreground', 'border', 'danger', 'danger-foreground'];
   const urls = names.map(name => token('icon-' + name).match(/^url\(["']?(data:image\/svg\+xml,[^"]+?)["']?\)$/)?.[1]);
   if (urls.some(url => !url || url.length > 8192)) return null;
   const key = JSON.stringify([...urls, ...colors.map(token)]);
@@ -52108,6 +52091,282 @@ if (railMore) {
 
 
 
+var quietEye = document.getElementById('quietEye');
+var quietCall = document.getElementById('quietCall');
+var quietSave = document.getElementById('quietSave');
+
+var quietPlaces = Object.fromEntries(['appRail', 'stripKeys', 'stripBeside', 'chatHead', 'splitClose', 'splitCloseLeft', 'consoleToolbar', 'updateMenu', 'newMenuBrowse'].map((id) => [id, document.getElementById(id)]));
+
+var eyeOpen = true;
+
+const QUIET_REST_MS = 120;
+const QUIET_REST_DRIFT = 24;
+
+const QUIET_BAR_REACH = 12;
+
+var quietParts = [];
+var quietPartsStale = true;
+
+var quietPeek = '';
+var quietSpent = '';
+var quietPointer = null;
+var quietRest = null;
+var quietWatches = null;
+
+function eyeIsShut() {
+  return !eyeOpen;
+}
+function quietChildren(parent, left) {
+  return parent ? Array.from(parent.children).filter((child) => !left.includes(child.id)) : [];
+}
+function quietBox(element, reach = 0) {
+  if (!element || element.hidden) return null;
+  const rect = element.getBoundingClientRect();
+  if (!(rect.width > 0 && rect.height > 0)) return null;
+  return { left: rect.left - reach, top: rect.top - reach, right: rect.right + reach, bottom: rect.bottom + reach };
+}
+function readQuietParts() {
+  quietPartsStale = false;
+  const rail = quietPlaces.appRail;
+  const row = quietBox(appBar);
+  const parts = [
+    { name: 'strip', boxes: [quietBox(rail), quietBox(libraryPane)], shows: [...quietChildren(rail, ['quietEye']), libraryPane] },
+    { name: 'top', boxes: [row], shows: [...quietChildren(appBarLead, ['windowControls']), overflowToggle, ...quietChildren(appTrailingItems, ['windowControls', 'quietSave'])] },
+  ];
+  
+  const path = quietBox(pageHead);
+  const closes = [quietPlaces.splitClose, quietPlaces.splitCloseLeft];
+  for (const id of ['stripKeys', 'stripBeside']) {
+    const group = quietPlaces[id];
+    const box = quietBox(group);
+    if (!box) continue;
+    if (path) box.bottom = Math.max(box.bottom, path.bottom);
+    const own = closes.filter((close) => { const at = quietBox(close); return at && at.left >= box.left - QUIET_REST_DRIFT && at.left <= box.right + QUIET_REST_DRIFT; });
+    parts.push({ name: id === 'stripKeys' ? 'tabs' : 'tabs-beside', boxes: [box], shows: [group, ...(id === 'stripKeys' ? [pageHead] : []), ...own] });
+  }
+  parts.push({ name: 'chatHead', boxes: [quietBox(quietPlaces.chatHead)], shows: [quietPlaces.chatHead] });
+  Array.from(libraryShell.querySelectorAll('.reader-minimap')).concat(Array.from(libraryShell.querySelectorAll('.code-view-monaco .minimap'))).forEach((map, at) => {
+    parts.push({ name: `map${at}`, boxes: [quietBox(map)], shows: [map] });
+  });
+  const statuses = Array.from(libraryShell.querySelectorAll('.console-status'));
+  parts.push({ name: 'pageBar', boxes: [quietBox(readerToolbar, QUIET_BAR_REACH)], shows: [readerToolbar] });
+  parts.push({ name: 'chatBar', boxes: [quietBox(quietPlaces.consoleToolbar, QUIET_BAR_REACH), ...statuses.map((status) => quietBox(status))], shows: [quietPlaces.consoleToolbar, ...statuses] });
+  quietParts = parts.map((part) => ({ ...part, boxes: part.boxes.filter(Boolean), shows: part.shows.filter(Boolean) })).filter((part) => part.boxes.length);
+}
+function quietPartAt(x, y) {
+  if (quietPartsStale) readQuietParts();
+  const hit = quietParts.find((part) => part.boxes.some((box) => x >= box.left && x < box.right && y >= box.top && y < box.bottom));
+  return hit ? hit.name : '';
+}
+
+function quietMenuUp() {
+  if ([crumbMenu, contextMenu, libraryBrowse, quietPlaces.newMenuBrowse].some((menu) => menu && menu.hidden === false && menu.isConnected)) return true;
+  return appTrailing.classList.contains('overflow-open') || !!(quietPlaces.updateMenu && quietPlaces.updateMenu.open);
+}
+function quietPartHolding(element) {
+  if (quietPartsStale) readQuietParts();
+  const holds = element && quietParts.find((part) => part.shows.some((shown) => shown === element || shown.contains(element)));
+  return holds ? holds.name : '';
+}
+
+function quietKeysHold() {
+  const active = document.activeElement;
+  if (!quietPeek || quietPartHolding(active) !== quietPeek) return false;
+  return leafKeyboardDriving || isEditableMouseTarget(active);
+}
+function showQuietPart(name) {
+  if (name === quietPeek) return;
+  for (const part of quietParts) {
+    if (part.name !== quietPeek) continue;
+    for (const element of part.shows) {
+      element.classList.remove('is-peeked');
+      element.classList.add('was-peeked');
+    }
+  }
+  quietPeek = name;
+  if (!name) {
+    delete appSurface.dataset.peek;
+    return;
+  }
+  appSurface.dataset.peek = name;
+  for (const part of quietParts) {
+    if (part.name === name) for (const element of part.shows) element.classList.add('is-peeked');
+  }
+}
+function endQuietRest() {
+  if (quietRest) clearTimeout(quietRest.timer);
+  quietRest = null;
+}
+
+function settleQuiet() {
+  if (eyeOpen) return;
+  
+  if (!quietPointer) {
+    if (quietPeek && !quietKeysHold() && !quietMenuUp()) showQuietPart('');
+    return;
+  }
+  if (quietPointer.held) return endQuietRest();
+  if (quietMenuUp()) return endQuietRest();
+  let at = quietPointer.away ? '' : quietPartAt(quietPointer.x, quietPointer.y);
+  
+  if (quietPointer.apart && quietPeek !== at) at = '';
+  
+  if (quietPeek && at !== quietPeek && quietPointer.on && quietPartHolding(quietPointer.on) === quietPeek) at = quietPeek;
+  if (quietSpent && at !== quietSpent) quietSpent = '';
+  if (quietPeek && at !== quietPeek && !quietKeysHold()) showQuietPart('');
+  if (!at || at === quietPeek || at === quietSpent) return endQuietRest();
+  if (quietRest && quietRest.name === at && Math.hypot(quietPointer.x - quietRest.x, quietPointer.y - quietRest.y) <= QUIET_REST_DRIFT) return;
+  endQuietRest();
+  quietRest = {
+    name: at,
+    x: quietPointer.x,
+    y: quietPointer.y,
+    timer: setTimeout(() => {
+      quietRest = null;
+      if (eyeOpen || quietPointer.held || quietMenuUp()) return;
+      
+      readQuietParts();
+      if (quietPartAt(quietPointer.x, quietPointer.y) === at) showQuietPart(at);
+    }, QUIET_REST_MS),
+  };
+}
+const QUIET_APART = '#windowControls, #quietSave, #quietCall';
+const QUIET_COVERS = '.lt-backdrop, .leaf-sheet, .flow-sheet, .diagram-overlay, .find-bar, .crumb-menu, .context-menu, .library-browse';
+function quietPointerMoved(event) {
+  if (eyeOpen || event.pointerType === 'touch') return;
+  const target = event.target && event.target.closest ? event.target : null;
+  quietPointer = {
+    x: event.clientX,
+    y: event.clientY,
+    held: !!event.buttons,
+    apart: !!(target && target.closest(QUIET_APART)),
+    away: !!(target && target.closest(QUIET_COVERS)),
+    on: target,
+  };
+  settleQuiet();
+}
+
+function quietPointerLeft(event) {
+  if (event.target !== document.documentElement) return;
+  if (quietPointer && !quietPointer.held) quietPointer = { ...quietPointer, away: true };
+  settleQuiet();
+}
+
+function settleQuietSoon(event) {
+  if (eyeOpen) return;
+  if (event.type === 'pointerup' && quietPointer) quietPointer.held = false;
+  requestAnimationFrame(settleQuiet);
+}
+function quietFocusMoved(event) {
+  if (eyeOpen || !leafKeyboardDriving) return;
+  const name = event.target === quietEye ? '' : quietPartHolding(event.target);
+  if (name) showQuietPart(name);
+  else settleQuietSoon(event);
+}
+function watchQuietLayout() {
+  if (quietWatches || typeof ResizeObserver === 'undefined' || typeof MutationObserver === 'undefined') return;
+  const stale = () => { quietPartsStale = true; };
+  const sizes = new ResizeObserver(stale);
+  for (const element of [appSurface, libraryPane, pageHead, readerToolbar, quietPlaces.consoleToolbar, quietPlaces.chatHead]) if (element) sizes.observe(element);
+  const tracks = new MutationObserver(stale);
+  tracks.observe(libraryShell, { attributes: true, attributeFilter: ['style', 'class'] });
+  tracks.observe(tabBar, { attributes: true, attributeFilter: ['style', 'class'] });
+  quietWatches = [sizes, tracks];
+}
+const quietListeners = [
+  [document, 'pointermove', quietPointerMoved],
+  [document, 'pointerover', quietPointerMoved],
+  [document.documentElement, 'pointerleave', quietPointerLeft],
+  [document, 'pointerup', settleQuietSoon],
+  [document, 'keyup', settleQuietSoon],
+  [document, 'focusin', quietFocusMoved],
+];
+
+function drawQuietCall() {
+  if (!quietCall) return;
+  const waiting = eyeOpen ? [] : liveConsoleAgents().filter((row) => row.state === 'needs');
+  quietCall.hidden = !waiting.length;
+  if (!waiting.length) return;
+  quietCall.dataset.consoleId = String(waiting[0].id);
+  quietCall.textContent = waiting.length === 1 ? `${waiting[0].title || 'An agent'} needs you` : `${waiting.length} agents need you`;
+}
+
+function pressQuietCall() {
+  const id = Number(quietCall.dataset.consoleId);
+  window.leafPressConsoleTab(id);
+  const entry = consoleLayers.get(id);
+  if (entry && !entry.layer.hidden && !focusConsoleComposer(entry) && entry.terminal) entry.terminal.focus();
+}
+
+function drawQuietSave() {
+  if (!quietSave) return;
+  const hidden = eyeOpen || !saveButton || saveButton.hidden;
+  if (quietSave.hidden === hidden) return;
+  quietSave.hidden = hidden;
+  refitAppBar();
+}
+function drawEye() {
+  if (!quietEye) return;
+  const says = eyeOpen ? 'Hide everything around the page' : 'Show everything';
+  quietEye.setAttribute('aria-pressed', String(!eyeOpen));
+  quietEye.setAttribute('aria-label', says);
+  quietEye.title = `${says} (${isMacPlatform ? '⌘.' : 'Ctrl+.'})`;
+  const mark = quietEye.querySelector('.lt-icon');
+  if (mark) mark.className = `lt-icon lt-icon-${eyeOpen ? 'show' : 'hide'}`;
+}
+function setEyeOpen(open) {
+  if (open === eyeOpen) return;
+  showQuietPart('');
+  endQuietRest();
+  for (const part of quietParts) for (const element of part.shows) element.classList.remove('was-peeked');
+  eyeOpen = open;
+  quietPartsStale = true;
+  quietPointer = null;
+  quietSpent = '';
+  for (const [target, type, listener] of quietListeners) {
+    if (open) target.removeEventListener(type, listener, true);
+    else target.addEventListener(type, listener, true);
+  }
+  if (open) {
+    if (quietWatches) quietWatches.forEach((watch) => watch.disconnect());
+    quietWatches = null;
+  } else {
+    closeLibrarySheet();
+    watchQuietLayout();
+  }
+  appSurface.classList.toggle('is-quiet', !open);
+  drawEye();
+  drawQuietCall();
+  drawQuietSave();
+}
+function pressEye(event) {
+  const at = event && event.clientX > 0 ? { x: event.clientX, y: event.clientY } : null;
+  
+  quietPartsStale = true;
+  const under = eyeOpen && at ? quietPartAt(at.x, at.y) : '';
+  setEyeOpen(!eyeOpen);
+  quietSpent = under;
+  send({ command: 'setEyeOpen', open: eyeOpen });
+}
+if (quietEye && !window.__leafEmbedded) {
+  drawEye();
+  quietEye.addEventListener('click', pressEye);
+  
+  window.addEventListener('keydown', (event) => {
+    if (event.key !== '.' || event.altKey || event.shiftKey || !(isMacPlatform ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (!event.repeat) pressEye(null);
+  }, true);
+  if (quietCall) quietCall.addEventListener('click', pressQuietCall);
+  if (quietSave) quietSave.addEventListener('click', saveActiveDocument);
+  if (LEAF_SETTINGS.eyeOpen === false) setEyeOpen(false);
+  registerHint('quietEye', () => (eyeOpen ? quietEye : null), 'Hide everything but the page and the chat. Rest the pointer where something was to see it again.');
+}
+
+
+
+
 const CONSOLE_CHAT_AGENTS = { claude: ['normal', 'alternate'], codex: ['alternate'], antigravity: ['normal', 'alternate'] };
 
 const CONSOLE_CHAT_CLAUDE_BANNER = /^\s*\S*\s+Claude Code v\d/;
@@ -54198,7 +54457,7 @@ function makeConsoleComposer(id, entry, frame) {
   const chips = document.createElement('div');
   chips.className = 'console-composer-chips';
   const field = document.createElement('textarea');
-  field.className = 'console-composer-field';
+  field.className = 'console-composer-field leaf-scroll';
   field.rows = 1;
   
   field.spellcheck = false;
@@ -54234,7 +54493,7 @@ function makeConsoleComposer(id, entry, frame) {
   const submit = consoleComposerButton('console-composer-send', 'Send', 'forward-long');
   row.append(tools, submit);
   const list = document.createElement('div');
-  list.className = 'console-file-list';
+  list.className = 'console-file-list leaf-scroll';
   list.setAttribute('role', 'listbox');
   list.setAttribute('aria-label', 'Files in the folder');
   list.hidden = true;
@@ -56071,7 +56330,7 @@ function savedChatComposer() {
   const words = document.createElement('div');
   words.className = 'console-composer-words';
   const field = document.createElement('textarea');
-  field.className = 'console-composer-field';
+  field.className = 'console-composer-field leaf-scroll';
   field.rows = 1;
   field.spellcheck = false;
   field.placeholder = `Ask ${AGENT_LAUNCH_NAMES[savedChat.agent] || 'the agent'}…`;
@@ -57306,7 +57565,6 @@ function positionLinkHoverTip(event) {
   }
   linkHoverTip.style.left = (left - app.left) + 'px';
   linkHoverTip.style.top = (top - app.top) + 'px';
-  markShadowCrossing(linkHoverTip);
 }
 
 function hoverDetail(rawHref) {
@@ -58840,6 +59098,8 @@ function mermaidThemeVariables() {
   const scale = categoricalScale(style, variables.darkMode);
   scale.forEach((color, index) => {
     variables['cScale' + index] = color;
+    
+    variables['pie' + (index + 1)] = color;
     variables['cScaleLabel' + index] = inkOn(style, [color]);
     if (index < 8) {
       variables['git' + index] = color;
@@ -62219,7 +62479,7 @@ function clearReadingLaneTableLayout(copy) {
 function tableSheetGrid(table) {
   const grid = document.createElement('div');
   
-  grid.className = 'table-sheet-grid document-body';
+  grid.className = 'table-sheet-grid document-body leaf-scroll';
   const copy = table.cloneNode(true);
   copy.classList.add('table-sheet-table');
   clearReadingLaneLayout(copy);

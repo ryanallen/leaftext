@@ -184,7 +184,7 @@ The archive is never read whole. An English Wikipedia is 119 GB. Leaftext reads 
 
 ## Plain text files
 
-![A .txt file of release notes opened in Leaftext: the file name as the page heading, then the whole file as one block with its indented lists, its ruled headings and a box drawn in plus and minus signs all still lined up](../../imgs/plain-text-v2.png)
+![A .txt file of release notes opened in Leaftext: the file name as the page heading, then the whole file as one block with its indented lists, its ruled headings and a box drawn in plus and minus signs all still lined up](../../imgs/plain-text-v4.png)
 
 Leaftext opens a `.txt` file as **one block, kept exactly as typed** — every space, every line break, every column of an ASCII banner. Nothing is reflowed, nothing is parsed, and nothing is guessed at, because the app was never told what shape the file holds.
 
@@ -192,13 +192,13 @@ An indented list stays indented, a hand-drawn table stays lined up, and a hand-w
 
 That is a deliberate pick over reading a text file as prose. Reflowing blank-line-separated paragraphs would read better for a note and would take apart everything drawn with spaces, which is a great deal of what is in a `.txt` file. If you want prose, the app's own Markdown is a rename away.
 
-The block wears the same border, dot texture, and **Copy** button every code block in the app wears. It carries no click-to-edit range, since a range covering the whole file would be the [code view](../01-features/07-editing.md#code-view) drawn twice. So a `.txt` is edited in the code view.
+The block wears the same tint and **Copy** button every code block in the app wears. It carries no click-to-edit range, since a range covering the whole file would be the [code view](../01-features/07-editing.md#code-view) drawn twice. So a `.txt` is edited in the code view.
 
 Installing Leaftext offers it under **Open with** for `.txt` without replacing Notepad or TextEdit as the default. See [File associations](../02-installation.md#file-associations).
 
 ## INI files
 
-![An .ini settings file opened in Leaftext: the file name as the page heading, the keys written before the first section as an aligned label and value list, then a heading per section with its own keys under it and the two web addresses drawn as links](../../imgs/ini-v2.png)
+![An .ini settings file opened in Leaftext: the file name as the page heading, the keys written before the first section as an aligned label and value list, then a heading per section with its own keys under it and the two web addresses drawn as links](../../imgs/ini-v4.png)
 
 Leaftext opens an `.ini` file as a page like a JSON file's. Each `[section]` is a heading, and its keys form a label-and-value list. A value that looks like a link is drawn as one.
 
@@ -268,7 +268,7 @@ Installing Leaftext offers it under **Open with** for `.csv` and `.tsv` without 
 
 ## Source files
 
-![A Rust file opened in Leaftext: the file name as the page heading, then the whole source as one block colored in the theme, with the language named in the block corner beside a Copy button](../../imgs/source-file-v2.png)
+![A Rust file opened in Leaftext: the file name as the page heading, then the whole source as one block colored in the theme, with the language named in the block corner beside a Copy button](../../imgs/source-file-v4.png)
 
 Leaftext opens source and configuration files as a file-name heading above one highlighted source block. It recognizes TypeScript, TSX, JavaScript, JSX, JSONC, SCSS, shell, TOML, Rust, Python, SQL, diff, dotenv, GraphQL, and Dockerfile files.
 
@@ -492,7 +492,7 @@ A divider dragged past the lane's room takes room from the column to its right, 
 
 Double-click a strip to return that boundary to its automatic size; other dimensions stay as you left them. Sizing changes the view and leaves your file and undo history unchanged. The shape survives a typing pause, live reload and theme change while the document stays open; refreshing or closing and reopening the document starts with its automatic shape.
 
-Every second body row is filled a shade back from the page, so a reader can follow one row across to its last column. The fill is the [theme](../01-features/06-themes.md) family's own recess, not one gray for every family. That is what lets the band read on a dark page as well as a light one.
+A thin line stands between rows, so a reader can follow one row across to its last column. It is the [theme](../01-features/06-themes.md) family's own line color, and no row is shaded.
 
 A cell can also be one the app keeps right. A [formula line](../GLOSSARY.md#formula-line) commented under the table says what it is, and Leaftext rewrites it as its rows change. See [Editing](../01-features/07-editing.md#a-table-that-adds-itself-up).
 
@@ -918,7 +918,7 @@ A page you want to read.
 
 <div class="note-card-media">
 
-![Leaftext](../../imgs/leaftext-v4.png)
+![Leaftext](../../imgs/leaftext-v6.png)
 
 </div>
 
@@ -938,7 +938,7 @@ Click into the page and type. A longer description makes this card taller, and t
 
 <div class="note-card-media">
 
-![Leaftext](../../imgs/leaftext-v4.png)
+![Leaftext](../../imgs/leaftext-v6.png)
 
 </div>
 
@@ -996,7 +996,7 @@ Long titles, words and links wrap rather than being cut off.
 
 Image paths are resolved against the open file: relative paths (including `../` at any depth), absolute paths, and `file://` URLs all load. The title shows on hover:
 
-![Leaftext](../../imgs/leaftext.png "Leaftext — refine your mind")
+![Leaftext](../../imgs/leaftext-v6.png "Leaftext — refine your mind")
 
 Allowed image types include SVG, PNG, JPEG (`.jpg`, `.jpeg` and `.jfif`), GIF, APNG, AVIF, BMP, ICO, and WebP. The picker behind [Insert image](../01-features/07-editing.md#images) offers exactly these and nothing else, so a picture you can choose is one the page draws.
 
@@ -1074,7 +1074,7 @@ A group's title stays on one line, inside the group's border with room around it
 
 In a diagram you save as a picture the title may still wrap, and the group is drawn tall enough that every line of it stays clear of the boxes.
 
-A drawn diagram sits in its own cell, on the same tint and dot grain as a code block, and you can look around inside it. Drag the drawing to move it; `Ctrl` and the wheel — or `Cmd`, or a trackpad pinch — to zoom, with buttons for the same in the corner.
+A drawn diagram sits in its own cell, on the same tint as a code block, and you can look around inside it. Drag the drawing to move it; `Ctrl` and the wheel — or `Cmd`, or a trackpad pinch — to zoom, with buttons for the same in the corner.
 
 Zooming never changes the block's height, so the words around a diagram hold still while you lean into it, and **Fit** or a double-click puts it back. A plain wheel scrolls the page as always.
 
@@ -1161,7 +1161,7 @@ Both gestures read marked endnotes in a book too. A book's marked notes are draw
 
 The `tags` field's items draw as the same [tags](../01-features/03-library.md#tags) as hashtags in prose. The field keeps its original values when you [add or remove an item](../01-features/07-editing.md#the-fields-at-the-top-of-a-note).
 
-![A note's tags drawn as pills in its field block and prose, with code and link words kept as written](../../imgs/tags-reading-v2.png)
+![A note's tags drawn as pills in its prose, with code and link words kept as written, under the folded Frontmatter line](../../imgs/tags-reading-v4.png)
 
 A leading `--- … ---` block becomes a metadata table at the top of the page, and **each field is drawn as the thing it is**:
 
@@ -1310,7 +1310,7 @@ Editing is anchored to byte offsets in the file, so a multi-byte character above
 
 ## XML
 
-![An XML sitemap opened in Leaftext, rendered as a table of URL records with columns for URL, last modified and priority, instead of raw tags](../../imgs/xml-v2.png)
+![An XML sitemap opened in Leaftext, rendered as a table of URL records with columns for URL and last modified, instead of raw tags](../../imgs/xml-v4.png)
 
 Leaftext opens `.xml` files alongside `.md` files — the same "Open Document" dialog accepts both, and the [library](../01-features/03-library.md) indexes both. The file itself decides which XML renderer runs, not its name. A document with a `<TEI>` root or a `<teiHeader>` goes to the [TEI renderer](#tei-xml), and everything else to the generic one.
 
@@ -1318,7 +1318,7 @@ Doctypes are read and ignored, so plists, XHTML, and DocBook open normally. A fi
 
 ### Any XML
 
-![An RSS feed opened in Leaftext: the channel title as the page heading, the channel fields as an aligned label and value list, then one section per item](../../imgs/xml-feed-v2.png)
+![An RSS feed opened in Leaftext: the channel title as the page heading, the channel fields as an aligned label and value list, then one section per item](../../imgs/xml-feed-v4.png)
 
 Most XML carries no reading conventions to follow, so the generic renderer works from the shape of the tree:
 
@@ -1338,7 +1338,7 @@ A sitemap renders as a table of its `<url>` records. An RSS or Atom feed shows i
 
 ### TEI XML
 
-![A TEI field-notes document open in Leaftext: the main title as the page heading with the long title in muted text beneath it, the front matter collapsed into a disclosure, a numbered end note in the prose, and a verse stanza rendered as a quoted block](../../imgs/xml-tei-v2.png)
+![A TEI field-notes document open in Leaftext: the main title as the page heading with the long title in muted text beneath it, the front matter collapsed into a disclosure, a numbered end note in the prose, and a verse stanza rendered as a quoted block](../../imgs/xml-tei-v4.png)
 
 TEI documents have conventions worth following, so they get their own renderer.
 
@@ -1368,7 +1368,7 @@ This site draws its own pages through the same renderer, fetched as a module. So
 
 ## Data files (JSON and YAML)
 
-![A GitHub Actions workflow YAML file opened in Leaftext, rendered as headed sections per job with aligned label and value fields and a table of steps, rather than indented punctuation](../../imgs/data-v2.png)
+![A GitHub Actions workflow YAML file opened in Leaftext, rendered as headed sections with aligned label and value fields, rather than indented punctuation](../../imgs/data-v4.png)
 
 Leaftext opens `.json`, `.yaml`, and `.yml` as pages. A data file is a tree of mappings, lists and values, not prose. So it is read by the same shape rules as [any XML](#any-xml), with the same labels: a sitemap and the JSON beside it name a field the same way.
 
@@ -1452,7 +1452,7 @@ Installing Leaftext offers it under **Open with** for HTML without replacing the
 
 ## Email (.eml)
 
-![An .eml file opened in Leaftext: the subject as the page heading, From, To and Date as a field list of mailto links, the message body below with an inline image, and a list of attachments at the foot](../../imgs/email-v2.png)
+![An .eml file opened in Leaftext: the subject as the page heading, From, To and Date as a field list of mailto links, the message body below, and a list of attachments at the foot](../../imgs/email-v4.png)
 
 Leaftext opens `.eml` files — the message format Gmail, Outlook, and Apple Mail export — as the email they carry. `.mht` and `.mhtml` web archives are the same envelope, so the one reader opens those too.
 

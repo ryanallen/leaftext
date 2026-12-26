@@ -40,12 +40,13 @@ Each tab remembers the files you opened and the places you visited within them. 
 | [Glossary sheet](#glossary) | Open a glossary term over the page without leaving it |
 | [Link hints](#link-hints) | Hover a link to see what kind it is, where it points, the opening of a linked note, and a glossary term's whole entry |
 | [The pointer](#the-pointer) | The hand means this goes somewhere — a link, a button written into a document, and the controls that carry you between documents; the arrow stays over the reader's view buttons, the vault picker and the start screen's vault switch, every menu and popup row, the icons the app bar draws for itself, and anything you cannot press right now |
-| [What a control does under the pointer](#what-a-control-does-under-the-pointer) | The buttons at either end of the bar, the file rows in the pane and a button written into a document answer with their color over the same beat, and with nothing else — none of them lifts, changes shape or moves. The [Previous / Next](#pager) card answers with its color and a dotted shadow around it, and is the one control that adds anything |
+| [What a control does under the pointer](#what-a-control-does-under-the-pointer) | The buttons at either end of the bar, the file rows in the pane and a button written into a document answer with their color over the same beat, and with nothing else — none of them lifts, changes shape or moves. [Previous / Next](#pager) are words, so they take the link color |
 | [Open a link in a new page](#opening-a-link-in-a-new-page) | Ctrl-click, middle-click or right-click a link to open it behind what you are reading |
-| [Pager](#pager) | Previous / Next buttons at the bottom of each document for reading a folder in order, filling with the theme's color under the pointer and throwing a dotted shadow around themselves |
+| [Pager](#pager) | Previous / Next at the bottom of each document for reading a folder in order, each taking the link color under the pointer |
 | [Single window](#tabs) | One running Leaftext holding as many windows as you like: Control N, or Command N on a Mac, opens a new one, and so does launching Leaftext again with no file on Windows; opening a file from outside still adds it as a tab to the window you were last in |
 | [When another app is in front](#when-another-app-is-in-front) | The whole window settles together the moment it falls behind another app — chrome, document, pictures and the little picture of the page all keep some color at half strength, with black text going less dark, faded in and out over the same beat |
-| [More](#more) | The last press in the icon rail: Themes, the Grove, New window and About Leaftext wherever you are, the Calendar in a vault with dated notes, Scheduled tasks where there are any, and Zoom on a web page |
+| [Just the page](#just-the-page) | The eye at the bottom left hides everything but the page and the chat, and resting the pointer brings a part back |
+| [More](#more) | The three dots over the eye in the icon rail: Themes, the Grove, New window and About Leaftext wherever you are, the Calendar in a vault with dated notes, Scheduled tasks where there are any, and Zoom on a web page |
 | [When the bar runs out of room](#when-the-bar-runs-out-of-room) | On a window too narrow for the whole app bar, its buttons fold into a chevron menu one at a time — and the window's own close, minimize and maximize stay on the bar |
 | [Code view](../01-features/07-editing.md) | Toggle any document to its raw, editable source |
 
@@ -136,13 +137,13 @@ Two bars. The one at the top is about the app; the one floating at the foot of t
 
 ### The app bar
 
-![Leaftext reading a document: the app bar with the leaf mark and the word leaftext, the pane button, Back, Refresh and Forward, and the vault picker in the middle; the tabs on the page under it; the page header naming app / README.md, with Open and Export at the right; the icon rail down the left edge with New, Search, Conversations, Documents and Outline; the Outline in the side pane; and the floating bar over the foot of the page with Read, Source, Graph and More](../../imgs/navigation-v5.png)
+![Leaftext reading a document: the top row with the leaf, the pane button, Back, Refresh and Forward, and the folder's name in the middle; the tabs on the page under it, the one in front underlined; the line naming app / README.md, with Open and Export at the right; the icons down the left edge with New, Search, Conversations, Scheduled, Documents and Outline, and More over the eye at the foot; the Outline beside them; and Read, Source and Graph at the foot of the page](../../imgs/navigation-v8.png)
 
 **New** ([new document](../01-features/07-editing.md#new-document), a [console](../01-features/03-library.md#console) or an agent) is the first press in the icon rail down the window's left edge rather than a button in the tab strip. The page header under the tabs names where the document sits, and at its right Open and [Export](#export-the-page).
 
 Over a chat or console Open is gone, and over a running agent's chat each folder in the header is a press that [changes the folder the agent works in](../01-features/10-agents.md#the-agents-status-under-its-console).
 
-The [theme picker](../01-features/06-themes.md#choose), the Grove and the rest of what stood at the pane's foot are rows of [More](#more), at the right end of the floating bar.
+The [theme picker](../01-features/06-themes.md#choose), the Grove and the rest of what stood at the pane's foot are rows of [More](#more), at the foot of the icon rail.
 
 The leaf mark at the left is the way home — click it to return to the no-file screen. Beside it sit the pane button, Back, Refresh and Forward, and in the middle of the bar the one [vault picker](../01-features/03-library.md#the-vault-picker), which names the folder of whatever is in front.
 
@@ -250,19 +251,29 @@ A page exported or printed while the window is behind another app comes out at f
 
 It follows the window rather than the page. Clicking another tab in a browser showing an [exported page](#export-the-page) or the published documentation leaves that page alone. Only the app's own window has a front and back to tell apart.
 
+### Just the page
+
+The eye is the last button at the bottom left, under [More](#more). Press it and everything around the page and the chat goes out of sight. That is the top row, the tabs, the icons, the side pane, the minimap and the row at the foot. Nothing moves, so the words stay under your eyes. Press it again and it all comes back.
+
+- **Rest the pointer where a part was** and that one part comes back, ready to press. Move off it and it goes again. A part stays while a menu of its own is open or while the keyboard is in it.
+- **The window's own buttons stay**, and **Save** stands beside them while the document in front has unsaved edits.
+- **An agent that needs you is named** in the middle of the top row. With more than one waiting it says how many. A press opens the first.
+- Leaftext starts with the eye open, and remembers how you left it as `eye_open` in [Settings](settings.md).
+- On a [published site](../01-features/03-library.md#on-a-published-site) the eye stands at the bottom left too, with Themes and Search after it.
+
 ### The floating toolbar
 
-A small bar floats over the foot of the page, holding the ways of looking at the document you have open, then whatever you can do to it.
+A row of plain words stands over the foot of the page, holding the ways of looking at the document you have open, then whatever you can do to it.
 
 | Group | What is in it |
 | --- | --- |
-| Views | [Reading](../01-features/01-rendering.md), the [source](../01-features/07-editing.md#code-view), and the [graph](../01-features/03-library.md#graph). One pill in the accent color sits behind them, and it slides to the button you press with a small bounce at the end. It moves at the press rather than when the new view lands, so the bar answers straight away; a source view that will not open puts it back |
+| Views | [Reading](../01-features/01-rendering.md), the [source](../01-features/07-editing.md#code-view), and the [graph](../01-features/03-library.md#graph). The view you are in is written in the page's full ink and the others in gray. The mark moves at the press rather than when the new view lands, so the bar answers straight away; a source view that will not open puts it back |
 | View tools | A nub stands proud of the bar over the button of the view you are in, and grows upward into a small tray when you point at that button or at the nub, or when the keyboard reaches what is inside. On a touchscreen, tap that button or the nub: the tray stays out after your finger lifts, so its tools can be tapped in turn, and tapping the button again, tapping anywhere else or pressing Escape puts it away. The recess in it carries the tools of the view you are in: the [padlock](../01-features/07-editing.md#the-padlock) in both editable views, the [speed reader](../01-features/05-settings.md#speed-reader) Off/On button, [Flash words](../01-features/05-settings.md#flash-words) and the [Read aloud](../01-features/05-settings.md#read-aloud) speaker in the reading view, the [typing help](../01-features/07-editing.md#typing-help) wand in the source, and how big a graph to draw on the [graph](../01-features/03-library.md#graph). Move away and it comes home the way the library pane does: down onto the bar, one small bounce back off it, and it parks as the nub again. Every view has one. A view left with none of them loses the tray and the nub with it — the reading view of a [page drawn in its own frame](../01-features/01-rendering.md#html-files), which has neither |
 | Edits | [Undo](../01-features/07-editing.md#undo) and [Save](../01-features/07-editing.md#save), each appearing only when there is something to undo or save |
 
 ### More
 
-The last press in the icon rail, at its foot, opens **More**. It holds everything that is not a control of the page in front, in one place; there is no other More. Every row is a press, and the keyboard walks them.
+The three dots at the foot of the icon rail, over the [eye](#just-the-page), open **More**. It holds everything that is not a control of the page in front, in one place; there is no other More. Every row is a press, and the keyboard walks them.
 
 | Row | When it stands | What it does |
 | --- | --- | --- |
@@ -276,7 +287,7 @@ The last press in the icon rail, at its foot, opens **More**. It holds everythin
 
 There is no Settings row, because there is no settings panel, and no Full screen row, because the window's own button at the top right does that. On a published site there is no rail and no More.
 
-Over a console holding Claude Code, Codex or Antigravity, the bar carries **Chat** and **Console** in place of the views, with the same sliding pill. Chat shows the conversation; Console shows the agent's own terminal, with the keys, until you press Chat. The pill sits on whichever one is on screen, so it moves to Console when the agent shows something of its own. See [the conversation as a chat](../01-features/10-agents.md#the-conversation-as-a-chat).
+Over a console holding Claude Code, Codex or Antigravity, the bar carries **Chat** and **Console** in place of the views, marked the same way. Chat shows the conversation; Console shows the agent's own terminal, with the keys, until you press Chat. The mark is on whichever one is on screen, so it moves to Console when the agent shows something of its own. See [the conversation as a chat](../01-features/10-agents.md#the-conversation-as-a-chat).
 
 **The bar stays put while a view changes.** Its horizontal place is the same in reading, source and graph views, including the first time source opens after launch.
 
@@ -495,7 +506,7 @@ A re-pin reads your place at the moment it runs, never the moment it was queued.
 
 ### Recent files
 
-![The Leaftext home screen with no document open: the Choose file, New document and Add your notes folder buttons with a line under them, above two boxes side by side, Recent on the left and Favorites on the right, each row a file name over the folder it sits in and each favorite carrying a heart](../../imgs/home-v2.png)
+![The Leaftext home screen with no document in front: the Choose file and New document buttons with a line under them, above two boxes side by side, Recent on the left and Favorites on the right, each row a file name over the folder it sits in and each favorite carrying a heart](../../imgs/home-v4.png)
 
 The no-file home screen lists your most recent files under the **Choose file** and **New document** buttons. **Add your notes folder** appears there until you have a [vault](../01-features/03-library.md#your-first-vault). The last 50 are kept. Every row shows the file's clean name with its type as a badge and the folder underneath, so you read the name rather than the path.
 
@@ -524,7 +535,7 @@ The small plus below the boxes adds one back or adds a **Web address** box. Chan
 
 Where the window is too narrow for two columns, each list shows its first five rows with **Show all** under it. That opens the list in a sheet from the bottom; drag it down or press Escape to close.
 
-![Home with a small plus below the boxes and compact move and close controls revealed on Favorites](../../imgs/home-box-controls-v2.png)
+![Home with a small plus below the boxes and compact move and close controls revealed on Favorites](../../imgs/home-box-controls-v4.png)
 
 ### Favorites
 
@@ -643,7 +654,7 @@ Replacing in the rendered view is Markdown only; open the source view for the ot
 
 ### Outline
 
-![The sidebar holding the open document's outline above the chats: the Outline heading with its fold and the count of twenty-one headings, the page's own title as the first row, and the sections indented under it and stepping down in size](../../imgs/outline-v3.png)
+![The side pane holding the open document's outline: the Outline heading with the count of twenty-one headings, the page's own title as the first row, and the sections indented under it and stepping down in size](../../imgs/outline-v5.png)
 
 Open a document, and the [sidebar](../01-features/03-library.md#the-icon-rail-and-the-side-pane) shows its **Outline** above the chats. Its headings are listed in order, from the page's own title, indented by level, with the one you are reading lit. The lit row moves as you scroll, so the sidebar says where you are as well as what is there.
 
@@ -666,7 +677,7 @@ The outline lists the sections of the current document, making it a companion to
 
 ### Pager
 
-![The Previous / Next pager bar at the foot of a document, each button naming the document it leads to](../../imgs/pager.png)
+![The Previous / Next pager bar at the foot of a document, each button naming the document it leads to](../../imgs/pager-v3.png)
 
 Some documents get a **Previous / Next** bar at the bottom of the page. That applies to a Markdown, [XML](../01-features/01-rendering.md#xml), [JSON or YAML](../01-features/01-rendering.md#data-files-json-and-yaml), or [email](../01-features/01-rendering.md#email-eml) document inside a folder tree joined by `README.md` files. Clicking a button opens the adjacent document in reading order without creating an extra history entry.
 
@@ -678,9 +689,7 @@ Working out the Previous / Next links means scanning the folder tree, so Leaftex
 
 In a folder with a great many files the page appears immediately and the pager simply arrives a beat later.
 
-Point at either button, and it fills with the theme's own color like the app bar's buttons. The document name and the word above it reverse out of the fill.
-
-Around the card, the app's dotted shadow comes up, the same band every menu and panel throws. So the card reads as lifting off the page while staying exactly where it rests.
+Point at either one, and the document's name takes the link color. There is no box round it and nothing behind it, and it stays exactly where it rests.
 
 The [hover tooltip](#link-hints) gives it the same card as any document link: that it opens another page, that page's address, and its length. It sits clear of the button, not over it. A middle click and the right-click menu treat it as a page too.
 
@@ -690,7 +699,7 @@ The pager is always there; it is not a [setting](../01-features/05-settings.md#p
 
 A link to a page marker shows the marked paragraph and the words after it, in the same hover card as a heading link. That holds even when the marker is deep in a long document.
 
-![A link in a paragraph being hovered, with a card beside it holding the target document's own title and opening lines, then a line naming it as another page, the href it was written with, and the length of the document it leads to](../../imgs/link-hint.png)
+![A link in a paragraph being hovered, with a card beside it holding the target document's own title and opening lines, then a line naming it as another page, the href it was written with, and the length of the document it leads to](../../imgs/link-hint-v3.png)
 
 Hovering a link shows a small tooltip naming what kind of link it is, with the exact address written. So you can tell a [glossary](#glossary) term from an in-page jump or an outside site before clicking.
 
@@ -702,7 +711,7 @@ A long entry stops at about three fifths of the window, fades over the cut, and 
 
 A bare `glossary:` link with no term is the whole file, not one entry. So it draws the file's opening shrunk to a picture with its length, like the same file linked by name.
 
-It opens with a dot-textured loading space and keeps one size while the opening arrives; website links keep the text-only tooltip, so a hover never contacts a site. Moving to a second link while the first card is still drawing lets the second card start without waiting for that drawing.
+It opens with an empty space and keeps one size while the opening arrives; website links keep the text-only tooltip, so a hover never contacts a site. Moving to a second link while the first card is still drawing lets the second card start without waiting for that drawing.
 
 A link whose page was deleted, renamed or cannot be read drops that space and shows the kind and address rows. So it never leaves you on a loading mark that will not finish.
 
@@ -781,7 +790,7 @@ The fill goes to the theme's own color and the glyph reverses out of it. The ink
 
 That is the whole answer. Nothing changes shape and nothing slides. The control keeps its box, corner and place, so what you aimed at stays under the pointer and no row changes height. The color reverses the moment the pointer leaves, and with [Reduce Motion](../01-features/05-settings.md#reduce-motion) on it arrives in one frame.
 
-The widest control adds one thing. The [Previous / Next](#pager) card takes the same fill, and also throws the app's dotted shadow, the band every menu and panel casts. It stays the size and the place it rests at like everything else — the shadow falls outside the card rather than moving it.
+[Previous and Next](#pager) are words rather than a button, so they take the link color and nothing behind them.
 
 The file you have open keeps its own tint while you point elsewhere, so what is open still reads as open, and the keyboard's own ring is unchanged.
 
@@ -833,7 +842,7 @@ So a name in a list that jumps to a document's own section copies that document'
 
 ## Glossary
 
-![A glossary term underlined in a paragraph, with its entry open in a bottom sheet sliding up over the page, the document still visible behind it](../../imgs/glossary-sheet.png)
+![A glossary term underlined in a paragraph, with its entry open in a bottom sheet sliding up over the page, the document still visible behind it](../../imgs/glossary-sheet-v3.png)
 
 A document draws its terms from a shared glossary file. You do not have to link them yourself: wherever a defined term appears in the text, Leaftext links it for you.
 

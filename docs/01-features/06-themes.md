@@ -6,17 +6,19 @@ Open the palette to try a theme in light or dark mode. Your choice applies to th
 
 [Choose a theme](#choose) · [Light and dark](#appearance) · [Fonts](#fonts) · [Gallery](#see-them-all)
 
-![The theme picker open as a bottom sheet: the appearance control across the top, then a scrolling grid of family cards, each wearing its own paper, ink, five-swatch strip and heading font, with the current family ringed and ticked](../../imgs/theme-picker-v2.png)
+![The theme picker open as a bottom sheet: the appearance control across the top, then a scrolling grid of family cards, each wearing its own paper, ink, link color and lettering, with the current family ringed and ticked](../../imgs/theme-picker-v4.png)
 
 ## Families
 
 Eighteen families ship free: Amaranth, Arabica, Artemisia, Bloodleaf, Bluebell, Camellia, Copperleaf, Eucalyptus, Fern, Ginger, GitHub, Goldenrod, Halcyon, Ivy, Nightshade, Pippin, Sage and Spearmint. [Details →](../09-details/themes.md#families)
 
+Every family wears its own color on its headings, links, buttons, quote bars, ticked boxes and the line under the tab in front. Birch stays black, white and gray, and GitHub keeps its headings in ink. [Details →](../09-details/themes.md#where-the-color-goes)
+
 ## Previews
 
 Each family has a preview of the same document, in light and dark, on its details page.
 
-![Amaranth — the same document in the light and dark variants](../../imgs/themes/amaranth-v2.png)
+![Amaranth — the same document in the light and dark variants](../../imgs/themes/amaranth-v4.png)
 
 See [every preview →](../09-details/themes.md#previews)
 
@@ -58,7 +60,7 @@ Hover over a row or button to see its highlight color. [Details →](../09-detai
 
 ## Diagrams
 
-![One page of diagrams shown twice under two different themes: the same flowchart and pie chart, each drawn in that theme's own surfaces, ink and categorical color scale](../../imgs/theme-diagrams-v2.png)
+![One page of diagrams cut corner to corner, dark above and light below: the same flowchart and pie chart, drawn in each appearance's own ink and colors](../../imgs/theme-diagrams-v4.png)
 
 Diagrams take the theme's own colors and type, so a flowchart reads as part of the page. [Details →](../09-details/themes.md#diagrams)
 

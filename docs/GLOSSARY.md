@@ -128,7 +128,7 @@ The [library pane](GLOSSARY.md#library-pane)'s file list, shown while Library is
 
 ## Floating toolbar
 
-The small bar over the foot of the page. It holds the three views — [reading](GLOSSARY.md#reading-view), [code](GLOSSARY.md#code-view) and [graph](GLOSSARY.md#graph-view) — with the one you are in filled in the accent color, plus [Undo](GLOSSARY.md#undo) and [Save](GLOSSARY.md#save) when there is an edit to take back or write. The settings of the view you are in ride in a tray behind the bar instead of on it: the [padlock](GLOSSARY.md#padlock), the [speed reader](GLOSSARY.md#speed-reader), the [typing help](GLOSSARY.md#typing-help) wand and the [graph size](GLOSSARY.md#graph-size), whichever of them that view has, and the tray and its handle go where a view has none. A small handle pokes above the button of the view you are in, and resting on it or reaching the tray with the Tab key slides it out over the page; moving away puts it back. On a touchscreen a tap on that button brings it out and a second tap puts it away. No document, no bar.
+The row of plain words over the foot of the page. It holds the three views — [reading](GLOSSARY.md#reading-view), [code](GLOSSARY.md#code-view) and [graph](GLOSSARY.md#graph-view) — with the one you are in written in full ink, plus [Undo](GLOSSARY.md#undo) and [Save](GLOSSARY.md#save) when there is an edit to take back or write. The settings of the view you are in ride in a tray behind the bar instead of on it: the [padlock](GLOSSARY.md#padlock), the [speed reader](GLOSSARY.md#speed-reader), the [typing help](GLOSSARY.md#typing-help) wand and the [graph size](GLOSSARY.md#graph-size), whichever of them that view has, and the tray and its handle go where a view has none. A small handle pokes above the button of the view you are in, and resting on it or reaching the tray with the Tab key slides it out over the page; moving away puts it back. On a touchscreen a tap on that button brings it out and a second tap puts it away. No document, no bar.
 
 ## Flowchart editor
 
@@ -352,7 +352,7 @@ Leaftext saves your choices in a JSON file. Change the [theme](GLOSSARY.md#theme
 
 ## Sheet
 
-A panel that slides up from the bottom edge over the whole window, dimming the page behind it and standing until you dismiss it: the [glossary](GLOSSARY.md#glossary), the [theme picker](GLOSSARY.md#theme-picker), the start screen's file list, and the flowchart editor with the shape picker inside it. Drag its top edge down to put it away. It wears the same dot grain as the [app bar](GLOSSARY.md#app-bar), tiled from its own top edge because it moves, and while one is up a first-launch [bubble](GLOSSARY.md#bubble) steps aside.
+A panel that slides up from the bottom edge over the whole window, dimming the page behind it and standing until you dismiss it: the [glossary](GLOSSARY.md#glossary), the [theme picker](GLOSSARY.md#theme-picker), the start screen's file list, and the flowchart editor with the shape picker inside it. Drag its top edge down to put it away. While one is up a first-launch [bubble](GLOSSARY.md#bubble) steps aside.
 
 ## Single window
 

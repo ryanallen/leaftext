@@ -8,7 +8,7 @@ A vault points to a folder you already have. Search across it, organize tasks by
 
 ## Overview
 
-![The vault picker in the app bar with its browse sheet open under it: the vaults down the left, then the path to the folder and the row saying how it is sorted, and the folder's rows with + New over them; the document stays in front under its own tab](../../imgs/library-v8.png)
+![The folder sheet open under the folder's name at the top of the window: the vaults down the left, then the path to the folder and the row saying how it is sorted, and the folder's rows with + New over them; the document stays in front under its own tab](../../imgs/library-v10.png)
 
 Use the vault picker to change folders. The side pane shows files, conversations or search results.
 
@@ -22,7 +22,7 @@ A narrow rail runs down the window's left edge whether the pane is open or shut,
 - **Scheduled**, an alarm clock, opens the [Scheduled page](../01-features/10-agents.md#scheduled) in the main area: the tasks Leaftext starts an agent for on a clock, and the form that makes one.
 - **Documents** opens the pane on the **Outline** of the document in front, [its headings](#the-open-documents-headings). Its Back shows **Pinned** and **Recent**: your favorite documents and folders and what you opened last, as on the home screen.
 
-The pane holds one list at a time. A document opens it on its Outline, a page with no headings on Pinned and Recent, and a chat on the chats. The rail, the pane and the page are three different tones in every [theme](../01-features/06-themes.md#families).
+The pane holds one list at a time. A document opens it on its Outline, a page with no headings on Pinned and Recent, and a chat on the chats. The rail, the pane and the page are one paper in every [theme](../01-features/06-themes.md#families).
 
 ### The vault picker
 
@@ -64,13 +64,13 @@ A folder steps in right there, the sheet staying open, and New then starts in it
 | [Deleting](#deleting-asks-first-and-can-be-taken-back) | Delete asks before it goes, and offers the file back for a few seconds afterward — on the message, or with Ctrl+Z |
 | [Folder actions](#folders-and-the-space-around-them) | Right-click a folder on this computer — or the empty space in its pane — to make a file or a folder in it, paste, export it as a site, reveal it, or see its properties. A Books online category offers Open folder only |
 | [Calendar](#calendar) | A month, week or day of the vault's documents by when they were changed, made or dated; pick a day and its documents are listed under the month |
-| [Where the launchers went](#where-the-launchers-went) | Themes, Scheduled tasks, Calendar and your Grove are rows of More on the floating bar; Favorites and Recent are the pane's Pinned and Recent |
+| [Where the launchers went](#where-the-launchers-went) | Themes, Scheduled tasks, Calendar and your Grove are rows of More at the foot of the icon rail; Favorites and Recent are the pane's Pinned and Recent |
 | [Console](#console) | A command line for the folder shown in the library, opened from **New** in the icon rail or in the vault picker |
 | [Narrow windows](#narrow-windows) | Too tight for a pane beside the page? The library slides in over it as a full-width sheet |
 
 ## Vaults
 
-![The vault switcher open, with Library and vaults above one New vault row](../../imgs/vault-switcher-v4.png)
+![The vault switcher open, with Library and vaults above one New vault row](../../imgs/vault-switcher-v6.png)
 
 A **vault** is a folder you have told Leaftext to treat as a library root. It is the unit that search and syncing work over, and it is what makes the [graph](#graph) bigger — but not what makes the graph possible.
 
@@ -330,7 +330,7 @@ A folder a tool filled without saying so, such as a cache of thousands of tiny d
 
 ## File actions
 
-![A right-click context menu open on a file row in the library pane, listing Open, Favorite, Open beside, Cut, Copy, Copy path, Rename, Reveal file, Properties and Delete](../../imgs/file-actions.png)
+![A right-click context menu open on a file row in the folder sheet, listing Open, Favorite, Open beside, Cut, Copy, Copy path, Rename, Duplicate, Hide from the pane, Reveal file, Properties and Delete](../../imgs/file-actions-v3.png)
 
 Right-click a file row for a context menu of file actions:
 
@@ -364,7 +364,7 @@ Reveal and Properties map to each OS:
 
 ### Right-click a picture
 
-![The right-click menu open over a picture in a document: Open picture, then Copy picture and Copy path, then Reveal file and Properties](../../imgs/picture-menu.png)
+![The right-click menu open over a picture in a document: Open picture, then Copy picture and Copy path, then Reveal file and Properties](../../imgs/picture-menu-v3.png)
 
 A picture kept on your own disk answers for itself. Right-click one in the page and the menu is about the picture, not the note around it:
 
@@ -389,11 +389,11 @@ A clipboard another program holds open is ordinary for a computer. A failed copy
 
 ### Deleting asks first, and can be taken back
 
-![The confirmation over a dimmed page: "Delete “Reading list.md”?", the line saying it goes to the Recycle Bin, then Cancel and a red Delete](../../imgs/delete-confirm.png)
+![The confirmation over a dimmed page and folder sheet: "Delete “Reading list.md”?", the line saying it goes to the Recycle Bin, then Cancel and Delete in red](../../imgs/delete-confirm-v3.png)
 
 Delete does not act on the click. It asks — naming the file and saying where it goes — and the safe answer is where the pointer already is. Escape or a click on the dimmed page cancels; Enter deletes.
 
-![A message in the bottom-right corner reading "Deleted Reading list.md", with an Undo button on it](../../imgs/delete-undo.png)
+![A message in the bottom-right corner reading "Deleted Reading list.md", with an Undo button on it](../../imgs/delete-undo-v3.png)
 
 Once the file has gone, a message in the bottom-right corner says so and carries an **Undo** button. Press it and the file goes back to the folder it came from, under its own name. **Ctrl+Z** does the same thing while that message is up, unless you are typing — anything you are editing keeps the key.
 
@@ -479,7 +479,7 @@ Copying a whole folder is not supported; a folder can be pasted only as a move (
 
 ## Search
 
-![All-files search results hanging under the find bar: a filename match ranked at the top, then content matches showing the document name and highlighted terms, with the pane's outline still behind them](../../imgs/search-v2.png)
+![All-files search results hanging under the find bar: each match showing its document, its line and the word highlighted, with the pane's outline still behind them](../../imgs/search-v4.png)
 
 Search covers the active vault, and it is one of the two things the [find bar](../01-features/02-navigation.md#find-in-this-document) searches. Press `Ctrl+F` anywhere and pick **All files** from the menu at the left of the field. On the start screen, with no document, the bar opens on All files already.
 
@@ -653,7 +653,7 @@ It works outside a vault too. For a document in a plain folder, Leaftext reads t
 
 ## Tags
 
-![Tags in a note's field block and prose, with All files showing the two notes carrying the renamed parent tag; the code span and link words still carry their original hashtag](../../imgs/tags-search-after-rename-2-v2.png)
+![Tags in a note's prose, with All files showing the two notes carrying the renamed parent tag; the code span and link words still carry their original hashtag](../../imgs/tags-search-after-rename-v4.png)
 
 A [tag](../GLOSSARY.md#tag) such as `#work` or `#work/reports` draws as a small pill in a Markdown note's prose and in its `tags` field. Press it to search the active vault through the [find bar](../01-features/02-navigation.md#find-in-this-document)'s **All files**. A parent tag finds its children: `#work` finds `#work/reports`, while `#workshop` is a different subject. Matching ignores capitals.
 
@@ -661,19 +661,19 @@ Tags in prose and the field block belong to the same set. A field value may incl
 
 A tag needs a letter. A number on its own, or numbers held together by slashes or dashes as in `#2/` or `#2-`, is not a tag. A slash at a tag's end is not part of it. Outside a vault, tags still draw as tags.
 
-![Searching for a parent tag finds both the note with that tag and a note with a nested tag](../../imgs/tags-search-after-rename-v2.png)
+![Searching for a parent tag finds both the note with that tag and a note with a nested tag](../../imgs/tags-search-after-rename-v4.png)
 
 In the desktop app, right-click a tag for **Search for this tag** or **Rename everywhere…**. Enter the new name and choose whether to include nested tags. Leaftext counts the files before asking you to confirm. A rename keeps each note's encoding, line endings, quotes and other words. Save or discard unsaved edits in affected notes first.
 
 A read-only file or a file changed since confirmation stops the run; a stopped run lists the files changed and the files left unchanged.
 
-![Confirming a tag rename in two files, including nested tags](../../imgs/tags-rename-confirmation-v2.png)
+![Confirming a tag rename in two files, including nested tags](../../imgs/tags-rename-confirmation-v4.png)
 
 The browser readers offer tag search where their host has a vault; they cannot rename files on your disk.
 
 ## Graph
 
-![The graph view filling the page: dozens of document nodes joined by arrowed lines, the open document highlighted larger in the accent color, names floating in dim gray beneath the nodes](../../imgs/graph-v2.png)
+![The graph view filling the page: dozens of document nodes joined by arrowed lines, the open document highlighted larger in the accent color, names beneath the nodes](../../imgs/graph-v4.png)
 
 A force-directed relationship map. Each **node** is one of your documents, or a [web address](#web-addresses) one of them links to. Each **edge** is a link that resolves: a Markdown link, an `<a href>`, a TEI `target=`, or a bare URL in the text. A `[[wiki]]` link counts too, matched by file name or by one of the note's [other names](#other-names).
 
@@ -893,7 +893,7 @@ The pane keeps up with changes on disk, so a file you just created shows up with
 
 ## Where the launchers went
 
-Themes, Scheduled tasks, the Calendar and the Grove are rows of [More](../01-features/02-navigation.md#more), at the right of the floating bar, sorted by what is in front. The Calendar sits beside a vault document, Scheduled tasks beside an agent while a dated checkbox is open. Themes and the Grove appear everywhere.
+Themes, Scheduled tasks, the Calendar and the Grove are rows of [More](../01-features/02-navigation.md#more), at the foot of the icon rail, sorted by what is in front. The Calendar sits beside a vault document, Scheduled tasks beside an agent while a dated checkbox is open. Themes and the Grove appear everywhere.
 
 Favorites and Recent are the side pane's **Pinned** and **Recent**, behind the Outline's Back. Opening any of them never leaves the document: close it and you are where you were.
 
@@ -1082,7 +1082,7 @@ The active vault is saved in `manifest.db` beside the vault list, not in [settin
 
 ### Narrow windows
 
-![A Leaftext window 700 pixels wide: the app bar with the picker naming the folder alone, the icon rail down the left edge, and the document beside it with the pane closed](../../imgs/library-narrow-v6.png)
+![A Leaftext window 700 pixels wide: the app bar with the picker naming the folder alone, the icon rail down the left edge, and the document beside it with the pane closed](../../imgs/library-narrow-v8.png)
 
 At 720 pixels wide and under, where the [minimap](../01-features/04-minimap.md) gives way to scrollbars, the side pane closes to the icon rail. The picker then names the folder alone, with its whole place in the tooltip.
 

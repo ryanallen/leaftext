@@ -96,6 +96,7 @@ Both JSON files are editable by hand, and a byte order mark in front of the open
   "calendar_field": "field:due",
   "library_project_path": "",
   "library_closed": false,
+  "eye_open": true,
   "home_boxes": ["scheduled", "recent", "favorites", "books-online"],
   "library_width": 240,
   "window_width": 1080,
@@ -171,7 +172,7 @@ Move or close a Home box from the quiet controls on its heading; the small plus 
 
 ### Speed Reader
 
-![The same paragraph with Speed Reader on: the prose dimmed back and the first few letters of each word set in bold, so a path of anchors runs down the page](../../imgs/speedreader.png)
+![The same paragraph with Speed Reader on: the prose dimmed back and the first few letters of each word set in bold, so a path of anchors runs down the page](../../imgs/speedreader-v3.png)
 
 - Off by default, turned on and off with one press of its button on the reading view's [toolbar](../01-features/02-navigation.md#the-floating-toolbar)
 - Dims non-anchor prose text (including headings) so bold lead anchors carry the most contrast against the background

@@ -8,7 +8,7 @@ The page and the source show the same document. Check the format before you edit
 
 ## Overview
 
-![The same document twice: on the left the rendered page mid-edit with a caret in a paragraph and the green Save button showing, on the right the same file in the code view as raw Markdown](../../imgs/editing.png)
+![The same document twice: on the left the rendered page mid-edit with a caret in a paragraph and the green Save button showing, on the right the same file in the code view as raw Markdown](../../imgs/editing-v3.png)
 
 Text edits stay in memory until you press **Save**. Ticking a task checkbox saves that change immediately. Switch to Source to inspect the text behind an edit.
 
@@ -274,7 +274,7 @@ A note's [field block](../01-features/01-rendering.md#frontmatter), the `title`,
 
 There is no save button of its own: a change raises the same green **Save** as any other edit in the page, and `Ctrl+Z` steps back through them.
 
-![A note's field block with the pointer on one row: nothing is painted behind the value and a small cross has appeared at the row's end, a checkbox is a real tick box, the tags are chips each with a cross and a plus after them, and an Add a field row sits under the last field](../../imgs/frontmatter-fields.png)
+![A note's field block with the pointer on one row: nothing is painted behind the value and a small cross has appeared at the row's end, a checkbox is a real tick box, the tags are chips each with a cross and a plus after them, and an Add a field row sits under the last field](../../imgs/frontmatter-fields-v3.png)
 
 - **Click a value and type.** `Enter` keeps it, `Escape` abandons it, and clicking away keeps it. `Ctrl+S` from inside the box keeps it and saves the file with it.
 - **The control matches the field.** A date opens a calendar. A checkbox is a real box you tick. A list draws one chip per item, each with a cross, and a `+` for the next one. Everything else is a plain box.
@@ -321,7 +321,7 @@ Taking something out of a document is not the same as emptying it of words. Clea
 
 ### The block gutter
 
-![One block lifted out of a document mid-drag, floating over the page while its neighbors slide together to close the gap it left](../../imgs/block-gutter.png)
+![One block lifted out of a document mid-drag, floating over the page while its neighbors slide together to close the gap it left](../../imgs/block-gutter-v3.png)
 
 Hover a block and two controls appear in the page's left margin: a **handle** to drag it by, and a **plus** for adding one.
 
@@ -336,7 +336,7 @@ They act through the same source ranges every other edit uses, so this is a view
 
 ### Adding a block
 
-![The insert row fanned out over an empty line: a row of buttons for text, heading, list, quote, code block, table, image, flowchart, divider, framed figure, cards, badge and bars, each drawn with its own icon](../../imgs/insert-row.png)
+![The insert row fanned out over an empty line: a row of buttons for text, heading, list, quote, code block, table, image, flowchart, divider, framed figure, cards, badge and bars, each drawn with its own icon](../../imgs/insert-row-v3.png)
 
 The plus stands on empty lines, never on a line that already says something — beside a written line it would be offering to write over it. So:
 
@@ -436,7 +436,7 @@ The bars button asks the same way. Press it, and the row swaps for the same tone
 
 ### Editing a table
 
-![A table in the page with its right-click menu open over the mug total; Math opens a submenu for row and column totals, calculations with cells, and picked ranges](../../imgs/table-formula-menu-built-v6.png)
+![A table in the page with its right-click menu open over the mug total; Math opens a submenu for row and column totals, calculations with cells, and picked ranges](../../imgs/table-formula-menu-built-v13.png)
 
 A safe Markdown table — one the app can write back out whole — is more than a block you can type in. Point at it and its own controls appear, so a table in a note can be restructured without typing a pipe.
 
@@ -473,7 +473,7 @@ A total in a table stops being true the moment anything above it changes. The us
   Arrow keys and Enter can pick a cell from either input button; Escape leaves the selection.
 - **Choose a range.** Choose **Math → Choose a range**, pick one of the five functions and press its first and last cells. The range includes both ends and can run across one row or down one column. It cannot include the destination. This lets a total skip a text label and read only numeric cells.
 
-![The formula panel beside the mug total, with quantity 2 and price 9.00 picked for multiplication and Use formula ready](../../imgs/table-formula-menu-built-v11.png)
+![The formula panel beside the mug total, with quantity 2 and price 9.00 picked for multiplication and Use formula ready](../../imgs/table-formula-panel-built-v2.png)
 - **The number and the rule are written together.** One press writes the answer into the cell and a [formula line](../GLOSSARY.md#formula-line) under the table saying what that cell is. They are a single edit, so one undo takes both back.
 
   The line is an ordinary [HTML comment](../01-features/01-rendering.md#inline-html), so the file stays plain Markdown any program can read. Asking the same cell again replaces its rule rather than adding a second.
@@ -490,9 +490,9 @@ A total in a table stops being true the moment anything above it changes. The us
 
 ### The format bar
 
-![Highlighted words with the format bar floating above them: bold, italic, strikethrough, code and link, the three button styles, then the text, bigger heading, smaller heading and quote buttons, badge, and copy, highlight, annotate and comment at the end](../../imgs/format-bar-2.png)
+![Highlighted words with the format bar floating above them: bold, italic, strikethrough, code and link, the three button styles, then the text, bigger heading, smaller heading and quote buttons, badge, and copy, highlight, annotate and comment at the end](../../imgs/format-bar-v4.png)
 
-![The same highlighted words on a locked page, with the bar over them holding four buttons only: copy, highlight, annotate and comment](../../imgs/format-bar-locked-2.png)
+![The same highlighted words on a locked page, with the bar over them holding four buttons only: copy, highlight, annotate and comment](../../imgs/format-bar-locked-v4.png)
 
 Highlight words in a Markdown page and a small bar appears over them. What it holds follows the [padlock](#the-padlock). Four buttons read the words aloud, mark them up or [comment](#comments) on them on any page. The formatting buttons stand in front of those once the page is unlocked.
 
@@ -536,7 +536,7 @@ The formatting is written as Markdown: `**bold**`, `*italic*`, `~~strikethrough~
 
 ### Comments
 
-![A note with an open comment thread marked by a dot in the right margin beside its first paragraph, a plain marker beside a later one, and the Resolved list at the foot of the page holding that thread's quote, its two messages with their times and when it was resolved](../../imgs/document-comments.png)
+![A note with an open comment thread marked by a dot in the right margin beside its first paragraph, a plain marker beside a later one, and the Resolved list at the foot of the page holding that thread's quote, its two messages with their times and when it was resolved](../../imgs/document-comments-v3.png)
 
 A comment is a conversation about one part of a Markdown note, kept beside the block it is about and in the file itself.
 
@@ -578,7 +578,7 @@ The recess holds the tools of the current view, standing in the tray over that v
 
 It is there only while it holds something, so a view whose every tool has stood down loses the tray and the nub it stands as. Point at that button to bring it out with a mouse, or tap it on a touchscreen and it stays out until you tap it again.
 
-None of them is filled in the accent color: that treatment means "this is the view you are in", and a setting inside a view must not wear it.
+All of them are gray at rest. Full ink on the word itself is what says "this is the view you are in", and a setting inside a view does not wear it.
 
 ### Undo
 
@@ -598,7 +598,7 @@ Reading-view edits are undoable, step by step.
 
 ## The flowchart editor
 
-![The flowchart editor open as a full-window sheet: the diagram on the canvas at left, the matching Mermaid text in the pane at right, and the Flow direction control along the top](../../imgs/flowchart-editor-v2.png)
+![The flowchart editor open as a full-window sheet: the diagram on the canvas at left, the matching Mermaid text in the pane at right, and the Flow direction control along the top](../../imgs/flowchart-editor-v4.png)
 
 A flowchart is a [Mermaid](../01-features/01-rendering.md#mermaid-diagrams) block like any other, and it can always be written as text. It can also be drawn. There are two ways in:
 
@@ -789,7 +789,7 @@ Tags such as `done`, `crit` and `milestone`, and the chart's own lines — `titl
 
 Some charts stay in the text alone, and the sheet names the line. That covers a radar written `radar` rather than `radar-beta`, a packet with a gap between fields, and a Gantt chart whose `dateFormat` is not `YYYY-MM-DD`. It also covers a line the rows cannot read.
 
-![The diagram sheet open on a user journey: the title field and the step rows beside the picture](../../imgs/chart-rows-journey-v2.png)
+![The diagram sheet open on a user journey: the title field and the step rows beside the picture](../../imgs/chart-rows-journey-v4.png)
 
 The sheet is named for what it holds, such as **Sankey**, **Pie chart** or **Quadrant chart**, or **Diagram** for an unnamed kind. The name follows the text if you retype its first line. The **Flow** picker stands in the bar only while the canvas holds a flowchart it can draw on.
 
@@ -822,7 +822,7 @@ The pair keeps one document and one Save button.
 
 ### Code view
 
-![The code view showing a Markdown file as raw source: line numbers down the left, headings and list markers colored in the theme's own syntax colors, and the editor's minimap rail standing on the window chrome at the right](../../imgs/code-view-v2.png)
+![The code view showing a Markdown file as raw source: line numbers down the left, headings and list markers colored in the theme's own syntax colors, and the editor's minimap rail at the right](../../imgs/code-view-v4.png)
 
 The toggle is the code-brackets button on the [floating toolbar](../01-features/02-navigation.md#the-floating-toolbar) under the page, beside reading and the [graph](../01-features/03-library.md#graph). Click it and the rendered page is replaced by the file's raw source; click the reading button to come back.
 
@@ -876,7 +876,7 @@ That first toggle spends a moment on the spinner; every one after it is immediat
 
 ### Pinned headings
 
-![The Markdown code view scrolled into a subsection, with two heading rows pinned at the top edge — the parent heading above the current one, each showing its own line number and syntax colors](../../imgs/pinned-headings.png)
+![The Markdown code view scrolled into a subsection, with two heading rows pinned at the top edge — the parent heading above the current one, each showing its own line number and syntax colors](../../imgs/pinned-headings-v3.png)
 
 Scroll a Markdown file in the [code view](#code-view), and the heading you are under stays at the top edge. So you can always see where you are.
 
@@ -888,7 +888,7 @@ Scroll a Markdown file in the [code view](#code-view), and the heading you are u
 
 ### Typing help
 
-![The code view with a completion popup open after typing two square brackets, listing note names from the vault, and a wavy underline beneath a broken link higher up the file](../../imgs/typing-help-v2.png)
+![The code view with a completion popup open after typing two square brackets, listing note names from the vault, and a wavy underline beneath a broken link](../../imgs/typing-help-v4.png)
 
 While you type Markdown in the code view, the editor can offer what Leaftext already knows. It uses the same knowledge as the [graph](../01-features/03-library.md#graph) and [search](../01-features/03-library.md#search). It sees only the active [vault](../01-features/03-library.md#vaults), or the document's own folder when no vault holds it.
 
@@ -985,7 +985,7 @@ An [EPUB book](../01-features/01-rendering.md#epub-books) (`.epub`) has one sour
 
 A [Kindle book](../01-features/01-rendering.md#kindle-books) (`.azw`, `.mobi`, `.azw3`) is stored as compressed records rather than text anybody typed, so the code view does not open it. Nor does an article in a [Kiwix archive](rendering.md#kiwix-archives) (`.zim`), which is packed inside the archive and never written. A Google Drive app shortcut ending `.gsheet`, `.gdoc` or `.gslides` is a link to a document in Google's browser apps, so the code view does not edit it.
 
-![The code view over a deck names slide 2 above its XML, with its own words in the source](../../imgs/the-code-view-over-a-deck-shows-one-slide-doc-v2.png)
+![The code view over a deck names slide 2 above its XML, with its own words in the source](../../imgs/the-code-view-over-a-deck-shows-one-slide-doc-v4.png)
 
 What the *reading view* offers differs by format, because a block can only be edited in place when the app knows the exact bytes it came from:
 

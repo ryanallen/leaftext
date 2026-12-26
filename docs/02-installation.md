@@ -87,7 +87,7 @@ Press `Ctrl+O` on Windows or `Cmd+O` on macOS to open your first file. The [Quic
 
 ## Updates
 
-![A bell in the app bar with a green dot on it, and the panel under it holding a single green Restart to update button](../imgs/update.png)
+![A bell in the app bar with a green dot on it, and the panel under it holding a single Restart to update button](../imgs/update-v3.png)
 
 Leaftext checks for a new version when it starts. When one is ready, a bell appears in the app bar. The update installs the next time you open the app, or straight away if you press **Restart to update**.
 

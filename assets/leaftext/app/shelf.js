@@ -11,11 +11,6 @@ import { baysFor, bookMarkup, SHELF_TONES, shelfMarkup, shelfWords, sortMarkup, 
 const orderKeys = (data) => shelfWords(data).orders.map((order) => order.key);
 // The app's own bottom sheet, as the glossary draws it: its shadow, its grip, its close cross and a body the open book is drawn into.
 const SHEET_FRAME = [
-  '<span class="sheet-shadow-face" aria-hidden="true"></span>',
-  '<span class="sheet-shadow-band sheet-shadow-band-top" aria-hidden="true"></span>',
-  '<span class="sheet-shadow-band sheet-shadow-band-bottom" aria-hidden="true"></span>',
-  '<span class="sheet-shadow-band sheet-shadow-band-left" aria-hidden="true"></span>',
-  '<span class="sheet-shadow-band sheet-shadow-band-right" aria-hidden="true"></span>',
   '<div class="leaf-sheet-grip"></div>',
   '<button type="button" class="leaf-sheet-close" aria-label="Close the book"><span class="lt-icon lt-icon-close"></span></button>',
   '<div class="shelf-sheet-body document-body leaf-scroll"></div>',

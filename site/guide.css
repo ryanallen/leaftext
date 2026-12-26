@@ -10,7 +10,7 @@ header.top:has(#familyPick) {
   --sun: #ed8553;
   --line: #21372538;
   --link: #21634a;
-  --panel: #fffdf5;
+  --panel: var(--paper);
   --lt-accent: var(--lt-primary);
   --lt-accent-ink: var(--link);
   --lt-accent-foreground: var(--paper);
@@ -18,7 +18,7 @@ header.top:has(#familyPick) {
   --lt-markdown-foreground: var(--ink);
   --lt-markdown-table-border: var(--line);
   --lt-surface-sunken: var(--shade);
-  --lt-navigation-button-hover-background: var(--lt-primary);
+  --lt-navigation-button-hover-background: var(--shade);
   --lt-background: var(--paper);
   --lt-foreground: var(--ink);
   --lt-muted-foreground: var(--muted);
@@ -37,7 +37,6 @@ header.top:has(#familyPick) {
     color: var(--ink);
   }
   .brand-button .brand-word { font: 650 18px/1 Inter, Arial, sans-serif; letter-spacing: -.06em; }
-  .brand-button .lt-icon-leaf { color: #39b956; }
   .reader-layout .document-body {
     color: var(--ink);
     font: 400 17px/1.62 Inter, Arial, sans-serif;
@@ -75,9 +74,6 @@ header.top:has(#familyPick) {
     a[href*="09-details/"] { font-weight: 500; }
     & > p img { border-radius: 12px; max-width: 100%; height: auto; }
     .docs-pager { border-color: var(--line); }
-    .docs-pager a { border-color: var(--line); background: var(--shade); }
-    .docs-pager a::before { display: none; }
-    .docs-pager a:is(:hover, :focus-visible) { background: var(--lt-primary); color: var(--paper); }
     .table-bay table {
       border-collapse: collapse;
       border: 0;
@@ -160,7 +156,6 @@ html[data-theme="dark"] header.top:has(#familyPick) {
   --sun: #fff2d4;
   --line: #f2eed536;
   --link: #a3e0c3;
-  --panel: #15273a;
   --lt-primary: #aadcc2;
 }
 header.top:has(#familyPick) {

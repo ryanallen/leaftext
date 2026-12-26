@@ -20,7 +20,7 @@ Press it, and a large sheet rises from the bottom of the window. It shows your G
 
 Drag the sheet down, press the cross, press outside it or press Escape to put it away. The document stays open underneath.
 
-![Growth shows your level, seeds and recent activity.](../../imgs/grove-sheet-5-v2.png)
+![Growth shows your level, seeds and recent activity.](../../imgs/grove-sheet-v7.png)
 
 When the library pane is dragged narrow the Grove's words shorten and then go, and the leaf stays. When the pane is shut the Grove goes with it; open the pane to reach it again.
 
@@ -142,9 +142,9 @@ The circles at the other ends of those lines get a light ring, and a small open 
 
 Tracing chooses nothing and spends nothing.
 
-![The Grove Tree tab with the pointer on locked Lavender: the solid line from Woad and the line on to Iridescent skin stand out, every other line steps back, and small marks show where each traced line meets a circle](../../imgs/grove-tree-trace-v2.png)
+![The Grove Tree tab with the pointer on locked Lavender: the solid line from Woad and the line on to Iridescent skin stand out, every other line steps back, and small marks show where each traced line meets a circle](../../imgs/grove-tree-trace-v4.png)
 
-![The Tree shows which rewards unlock the Margin mark.](../../imgs/grove-tree-v6.png)
+![The Tree shows which rewards unlock the Margin mark.](../../imgs/grove-tree-v8.png)
 
 Click a reward's circle, and it is drawn whole in the card beside the tree. The card shows its Growth area, its name, what it does, and everything you can do with it. Until you click one, the card shows the first reward from the soil up that you can grow.
 
@@ -167,7 +167,7 @@ Topping out the Grove pays enough seeds to buy every rank of everything that has
 What you can grow today:
 
 - **Six one-color themes**, Foraging's — Woad, Sumac, Laurel, Saffron, Lavender and Birch. Each stands dimmed and priced in the [theme picker](../01-features/06-themes.md) until grown, and pressing it there opens its card here. A grown theme is worn from the picker and joins Random. **Wear it in Themes** in its card opens the picker there.
-- **Things on the page**: a drop cap on a document's first words, its letter framed in drawn scrolls and leaves, and a leaf-cut divider. There is the chrome's speckle on the page itself, leaf bullets, and headings whose first letter stands on a small accent tile, a leaf falling past now and then. A small leaf marks each heading you have read. The theme's accent can also color the [ribbon bookmark](../01-features/04-minimap.md#the-ribbon-bookmark) every reader has on the minimap.
+- **Things on the page**: a drop cap on a document's first words, its letter framed in drawn scrolls and leaves, and a leaf-cut divider. There is a fine speckle on the page itself, leaf bullets, and headings whose first letter stands on a small accent tile, a leaf falling past now and then. A small leaf marks each heading you have read. The theme's accent can also color the [ribbon bookmark](../01-features/04-minimap.md#the-ribbon-bookmark) every reader has on the minimap.
 
   Each arrives switched on and has its own switch in its card.
 - **Console scanlines**, Delving's reward, lay fine red, green and blue rows across every console's tab and screen. It is the look of an old color screen, with a soft colored band rolling through now and then. No band passes while your system asks for reduced motion. It arrives switched on and has its own switch in its card.

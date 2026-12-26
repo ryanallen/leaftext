@@ -31,7 +31,7 @@ Every feature is an app you open in the same window.
 - [Reader](docs/01-features/01-rendering.md) — every file drawn as a page
 - [Editor](docs/01-features/07-editing.md) — type into the rendered page
 - [Library](docs/01-features/03-library.md) — vaults, search and the graph of links
-- [Themes](docs/01-features/06-themes.md) — fifteen themes, light and dark
+- [Themes](docs/01-features/06-themes.md) — eighteen themes and six to earn, light and dark
 - [Books](docs/01-features/01-rendering.md#epub-books) — EPUB books read as one document
 - [Office files](docs/01-features/01-rendering.md#office-and-opendocument-files) — Word, Excel and PowerPoint as pages
 - [Tables](docs/01-features/08-relational-tables.md) — tables that link, add up and turn into boards
@@ -83,31 +83,31 @@ Markdown, web pages, data, email, Word, Excel, PowerPoint and EPUB books each op
 
 ### Markdown, rendered the way GitHub renders it
 
-![Leaftext reading view rendering a Markdown document](imgs/rendering-2x-v2.png)
+![Leaftext reading view rendering a Markdown document](imgs/rendering-2x-v4.png)
 
 Open a `.md` file and it renders the way you'd expect, with the extras people actually use: [highlighted code](docs/01-features/01-rendering.md#code), [math](docs/01-features/01-rendering.md#math), [callouts](docs/01-features/01-rendering.md#blockquotes-and-alerts), [footnotes](docs/01-features/01-rendering.md#footnotes), [emoji](docs/01-features/01-rendering.md#emoji), [task lists](docs/01-features/01-rendering.md#task-lists), [tables](docs/01-features/01-rendering.md#tables), [collapsible sections](docs/01-features/01-rendering.md#collapsible-sections), [frontmatter](docs/01-features/01-rendering.md#frontmatter), [wiki links](docs/01-features/01-rendering.md#wiki-links) to your other notes, and [your own images](docs/01-features/01-rendering.md#images). **[Rendering →](docs/01-features/01-rendering.md)**
 
 ### Diagrams that take your theme's colors
 
-![A Mermaid flowchart and a pie chart rendered inside a document, drawn in the current theme's colors and reading face rather than Mermaid's defaults](imgs/mermaid-v2.png)
+![A Mermaid flowchart and a pie chart rendered inside a document, drawn in the current theme's colors and reading face rather than Mermaid's defaults](imgs/mermaid-v4.png)
 
 Write a `mermaid` code fence and get a diagram — flowchart, sequence, gantt, mindmap, pie — drawn offline in your theme's own colors and font. Switch theme and the diagrams on the page are redrawn to match. A page of sixty opens as fast as a page of three: only the ones near what you are reading are drawn, and the rest fill in as you scroll to them. Drag one to move it, `Ctrl` and the wheel to zoom, without the page around it shifting. **[Diagrams →](docs/01-features/01-rendering.md#mermaid-diagrams)**
 
 ### XML, sitemaps, feeds, and TEI
 
-![An XML sitemap opened in Leaftext, rendered as a table of URL records with columns for URL, last modified and priority, instead of raw tags](imgs/xml-v2.png)
+![An XML sitemap opened in Leaftext, rendered as a table of URL records with columns for URL and last modified, instead of raw tags](imgs/xml-v4.png)
 
 [Any XML](docs/01-features/01-rendering.md#any-xml) reads as sections, fields, and tables instead of tags — a sitemap, a feed, a `pom.xml`. And [TEI](docs/01-features/01-rendering.md#tei-xml), the markup scholarly editions and archives are written in, gets a reader that understands its conventions: titles, front matter, nested divisions, verse, endnotes. **[XML →](docs/01-features/01-rendering.md#xml)**
 
 ### JSON and YAML as pages
 
-![A GitHub Actions workflow YAML file opened in Leaftext, rendered as headed sections and aligned label/value fields rather than indented punctuation](imgs/data-v2.png)
+![A GitHub Actions workflow YAML file opened in Leaftext, rendered as headed sections and aligned label/value fields rather than indented punctuation](imgs/data-v4.png)
 
 A lock file, a CI workflow, or a Kubernetes manifest as headed sections, aligned fields, and record tables instead of punctuation — read by the same shape rules as XML, so the same field is named the same way in both. **[JSON and YAML →](docs/01-features/01-rendering.md#data-files-json-and-yaml)**
 
 ### Saved email
 
-![An .eml file opened in Leaftext, showing the subject as the page heading, From/To/Date as a field list, and the message body with an inline image](imgs/email-v2.png)
+![An .eml file opened in Leaftext, showing the subject as the page heading, From/To/Date as a field list, and the message body with its attachments under it](imgs/email-v4.png)
 
 An `.eml` from Gmail, Outlook, or Apple Mail opens as the message it carries: headers, body, inline images, attachments — instead of a wall of base64. Nothing in the message reaches the network. **[Email →](docs/01-features/01-rendering.md#email-eml)**
 
@@ -125,7 +125,7 @@ An `.ini` opens as sections with their keys and values under each, every value r
 
 ### Word, Excel and PowerPoint files
 
-![A Word file open in Leaftext: the title Quarterly report, a What happened heading, a paragraph with a tracked change under it, a bulleted point, a numbered point, and a two-column table, with the minimap at the right and the Previous and Next cards under the document](imgs/office-documents-v2.png)
+![A Word file open in Leaftext: the title Quarterly report, a What happened heading, a paragraph with a tracked change under it, a bulleted point, a numbered point, and a two-column table, with the minimap at the right and Previous and Next under the document](imgs/office-documents-v4.png)
 
 Edit a paragraph in Word, a cell in Excel or a text box in PowerPoint. Move, duplicate or delete slides. Leaftext preserves macros without running them. It also opens OpenDocument text files, spreadsheets and presentations. **[Word, Excel, PowerPoint and OpenDocument →](docs/01-features/01-rendering.md#office-and-opendocument-files)**
 
@@ -141,7 +141,7 @@ Type `leaftext --print notes.md` in cmd or PowerShell to read a rendered Markdow
 
 ### Read faster when you need to
 
-![Speed Reader dimming prose and adding bold lead anchors](imgs/speedreader.png)
+![Speed Reader dimming prose and adding bold lead anchors](imgs/speedreader-v3.png)
 
 Turn on Speed Reader and the page dims back while bold anchors mark the start of each word. Your eye follows the path down instead of hunting for it. **[Speed Reader →](docs/01-features/05-settings.md#speed-reader)**
 
@@ -151,25 +151,25 @@ Click into the rendered page and type. The change lands in your file, and nothin
 
 ### Click into a sentence and type
 
-![Inline editing in the rendered page, with save and undo button](imgs/editing.png)
+![Inline editing in the rendered page, with save and undo button](imgs/editing-v3.png)
 
 Split a paragraph with `Enter`, join it back with `Backspace` — the change lands in your file at exactly that spot, and [undo](docs/01-features/07-editing.md#undo) walks back step by step, with Redo beside it for a press too many. Text edits never autosave: nothing touches your file until you press **Save**. Ticking a checkbox is the one exception — that saves on the spot, and works even with editing locked. **[Editing →](docs/01-features/07-editing.md)**
 
 ### A format bar where the words are
 
-![Highlighted words with the format bar floating above them, showing bold, italic, strikethrough, code and link, the button styles, the heading and quote buttons, badge, and copy, highlight, annotate and comment at the end](imgs/format-bar-2.png)
+![Highlighted words with the format bar floating above them, showing bold, italic, strikethrough, code and link, the button styles, the heading and quote buttons, badge, and copy, highlight, annotate and comment at the end](imgs/format-bar-v4.png)
 
 Highlight words and a small bar appears over them: bold, italic, strikethrough, code, link, badge — then text, a bigger or smaller heading, and quote for the whole block — and copy, highlight, annotate and comment at the end. A button with nowhere to go grays out. The last four are offered on a locked document too, so a passage can be marked up, annotated or discussed without unlocking the file. **[The format bar →](docs/01-features/07-editing.md#the-format-bar)**
 
 ### Reach into the margin to move a block
 
-![One paragraph lifted out of a document mid-drag, floating over the page while its neighbors slide together to close the gap it left](imgs/block-gutter.png)
+![One paragraph lifted out of a document mid-drag, floating over the page while its neighbors slide together to close the gap it left](imgs/block-gutter-v3.png)
 
 Take the handle and a block lifts off the page; drop it where its neighbors have opened a gap. Press the plus on an empty line and [a row of block kinds](docs/01-features/07-editing.md#adding-a-block) fans out — text, heading, list, quote, code, table, image, flowchart, divider, framed figure, badge and bars. **[The block gutter →](docs/01-features/07-editing.md#the-block-gutter)**
 
 ### Restructure a table without typing a pipe
 
-![A reading list table in the page, with a grip standing above the Author column and another beside the Arctic Dreams row, and the right-click menu open over a cell offering Add row above, Add row below, Delete row, the three column actions, the three alignments, both sorts and the five totals](imgs/table-controls-v2.png)
+![A reading list table in the page, with a grip standing above the Author column and another beside the Arctic Dreams row, and the right-click menu open over a cell offering Add row above, Add row below, Delete row, the three column actions, the three alignments, both sorts and Math](imgs/table-controls-v4.png)
 
 Point at a table and a grip appears beside the row and above the column: take either and drag it to reorder. Right-click a cell to add a row or a column, delete one, align a column left, center or right, or sort by it — numbers and dates by value, everything else as text. `Tab` and `Enter` walk the cells, and `Tab` at the last one writes the next row. The corner copies the whole table as CSV. **[Editing a table →](docs/01-features/07-editing.md#editing-a-table)**
 
@@ -185,19 +185,19 @@ Point at a table with a header row and a few body rows and a quiet bar appears a
 
 ### Draw a flowchart instead of typing one
 
-![The flowchart editor open as a full-window sheet: a diagram on the canvas at left, and the matching Mermaid text in the pane at right](imgs/flowchart-editor-v2.png)
+![The flowchart editor open as a full-window sheet: a diagram on the canvas at left, and the matching Mermaid text in the pane at right](imgs/flowchart-editor-v4.png)
 
 A canvas beside the Mermaid text, each following the other. Double-click to add a box and name it, pick from [forty-seven shapes](docs/01-features/07-editing.md#what-it-can-draw) grouped by what they are for, drag a handle onto another box to connect them or back onto the box it came from for a step that loops on itself, and group boxes together. Color a box, a line or a group, Shift-click to change several at once, and set the diagram's title, curve and hand-drawn look from a right-click on the canvas. A box can also carry a link, one of the app's own icons, or a picture. A [sequence diagram](docs/01-features/07-editing.md#the-sequence-diagram-editor) opens a timeline whose participants and messages you can press to edit; other kinds open the same sheet as a live preview. Open it on any diagram already in a page, and [export](docs/01-features/01-rendering.md#mermaid-diagrams) any diagram as its own Markdown file, picture or PDF from the button in its corner. **[The flowchart editor →](docs/01-features/07-editing.md#the-flowchart-editor)**
 
 ### Or work in the raw source
 
-![A Markdown file as raw source in the code view, line numbers down the left and the editor’s minimap rail at the right](imgs/code-view-v2.png)
+![A Markdown file as raw source in the code view, line numbers down the left and the editor’s minimap rail at the right](imgs/code-view-v4.png)
 
 Drop into [code view](docs/01-features/07-editing.md#code-view) for the file's actual source — Markdown, HTML, XML, JSON, YAML, a raw email, or the XML of a Word or OpenDocument file; for a deck or workbook, choose the slide or sheet above the editor. A book opens the chapter you are reading. The editor has line numbers, a minimap, and the headings you're under [pinned to the top edge](docs/01-features/07-editing.md#pinned-headings). Markdown, HTML, XML, YAML, JSON and the XML inside an Office file come colored in your theme's own syntax colors; email is plain text. A color written in the source carries a small square of itself in the line beside it. **[Code view →](docs/01-features/07-editing.md#code-view)**
 
 ### Typing help drawn from your own notes
 
-![The code view with a completion popup open after typing two square brackets, listing note names from the vault, and a wavy underline beneath a broken link higher up the file](imgs/typing-help-v2.png)
+![The code view with a completion popup open after typing two square brackets, listing note names from the vault, and a wavy underline beneath a broken link](imgs/typing-help-v4.png)
 
 Type `[[` and your notes are listed, by file name and by any [other name](docs/01-features/03-library.md#other-names) they answer to. Type `#` for a heading. Hover a wikilink for a preview, and a link that answers to nothing gets a wavy underline. It knows only what you pointed it at. **[Typing help →](docs/01-features/07-editing.md#typing-help)**
 
@@ -207,7 +207,7 @@ Search notes, follow links, and find free books from Internet Archive, Open Libr
 
 ### Point it at a folder and it becomes a vault
 
-![The library row named Dropbox with its dropdown open under it: the vaults, the path Dropbox › reading-room › docs on one line, and the folder's subfolders and files; the document stays in front under its own tab](imgs/library-v6.png)
+![The folder sheet open under the folder's name at the top of the window: the vaults down the left, then the path to the folder and the row saying how it is sorted, and the folder's rows with + New over them; the document stays in front under its own tab](imgs/library-v10.png)
 
 A side pane that browses one folder at a time, with a breadcrumb that always says where you are. Name a folder a **vault** and it becomes the thing search and syncing work over; the same switcher over the start screen takes you back from Library. Nothing is crawled, and nothing is written into your folder. **[Library →](docs/01-features/03-library.md#vaults)**
 
@@ -221,13 +221,13 @@ Open the calendar at the foot of the library and a month of the vault shows whic
 
 ### Browse Project Gutenberg
 
-![The library pane on Books online, opened into Project Gutenberg's Classics of Literature category: a list of free books, each with its title, author and an EPUB mark](imgs/browse-project-gutenberg-v2.png)
+![The folder sheet on Books online, opened into Project Gutenberg's Classics of Literature category: a list of free books, each with its title, author and an EPUB mark](imgs/browse-project-gutenberg-v4.png)
 
 Choose **Books online** in the vault switcher, then **Internet Archive** for its most popular texts, **Open Library** for its most read free works, **Project Gutenberg** for its categories, or **Standard Ebooks** to browse its books. Search all four libraries from the same vault. An Internet Archive or Open Library row checks its item for a public EPUB when pressed, and says in Leaftext when there is none to read. Downloaded books open offline. All four libraries answer under the find bar in one place. **[Books online →](docs/01-features/03-library.md#books-online)**
 
 ### Search everything you've written
 
-![All-files search results under the find bar: a filename match at the top, then content matches with highlighted terms, while the pane keeps showing the open document's outline behind them](imgs/search-v2.png)
+![All-files search results under the find bar: each match named by its document and line with the word highlighted, while the pane keeps showing the open document's outline behind them](imgs/search-v4.png)
 
 Name matches first — the whole name beats the start of it, which beats a word inside it — then content matches ranked for the document's size, so a long file cannot win by being long. Up to three rows per file, one per place the word is, and clicking one lands on that line. There's no index on disk: the text is read once and held in memory, so nothing can go stale against your files, and nothing is uploaded to search it. A folder a machine filled — build output, a package cache — is left out of that read, and the line above the results says when one was. **[Search →](docs/01-features/03-library.md#search)**
 
@@ -237,7 +237,7 @@ Press a [tag](docs/01-features/03-library.md#tags) in a note's prose or fields t
 
 ### See how your ideas connect
 
-![The graph view filling the page: document nodes joined by arrowed lines, the open document highlighted larger in the accent color, names floating beneath the nodes](imgs/graph-v2.png)
+![The graph view filling the page: document nodes joined by arrowed lines, the open document highlighted larger in the accent color, names floating beneath the nodes](imgs/graph-v4.png)
 
 The [graph view](docs/01-features/03-library.md#graph) maps the links between your documents, so you can see the shape of what you've written instead of scrolling a list. Notes you'd forgotten turn out to be next door to the one you're reading. Web addresses are nodes too, so two notes citing one page share it. **[Graph →](docs/01-features/03-library.md#graph)**
 
@@ -251,7 +251,7 @@ A vault can be a git repository that pushes to GitHub. GitHub sync runs the `git
 
 ### Have an AI tool make the hard words readable
 
-![A glossary term underlined in a paragraph, with its entry open in a bottom sheet sliding up over the page, the document still visible behind it](imgs/glossary-sheet.png)
+![A glossary term underlined in a paragraph, with its entry open in a bottom sheet sliding up over the page, the document still visible behind it](imgs/glossary-sheet-v3.png)
 
 Ask the AI tool you already use to write a `GLOSSARY.md` beside a book, a manual or a folder of notes — a heading for each hard term and a short entry under it. Leaftext underlines every one of those terms wherever it appears, in a book's chapters, a Word file or your own notes, and opens its entry in a sheet over the page, so you learn the word without losing your place. **[Write a glossary →](docs/01-features/02-navigation.md#author-a-glossary)**
 
@@ -267,35 +267,35 @@ Leaftext does not yet start outside tool servers through MCP for an agent of its
 
 ### Never lose your place
 
-![Tabs and Back/Forward history in the app bar](imgs/navigation-v2.png)
+![Tabs and Back/Forward history in the app bar](imgs/navigation-strip-v2.png)
 
 It moves like a browser: [tabs](docs/01-features/02-navigation.md#tabs) — including [live web pages](docs/01-features/02-navigation.md#web-tabs), typed into a new tab as an address or a search — Back and Forward through your [history](docs/01-features/02-navigation.md#history), an [outline](docs/01-features/02-navigation.md#outline) of the open document in the pane beside it, and Ctrl-click on a link to [open it behind](docs/01-features/02-navigation.md#opening-a-link-in-a-new-page) the page you are reading. Two of them can stand [side by side](docs/01-features/02-navigation.md#two-documents-side-by-side), each column scrolling on its own with its own rail, and one document can show its [source beside its page](docs/01-features/07-editing.md#source-beside-the-page). Change a file in another app and Leaftext [picks it up](docs/01-features/02-navigation.md#reload) without losing your spot. **[Navigation →](docs/01-features/02-navigation.md)**
 
 ### Take in the whole page at once
 
-![The minimap rail showing a scaled clone of the document](imgs/minimap.png)
+![The minimap rail showing a scaled clone of the document](imgs/minimap-v3.png)
 
 A tiny version of your document runs down the side — real text, not abstract bars — with a marker showing where you are. You'll recognize a section by its shape. Click to jump, or drag to scroll. **[Minimap →](docs/01-features/04-minimap.md)**
 
 ### Read a folder in order
 
-![The Previous / Next pager bar at the foot of a document, each button naming the document it leads to](imgs/pager.png)
+![The Previous / Next pager bar at the foot of a document, each button naming the document it leads to](imgs/pager-v3.png)
 
-Where folders are joined by `README.md` files, a **Previous / Next** bar appears at the bottom of each page, so a folder of notes reads like a book. Point at a button and it fills with the same fine dot texture the page's code blocks wear, with a tooltip naming the document it opens. **[Pager →](docs/01-features/02-navigation.md#pager)**
+Where folders are joined by `README.md` files, a **Previous / Next** bar appears at the bottom of each page, so a folder of notes reads like a book. Point at a name and it takes the link color, with a tooltip naming the document it opens. **[Pager →](docs/01-features/02-navigation.md#pager)**
 
 ### Define a word once for a whole set of notes
 
-![A glossary term underlined in a paragraph, with its entry open in a bottom sheet sliding up over the page, the document still visible behind it](imgs/glossary-sheet.png)
+![A glossary term underlined in a paragraph, with its entry open in a bottom sheet sliding up over the page, the document still visible behind it](imgs/glossary-sheet-v3.png)
 
 Write one `GLOSSARY.md` and every mention of a defined term, across every document, links to it — resting on one draws its entry in the hover card, and clicking one opens a sheet over the page instead of taking you away from it. **[Glossary →](docs/01-features/02-navigation.md#glossary)**
 
 ## Make it yours
 
-### Fifteen themes, six more to earn, light and dark
+### Eighteen themes, six more to earn, light and dark
 
-![Amaranth theme](imgs/themes/themes.png)
+![Every theme, each page dark above the line and light below it](imgs/themes/themes-v3.png)
 
-[Amaranth, Arabica, Bloodleaf, Camellia, Eucalyptus, Fern, Foxglove, Ginger, GitHub, Goldenrod, Halcyon, Ivy, Nightshade, Pippin, and Sage](docs/01-features/06-themes.md#families) ship free, and six one-color modes — Birch, Laurel, Lavender, Saffron, Sumac and Woad — are earned with seeds in [the Grove](docs/01-features/09-progress.md), each in light and dark, plus System and Daylight if you'd rather the app follow the time of day. Everything moves together: text, code, callouts, diagrams, minimap, and the [icons](docs/01-features/06-themes.md#icons) — seven icon sets, and each theme wears one. Each theme's font is fetched from Google Fonts the first time you choose it. **[Themes →](docs/01-features/06-themes.md)**
+[Amaranth, Arabica, Artemisia, Bloodleaf, Bluebell, Camellia, Copperleaf, Eucalyptus, Fern, Ginger, GitHub, Goldenrod, Halcyon, Ivy, Nightshade, Pippin, Sage, and Spearmint](docs/01-features/06-themes.md#families) ship free, and six one-color modes — Birch, Laurel, Lavender, Saffron, Sumac and Woad — are earned with seeds in [the Grove](docs/01-features/09-progress.md), each in light and dark, plus System and Daylight if you'd rather the app follow the time of day. The window stays quiet, and each theme keeps its own color: its headings, links, buttons and the line under the tab you are in wear it, on its own paper. Everything moves together: text, code, callouts, diagrams, minimap, and the [icons](docs/01-features/06-themes.md#icons) — seven icon sets, and each theme wears one. Each theme's font is fetched from Google Fonts the first time you choose it. **[Themes →](docs/01-features/06-themes.md)**
 
 ### Settings you can read, where you need them
 
@@ -387,7 +387,7 @@ New here? The **[Quickstart](docs/03-quickstart.md)** gets you reading in a coup
 | [Library](docs/01-features/03-library.md) | Vaults, Books online, the file tree, search, the graph, GitHub sync, file actions |
 | [Minimap](docs/01-features/04-minimap.md) | The side rail, in both the reading view and the code view |
 | [Settings](docs/01-features/05-settings.md) | Every preference, its default, and where it is stored |
-| [Themes](docs/01-features/06-themes.md) | The fifteen families and the six earned ones, appearance, fonts, diagram colors |
+| [Themes](docs/01-features/06-themes.md) | The eighteen families and the six earned ones, appearance, fonts, diagram colors |
 | [Editing](docs/01-features/07-editing.md) | Inline editing, the block gutter, the flowchart editor, code view, save |
 | [Relational tables](docs/01-features/08-relational-tables.md) | RDB views, relations, sorting, filtering and optional table descriptions |
 | [Your Grove](docs/01-features/09-progress.md) | The reading record at the library's foot, and the switch that turns it off |
@@ -402,7 +402,7 @@ The pages are plain Markdown under [`docs/`](docs/) — the same format the app 
 
 ## Development
 
-Leaftext's source is not public. What is published is this site: every theme drawn on one page at **[leaftext.com/gallery.html](https://leaftext.com/gallery.html)** — all 83 colors, every icon and every part of the interface, in light and dark — the [documentation](docs/README.md), the [glossary](docs/GLOSSARY.md), the [themes](themes/README.md) the app reads, and the crawler files below.
+Leaftext's source is not public. What is published is this site: every theme drawn on one page at **[leaftext.com/gallery.html](https://leaftext.com/gallery.html)** — all 94 colors, every icon and every part of the interface, in light and dark — the [documentation](docs/README.md), the [glossary](docs/GLOSSARY.md), the [themes](themes/README.md) the app reads, and the crawler files below.
 
 ### Every written file this site publishes
 

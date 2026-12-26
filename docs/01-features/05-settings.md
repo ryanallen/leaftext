@@ -38,7 +38,7 @@ The last 50 files you opened, and your favorites, are kept in `recent-files.json
 
 ### Theme
 
-Pick a theme from **More** on the floating bar. Each window can wear its own. [Details →](../09-details/settings.md#theme)
+Pick a theme from **More**, at the foot of the icon rail. Each window can wear its own. [Details →](../09-details/settings.md#theme)
 
 ### Graph size
 
@@ -58,7 +58,7 @@ Drag the boxes on the home screen into the order you like. [Details →](../09-d
 
 ### Speed Reader
 
-![The same paragraph with Speed Reader on: the prose dimmed back and the first few letters of each word set in bold, so the eye follows the reading path down](../../imgs/speedreader.png)
+![The same paragraph with Speed Reader on: the prose dimmed back and the first few letters of each word set in bold, so the eye follows the reading path down](../../imgs/speedreader-v3.png)
 
 Speed Reader dims the page and marks the start of each word, so your eye follows the reading path. [Details →](../09-details/settings.md#speed-reader)
 

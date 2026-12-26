@@ -20,7 +20,7 @@ A [console tab](../01-features/03-library.md#console) keeps the rail beside its 
 
 > Take in the whole page at once. A tiny version of your document runs down the side — real text, not abstract bars — with a marker showing where you are. Click to jump to any section; drag the marker to scroll; turn the wheel over the rail and the page scrolls just as it does under the pointer.
 
-![The minimap rail down the right edge of the window, showing a scaled clone of the document with recognizable headings, rules and dense paragraphs, and the viewport indicator box marking the part currently on screen](../../imgs/minimap.png)
+![The minimap rail down the right edge of the window, showing a scaled clone of the document with recognizable headings and dense paragraphs, and the viewport indicator box marking the part currently on screen](../../imgs/minimap-v3.png)
 
 ## Summary
 
@@ -41,7 +41,7 @@ A [console tab](../01-features/03-library.md#console) keeps the rail beside its 
 
 The minimap is a scaled side-rail showing the actual document beside the reading view.
 
-It sits outside the page, not on it. The page's border stops 4 px short, and the rail stands on the same textured chrome as the [library](../01-features/03-library.md) pane and app bar. It is held off the window edge by the page card's gutter, and starts level with the card's top, so the two read as one object.
+It sits outside the page, not on it. It is on the same paper as the page, the [library](../01-features/03-library.md) pane and the app bar, with no line between them. A small gutter holds it off the window edge.
 
 It gives you spatial orientation in long documents and lets you jump to any section by clicking or dragging. Because it is a real rendering of the page, you recognize your place from the shape of the text: a heading, a code block, a verse, a dense paragraph.
 
@@ -63,15 +63,13 @@ The clone is stripped of links, of the two grips a pointer over a [table](../01-
 
 It inherits the active theme through the shared stylesheet, so switching light/dark needs no rebuild.
 
-The one thing it does not inherit is the dot grain on tinted cells. The page pins that texture to the window, so meeting surfaces share one grid with no seam. A pinned texture answers the nearest scaled thing above it instead. So in a scaled clone, every grained cell would become a picture of its own to repaint each frame.
-
 The clone's cells carry their texture with them, the page's own keep the pin, and the rail is drawn the same either way.
 
 With [leaf bullets](../01-features/09-progress.md#grow-with-seeds) on, the clone draws its list items without the leaf. At the rail's scale a leaf is under a pixel, and repainting one per item dropped several times the frames on a quick drag.
 
 A diagram nobody has drawn yet is a blank block of the right height in the rail, never a spinner. Dozens turning down a narrow rail would be motion with nothing behind it.
 
-The thumbnail dissolves into the rail's dot grain at its top and bottom edges. Each fade stops at the viewport indicator, so the miniature page inside the box stays crisp.
+The thumbnail dissolves into the paper at its top and bottom edges. Each fade stops at the viewport indicator, so the miniature page inside the box stays crisp.
 
 A [whole HTML page](../01-features/01-rendering.md#html-files) is the one document the rail does not clone.
 
@@ -226,7 +224,7 @@ The Rust side sends the page one flag, `has_visible_content`: an empty document 
 
 ## The code view's minimap
 
-![The code view with the editor's own minimap rail at the right, drawing the source rather than a cloned page, standing on the window's textured chrome with the page's border between the two](../../imgs/minimap-code.png)
+![The code view with the editor's own minimap rail at the right, drawing the source rather than a cloned page](../../imgs/minimap-code-v3.png)
 
 The [code view](../01-features/07-editing.md#code-view) has a rail of its own — the editor's, not this one.
 
@@ -234,9 +232,9 @@ It draws the source rather than cloning a page, which keeps it honest on a file 
 
 The reader's rail and the editor's are two versions of one idea, so they are dressed alike. They share the viewport box, border, rounding, width and distance from the page.
 
-Both rails are **chrome, not page**: they stand on the window's textured surface beside the card, and the page's own right border is the line between the two.
+Both rails stand beside the page rather than in it, on the same paper, with no line between the two.
 
-In the code view, the editor paints no background there, and the map's drawing surface is transparent. The editor casts no scroll shadow across the rail's top. So the chrome's dot grain shows between the lines, and the map reads as text on the window.
+In the code view, the editor paints no background there, and the map's drawing surface is transparent. The editor casts no scroll shadow across the rail's top. So the paper shows between the lines, and the map reads as text on it.
 
 > [!NOTE]
 > The reading view's rail is a real clone of the page; the code view's is the editor's drawing of the source. They look and behave alike on purpose. Both are present in any window wider than 720 pixels until the rail is dragged shut, and both go together.

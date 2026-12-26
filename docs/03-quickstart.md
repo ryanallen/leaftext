@@ -12,13 +12,13 @@ Use an existing Markdown note or [try the sample](#try-it-on-this-file). If you 
 
 Press `Ctrl+O` on Windows or `Cmd+O` on Mac. Choose a note or drag it into the window.
 
-![The Leaftext home screen with a dotted leaf above the heading, the Choose file, New document and Add your notes folder buttons, and an empty recent files area below](../imgs/dotted-leaf-app-round4-rest-v2.png)
+![The Leaftext home screen with a dotted leaf above the heading, the Choose file and New document buttons, and the recent files below](../imgs/dotted-leaf-app-round4-rest-v4.png)
 
 The home screen lists [recent files](01-features/02-navigation.md#recent-files). Mark a file as a [favorite](01-features/02-navigation.md#favorites) to keep it nearby.
 
 ## 2. Know what you are looking at
 
-![The whole Leaftext window at once: the app bar with its tab strip across the top, the library pane at left holding the document's headings, the rendered page in the middle, the minimap rail at right, and the floating toolbar over the foot of the page](../imgs/ui-tour-v2.png)
+![The whole Leaftext window at once: the top row with the tabs under it, the side pane at left holding the document's headings, the rendered page in the middle, the minimap rail at right, and Read, Source and Graph at the foot of the page](../imgs/ui-tour-v4.png)
 
 ### The app bar, across the top
 

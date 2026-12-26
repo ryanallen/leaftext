@@ -19,7 +19,7 @@ Point at a [table](../01-features/01-rendering.md#tables) with a header row and 
 
 A smaller table stays an ordinary table, with only those two buttons in the bar.
 
-![A reading-list table in the page with its bar above it: Table, Cards and Board in one segmented control with Table raised, then Sort and Filter, and the copy and whole-window buttons at its right end, over a table of id, title, author, status, pages, read and due columns whose author cells are green links](../../imgs/relational-table-bar-3.png)
+![A reading-list table in the page with its bar above it: Table and Cards with Table marked, then Sort, Filter and Describe, and the copy and whole-window buttons at its right end, over a table of id, title, author, status, pages, read and due columns whose author cells are green links](../../imgs/relational-table-bar-v5.png)
 
 The view works from the values already in the table. Leaftext recognizes numbers, ISO dates, task checkboxes, short repeated values, lone images and links to another table. A column it cannot recognize stays text.
 
@@ -31,7 +31,7 @@ The view works from the values already in the table. Leaftext recognizes numbers
 
 Lanes keep their width and the board scrolls sideways, fading the edge with more lanes past it; a card held near that edge rolls the board toward them. The field button beside a view says which columns it is using for as long as the document stays open.
 
-![The same records as a grid of cards two across, each led by its id with its title, author, status, pages, read and due listed under it, and Cards raised in the layout control with a Card fields button beside it](../../imgs/relational-cards-2.png)
+![The same records as a grid of cards two across, each led by its title with its id, author, status, pages, read and due listed under it, and Cards marked in the bar with a Card fields button beside it](../../imgs/relational-cards-v4.png)
 
 ![The same records as a board: finished, reading and reference lanes side by side with their counts, each card the book's title over its other fields as small chips, the third lane fading where the column ends, and Board raised in the layout control](../../imgs/relational-board-3.png)
 

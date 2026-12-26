@@ -156,9 +156,10 @@ function buildWindow(root, marketing) {
   rail.setAttribute('aria-label', 'Panes');
   const filesButton = iconButton('front-window-rail-button', 'folder', 'Files');
   const agentButton = iconButton('front-window-rail-button', 'comment', 'Demo agent');
-  rail.append(filesButton, agentButton);
+  const eye = iconButton('front-window-rail-button front-window-eye', 'show', 'Hide everything around the page');
+  rail.append(filesButton, agentButton, eye);
 
-  const files = element('aside', 'front-window-files');
+  const files = element('aside', 'front-window-files leaf-scroll');
   files.setAttribute('aria-label', 'Files');
   files.appendChild(element('p', 'front-window-folder', 'leaftext-demo'));
   const list = element('ul', 'front-window-list');
@@ -180,7 +181,7 @@ function buildWindow(root, marketing) {
   const agentHead = element('p', 'front-window-agent-head');
   agentHead.append(icon('wand'), element('span', 'front-window-agent-name', 'Demo agent'), element('span', 'front-window-demo', 'Demo'));
   const note = element('p', 'front-window-note', 'This demo uses scripted replies. Try “open the book” or “show me a table”.');
-  const chat = element('ol', 'front-window-chat');
+  const chat = element('ol', 'front-window-chat leaf-scroll');
   chat.setAttribute('aria-live', 'polite');
   const asks = element('p', 'front-window-asks');
   for (const words of ASKS) {
@@ -214,6 +215,28 @@ function buildWindow(root, marketing) {
   let active = '';
   let opener = null;
   let watch = 0;
+
+  /** The page in a frame hides its own minimap and view words, so its eye is pressed to match this window's. */
+  let quiet = null;
+  const matchFrame = (tab) => {
+    if (!tab.ready) return;
+    const doc = tab.frame.contentDocument;
+    const surface = doc && doc.getElementById('appSurface');
+    const inside = Boolean(surface && surface.classList.contains('is-quiet'));
+    // A visitor who left a page with everything hidden finds the demo that way too, until they press here.
+    if (quiet === null) setQuiet(inside);
+    else if (surface && inside !== quiet) doc.getElementById('quietEye')?.click();
+  };
+  const setQuiet = (on) => {
+    quiet = on;
+    win.classList.toggle('is-quiet', on);
+    const says = on ? 'Show everything' : 'Hide everything around the page';
+    eye.setAttribute('aria-pressed', String(on));
+    eye.setAttribute('aria-label', says);
+    eye.title = says;
+    eye.querySelector('.lt-icon').className = `lt-icon lt-icon-${on ? 'hide' : 'show'}`;
+    for (const tab of open.values()) matchFrame(tab);
+  };
 
   const narrow = () => matchMedia('(max-width: 720px)').matches;
   const showPane = (pane, button, on) => {
@@ -279,6 +302,7 @@ function buildWindow(root, marketing) {
         if (fileIn && (barHasDrawn(doc) || performance.now() - tab.fileInAt > BAR_GRACE_MS)) {
           tab.ready = true;
           tab.frame.classList.add('is-ready');
+          matchFrame(tab);
           if (active === tab.path) launch.classList.remove('is-shown');
           return;
         }
@@ -429,6 +453,7 @@ function buildWindow(root, marketing) {
     if (event.target === scrim) hide();
   });
   add.addEventListener('click', () => showFiles(true));
+  eye.addEventListener('click', () => setQuiet(!quiet));
   filesButton.addEventListener('click', () => showFiles(!files.classList.contains('is-shown')));
   agentButton.addEventListener('click', () => showAgent(!agent.classList.contains('is-shown')));
   for (const [path, pick] of fileButtons) pick.addEventListener('click', () => openFile(path));

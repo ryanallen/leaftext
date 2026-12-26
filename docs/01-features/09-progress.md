@@ -8,7 +8,7 @@ Reading, writing and searching earn experience points in the desktop app. Your G
 
 See the [full reference](../09-details/progress.md).
 
-![Growth shows your level, seeds and recent activity.](../../imgs/grove-sheet-5-v2.png)
+![Growth shows your level, seeds and recent activity.](../../imgs/grove-sheet-v7.png)
 
 ## Open your Grove
 
@@ -28,7 +28,7 @@ When the Grove's bar fills, press and hold to grow to the next level and take it
 
 ## Grow with seeds
 
-![The Tree shows which rewards unlock the Margin mark.](../../imgs/grove-tree-v6.png)
+![The Tree shows which rewards unlock the Margin mark.](../../imgs/grove-tree-v8.png)
 
 The Tree tab lays out the rewards your seeds can grow: more themes, a drop cap, leaf bullets and other touches for the page. A reward asks for a Grove level, its earlier rewards, and its seeds. [Details →](../09-details/progress.md#grow-with-seeds)
 

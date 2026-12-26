@@ -20,7 +20,7 @@ See the [full reference](../09-details/agents.md#run-the-agent-in-a-console).
 
 ### The conversation as a chat
 
-![A Codex console in its chat view, with Chat lit beside Console in the floating toolbar, and the row under it reading the Codex logo, the folder icon, Default account, sol-6 and M on the left and the usage rings on the right](../../imgs/console-chat-and-console-v2.png)
+![A Codex console in its chat view, with Chat marked beside Console under the message box, the Codex logo, the account and the model at the left of that row and the usage rings at its right](../../imgs/console-chat-and-console-v4.png)
 
 Claude Code, Codex and Antigravity show the conversation as a chat. Your messages sit on the right, the agent's answers on the left, and every turn stays as it was sent.
 
@@ -52,7 +52,7 @@ Highlight a word in a book and press **Define**. An agent writes an entry for it
 
 Ask Claude Code to send a bug to Codex for a fix and Antigravity for a review. Their replies return through the intercom.
 
-![A Codex agent receives a request over the intercom to fix duplicate map pins](../../imgs/intercom-copperleaf-request-v1.png)
+![A Codex agent receives a request over the intercom to fix duplicate map pins](../../imgs/intercom-copperleaf-request-v3.png)
 
 Messages wait until the receiving agent can take them. To include an agent on another computer, connect with `ssh` in a Leaftext console.
 

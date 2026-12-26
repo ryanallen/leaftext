@@ -4,7 +4,7 @@
 
 Add a folder to your library to search its contents and follow links between notes. Leaftext calls that folder a vault. Your files stay where they are.
 
-![The vault picker in the app bar with its browse sheet open under it: the vaults down the left, then the path to the folder and the row saying how it is sorted, and the folder's rows with + New over them; the document stays in front under its own tab](../../imgs/library-v8.png)
+![The folder sheet open under the folder's name at the top of the window: the vaults down the left, then the path to the folder and the row saying how it is sorted, and the folder's rows with + New over them; the document stays in front under its own tab](../../imgs/library-v10.png)
 
 ## The icon rail and the side pane
 
@@ -31,7 +31,7 @@ The picker in the middle of the app bar names the folder in front. Press it to s
 
 A vault is a folder you work in. Search, the map and sync all work across the whole vault.
 
-![The vault switcher open, with Library and vaults above one New vault row](../../imgs/vault-switcher-v4.png)
+![The vault switcher open, with Library and vaults above one New vault row](../../imgs/vault-switcher-v6.png)
 
 For more, see [the reference](../09-details/library.md#vaults).
 
@@ -87,7 +87,7 @@ System folders at the top of a drive are skipped. Build and cache folders are li
 
 ## File actions
 
-![A right-click context menu open on a file row in the library pane, listing Open, Favorite, Open beside, Cut, Copy, Copy path, Rename, Reveal file, Properties and Delete](../../imgs/file-actions.png)
+![A right-click context menu open on a file row in the folder sheet, listing Open, Favorite, Open beside, Cut, Copy, Copy path, Rename, Duplicate, Hide from the pane, Reveal file, Properties and Delete](../../imgs/file-actions-v3.png)
 
 Right-click a file to open, rename, duplicate, reveal, copy or delete it. [Details →](../09-details/library.md#file-actions)
 
@@ -95,17 +95,17 @@ Right-click a file to open, rename, duplicate, reveal, copy or delete it. [Detai
 
 A picture in a document has its own menu: open it, copy it, or reveal its file.
 
-![The right-click menu open over a picture in a document: Open picture, then Copy picture and Copy path, then Reveal file and Properties](../../imgs/picture-menu.png)
+![The right-click menu open over a picture in a document: Open picture, then Copy picture and Copy path, then Reveal file and Properties](../../imgs/picture-menu-v3.png)
 
 For more, see [the reference](../09-details/library.md#right-click-a-picture).
 
 ### Deleting asks first, and can be taken back
 
-![The confirmation over a dimmed page: "Delete “Reading list.md”?", the line saying it goes to the Recycle Bin, then Cancel and a red Delete](../../imgs/delete-confirm.png)
+![The confirmation over a dimmed page and folder sheet: "Delete “Reading list.md”?", the line saying it goes to the Recycle Bin, then Cancel and Delete in red](../../imgs/delete-confirm-v3.png)
 
 Delete asks first, and the file goes to the Recycle Bin or Trash. A message offers **Undo**.
 
-![A message in the bottom-right corner reading "Deleted Reading list.md", with an Undo button on it](../../imgs/delete-undo.png)
+![A message in the bottom-right corner reading "Deleted Reading list.md", with an Undo button on it](../../imgs/delete-undo-v3.png)
 
 For more, see [the reference](../09-details/library.md#deleting-asks-first-and-can-be-taken-back).
 
@@ -133,7 +133,7 @@ Cut, copy and paste files between folders, with the usual keys. [Details →](..
 
 ## Search
 
-![All-files search results hanging under the find bar: a filename match ranked at the top, then content matches showing the document name and highlighted terms, with the pane's outline still behind them](../../imgs/search-v2.png)
+![All-files search results hanging under the find bar: each match showing its document, its line and the word highlighted, with the pane's outline still behind them](../../imgs/search-v4.png)
 
 Press `Ctrl+F` and pick **All files** to search names and words across the vault. Results appear as you type, and nothing is uploaded or indexed on disk. [Details →](../09-details/library.md#search)
 
@@ -155,17 +155,17 @@ Give a note other names in its fields, and `[[links]]` using any of them reach i
 
 ## Tags
 
-![Tags in a note's field block and prose, with All files showing the two notes carrying the renamed parent tag; the code span and link words still carry their original hashtag](../../imgs/tags-search-after-rename-2-v2.png)
+![Tags in a note's prose, with All files showing the two notes carrying the renamed parent tag; the code span and link words still carry their original hashtag](../../imgs/tags-search-after-rename-v4.png)
 
 Press a tag to find its notes. Rename it across the whole vault after confirming how many files will change.
 
-![Confirming a tag rename in two files, including nested tags](../../imgs/tags-rename-confirmation-v2.png)
+![Confirming a tag rename in two files, including nested tags](../../imgs/tags-rename-confirmation-v4.png)
 
 For more, see [the reference](../09-details/library.md#tags).
 
 ## Graph
 
-![The graph view filling the page: dozens of document nodes joined by arrowed lines, the open document highlighted larger in the accent color, names floating in dim gray beneath the nodes](../../imgs/graph-v2.png)
+![The graph view filling the page: dozens of document nodes joined by arrowed lines, the open document highlighted larger in the accent color, names beneath the nodes](../../imgs/graph-v4.png)
 
 The graph draws your documents as dots and their links as lines. Click a dot to open that document. [Details →](../09-details/library.md#graph)
 
@@ -217,7 +217,7 @@ When a file changes on disk, the pane and search update by themselves. [Details 
 
 ## Where the launchers went
 
-Themes, the Calendar, Scheduled tasks and the Grove now live in **More** on the floating bar. [Details →](../09-details/library.md#where-the-launchers-went)
+Themes, the Calendar, Scheduled tasks and the Grove live in **More**, at the foot of the icon rail. [Details →](../09-details/library.md#where-the-launchers-went)
 
 ### On a published site
 
@@ -253,7 +253,7 @@ The pane sits beside the icon rail, and you can widen it or close it. [Details �
 
 ### Narrow windows
 
-![A Leaftext window 700 pixels wide: the app bar with the picker naming the folder alone, the icon rail down the left edge, and the document beside it with the pane closed](../../imgs/library-narrow-v6.png)
+![A Leaftext window 700 pixels wide: the app bar with the picker naming the folder alone, the icon rail down the left edge, and the document beside it with the pane closed](../../imgs/library-narrow-v8.png)
 
 In a narrow window, the pane closes to the icon rail and opens over the page when you need it. [Details →](../09-details/library.md#narrow-windows)
 

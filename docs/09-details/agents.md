@@ -397,11 +397,11 @@ The settings button beside each row opens that account's own view in the same me
 
 One agent asks another to fix duplicate pins on a map. The second agent reports the change, and the first runs the import twice to check the result.
 
-![The intercom request to fix the map pins in the Bloodleaf theme](../../imgs/intercom-bloodleaf-request-v1.png)
+![The intercom request to fix the map pins in the Bloodleaf theme](../../imgs/intercom-bloodleaf-request-v3.png)
 
-![The requesting agent confirms two pins remain after both imports](../../imgs/intercom-bloodleaf-result-v1.png)
+![The requesting agent confirms two pins remain after both imports](../../imgs/intercom-bloodleaf-result-v3.png)
 
-![The same test results in the Copperleaf theme](../../imgs/intercom-copperleaf-result-v1.png)
+![The same test results in the Copperleaf theme](../../imgs/intercom-copperleaf-result-v3.png)
 
 ### A message is your order
 

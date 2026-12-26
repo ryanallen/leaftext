@@ -41,13 +41,13 @@ A `.zim` file from Kiwix — offline Wikipedia — opens on its main page with i
 
 ## Plain text files
 
-![A .txt file of release notes opened in Leaftext: the file name as the page heading, then the whole file as one block with its indented lists, its ruled headings and a box drawn in plus and minus signs all still lined up](../../imgs/plain-text-v2.png)
+![A .txt file of release notes opened in Leaftext: the file name as the page heading, then the whole file as one block with its indented lists, its ruled headings and a box drawn in plus and minus signs all still lined up](../../imgs/plain-text-v4.png)
 
 A `.txt` file is drawn as its file name over its text, with your lines kept as written. [Details →](../09-details/rendering.md#plain-text-files)
 
 ## INI files
 
-![An .ini settings file opened in Leaftext: the file name as the page heading, the keys written before the first section as an aligned label and value list, then a heading per section with its own keys under it and the two web addresses drawn as links](../../imgs/ini-v2.png)
+![An .ini settings file opened in Leaftext: the file name as the page heading, the keys written before the first section as an aligned label and value list, then a heading per section with its own keys under it and the two web addresses drawn as links](../../imgs/ini-v4.png)
 
 An `.ini` file shows each section as a heading, with its keys in a list beneath. [Details →](../09-details/rendering.md#ini-files)
 
@@ -61,7 +61,7 @@ A `.csv` or `.tsv` file opens as a table you can sort, filter, and type in. [Det
 
 ## Source files
 
-![A Rust file opened in Leaftext: the file name as the page heading, then the whole source as one block colored in the theme, with the language named in the block corner beside a Copy button](../../imgs/source-file-v2.png)
+![A Rust file opened in Leaftext: the file name as the page heading, then the whole source as one block colored in the theme, with the language named in the block corner beside a Copy button](../../imgs/source-file-v4.png)
 
 Any source file opens as colored code in your theme, with its language named above it. [Details →](../09-details/rendering.md#source-files)
 
@@ -191,7 +191,7 @@ Footnotes collect at the foot of the page, and a press on one opens it over the 
 
 ### Frontmatter
 
-![A note's tags drawn as pills in its field block and prose, with code and link words kept as written](../../imgs/tags-reading-v2.png)
+![A note's tags drawn as pills in its prose, with code and link words kept as written, under the folded Frontmatter line](../../imgs/tags-reading-v4.png)
 
 A note's fields at the top, such as its status and tags, are drawn as a tidy card. [Details →](../09-details/rendering.md#frontmatter)
 
@@ -218,25 +218,25 @@ Every script reads, including right-to-left languages. [Details →](../09-detai
 
 ## XML
 
-![An XML sitemap opened in Leaftext, rendered as a table of URL records with columns for URL, last modified and priority, instead of raw tags](../../imgs/xml-v2.png)
+![An XML sitemap opened in Leaftext, rendered as a table of URL records with columns for URL and last modified, instead of raw tags](../../imgs/xml-v4.png)
 
 An XML file is drawn from its structure. A sitemap becomes a table of addresses, and a feed becomes its stories. [Details →](../09-details/rendering.md#xml)
 
 ### Any XML
 
-![An RSS feed opened in Leaftext: the channel title as the page heading, the channel fields as an aligned label and value list, then one section per item](../../imgs/xml-feed-v2.png)
+![An RSS feed opened in Leaftext: the channel title as the page heading, the channel fields as an aligned label and value list, then one section per item](../../imgs/xml-feed-v4.png)
 
 Tag names are read as words, so `lastBuildDate` reads as "Last build date". [Details →](../09-details/rendering.md#any-xml)
 
 ### TEI XML
 
-![A TEI field-notes document open in Leaftext: the main title as the page heading with the long title in muted text beneath it, the front matter collapsed into a disclosure, a numbered end note in the prose, and a verse stanza rendered as a quoted block](../../imgs/xml-tei-v2.png)
+![A TEI field-notes document open in Leaftext: the main title as the page heading with the long title in muted text beneath it, the front matter collapsed into a disclosure, a numbered end note in the prose, and a verse stanza rendered as a quoted block](../../imgs/xml-tei-v4.png)
 
 A scholarly TEI edition is drawn as an edition, with its front matter folded away. [Details →](../09-details/rendering.md#tei-xml)
 
 ## Data files (JSON and YAML)
 
-![A GitHub Actions workflow YAML file opened in Leaftext, rendered as headed sections per job with aligned label and value fields and a table of steps, rather than indented punctuation](../../imgs/data-v2.png)
+![A GitHub Actions workflow YAML file opened in Leaftext, rendered as headed sections with aligned label and value fields, rather than indented punctuation](../../imgs/data-v4.png)
 
 A JSON or YAML file is drawn as headed sections and tables of records, not punctuation. [Details →](../09-details/rendering.md#data-files-json-and-yaml)
 
@@ -246,7 +246,7 @@ A web page runs as a browser runs it, so a page built by its own script opens fi
 
 ## Email (.eml)
 
-![An .eml file opened in Leaftext: the subject as the page heading, From, To and Date as a field list of mailto links, the message body below with an inline image, and a list of attachments at the foot](../../imgs/email-v2.png)
+![An .eml file opened in Leaftext: the subject as the page heading, From, To and Date as a field list of mailto links, the message body below, and a list of attachments at the foot](../../imgs/email-v4.png)
 
 A saved email opens as the message: its subject, who sent it, the body, pictures and attachments. [Details →](../09-details/rendering.md#email-eml)
 

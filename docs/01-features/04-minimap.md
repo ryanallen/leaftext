@@ -4,7 +4,7 @@
 
 The strip on the right shows a small copy of your page. The box marks the part you can see.
 
-![The minimap rail down the right edge of the window, showing a scaled clone of the document with recognizable headings, rules and dense paragraphs, and the viewport indicator box marking the part currently on screen](../../imgs/minimap.png)
+![The minimap rail down the right edge of the window, showing a scaled clone of the document with recognizable headings and dense paragraphs, and the viewport indicator box marking the part currently on screen](../../imgs/minimap-v3.png)
 
 ## Summary
 
@@ -47,7 +47,7 @@ The rail appears beside every document with something in it, as long as the wind
 
 ## The code view's minimap
 
-![The code view with the editor's own minimap rail at the right, drawing the source rather than a cloned page, standing on the window's textured chrome with the page's border between the two](../../imgs/minimap-code.png)
+![The code view with the editor's own minimap rail at the right, drawing the source rather than a cloned page](../../imgs/minimap-code-v3.png)
 
 In Source, the minimap shows the underlying code. [Details →](../09-details/minimap.md#the-code-views-minimap)
 

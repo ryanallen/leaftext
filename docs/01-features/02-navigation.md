@@ -63,7 +63,7 @@ Tab on its own never moves you to the next button or box. Where Tab has a job, i
 
 ### The app bar
 
-![Leaftext reading a document: the app bar with the leaf mark and the word leaftext, the pane button, Back, Refresh and Forward, and the vault picker in the middle; the tabs on the page under it; the page header naming app / README.md, with Open and Export at the right; the icon rail down the left edge with New, Search, Conversations, Documents and Outline; the Outline in the side pane; and the floating bar over the foot of the page with Read, Source, Graph and More](../../imgs/navigation-v5.png)
+![Leaftext reading a document: the top row with the leaf, the pane button, Back, Refresh and Forward, and the folder's name in the middle; the tabs on the page under it, the one in front underlined; the line naming app / README.md, with Open and Export at the right; the icons down the left edge with New, Search, Conversations, Scheduled, Documents and Outline, and More over the eye at the foot; the Outline beside them; and Read, Source and Graph at the foot of the page](../../imgs/navigation-v8.png)
 
 **New** is the first press in the icon rail. The page header under the tabs names where the document sits, with Open and [Export](#export-the-page) at its right.
 
@@ -77,9 +77,13 @@ The leaf takes you home. Beside it are the pane button, Back, Refresh and Forwar
 
 When you click into another app, the whole Leaftext window quietly steps back, so you can tell at a glance which window has your keys. [Details →](../09-details/navigation.md#when-another-app-is-in-front)
 
+### Just the page
+
+Press the eye at the bottom left, under **More**, and everything but your page and your chat goes away. Rest the pointer where something was and that part comes back until you move off it. Press the eye again to bring it all back. [Details →](../09-details/navigation.md#just-the-page)
+
 ### The floating toolbar
 
-The bar over the foot of the page switches between Read, Source and Graph. It also holds the padlock and each view's tools: point at Read, Source or Graph and that view's tools rise above it, and pressing one goes to that view. [Details →](../09-details/navigation.md#the-floating-toolbar)
+The row at the foot of the page switches between Read, Source and Graph. It also holds the padlock and each view's tools: point at Read, Source or Graph and that view's tools rise above it, and pressing one goes to that view. [Details →](../09-details/navigation.md#the-floating-toolbar)
 
 ### More
 
@@ -117,7 +121,7 @@ Quit and reopen, and your tabs come back in order, each at its place, with unsav
 
 ### Recent files
 
-![The Leaftext home screen with no document open: the Choose file, New document and Add your notes folder buttons with a line under them, above two boxes side by side, Recent on the left and Favorites on the right, each row a file name over the folder it sits in and each favorite carrying a heart](../../imgs/home-v2.png)
+![The Leaftext home screen with no document in front: the Choose file and New document buttons with a line under them, above two boxes side by side, Recent on the left and Favorites on the right, each row a file name over the folder it sits in and each favorite carrying a heart](../../imgs/home-v4.png)
 
 The home screen lists the files you opened most recently. Press one to open it again. [Details →](../09-details/navigation.md#recent-files)
 
@@ -125,7 +129,7 @@ The home screen lists the files you opened most recently. Press one to open it a
 
 Keep the files you return to as favorites, and they get a list of their own on the home screen.
 
-![Home with a small plus below the boxes and compact move and close controls revealed on Favorites](../../imgs/home-box-controls-v2.png)
+![Home with a small plus below the boxes and compact move and close controls revealed on Favorites](../../imgs/home-box-controls-v4.png)
 
 For more, see [the reference](../09-details/navigation.md#favorites).
 
@@ -149,19 +153,19 @@ Press `Ctrl+F` (`Cmd+F` on a Mac) to find words, and `Ctrl+H` to replace them. *
 
 ### Outline
 
-![The sidebar holding the open document's outline above the chats: the Outline heading with its fold and the count of twenty-one headings, the page's own title as the first row, and the sections indented under it and stepping down in size](../../imgs/outline-v3.png)
+![The side pane holding the open document's outline: the Outline heading with the count of twenty-one headings, the page's own title as the first row, and the sections indented under it and stepping down in size](../../imgs/outline-v5.png)
 
 The side pane lists the document's headings, and the one you are reading is lit. Click one to jump to it. [Details →](../09-details/navigation.md#outline)
 
 ### Pager
 
-![The Previous / Next pager bar at the foot of a document, each button naming the document it leads to](../../imgs/pager.png)
+![The Previous / Next pager bar at the foot of a document, each button naming the document it leads to](../../imgs/pager-v3.png)
 
 In a folder of documents joined by `README.md` files, a Previous and Next bar at the foot of the page reads them in order. [Details →](../09-details/navigation.md#pager)
 
 ### Link hints
 
-![A link in a paragraph being hovered, with a card beside it holding the target document's own title and opening lines, then a line naming it as another page, the href it was written with, and the length of the document it leads to](../../imgs/link-hint.png)
+![A link in a paragraph being hovered, with a card beside it holding the target document's own title and opening lines, then a line naming it as another page, the href it was written with, and the length of the document it leads to](../../imgs/link-hint-v3.png)
 
 Rest the pointer on a link, and a card shows where it goes, often with the opening of the page it leads to. [Details →](../09-details/navigation.md#link-hints)
 
@@ -181,7 +185,7 @@ For more, see [the reference](../09-details/navigation.md#opening-a-link-in-a-ne
 
 ## Glossary
 
-![A glossary term underlined in a paragraph, with its entry open in a bottom sheet sliding up over the page, the document still visible behind it](../../imgs/glossary-sheet.png)
+![A glossary term underlined in a paragraph, with its entry open in a bottom sheet sliding up over the page, the document still visible behind it](../../imgs/glossary-sheet-v3.png)
 
 Put a `GLOSSARY.md` beside your documents, and every term in it is underlined wherever it appears. Press one, and its entry opens over the page. [Details →](../09-details/navigation.md#glossary)
 
