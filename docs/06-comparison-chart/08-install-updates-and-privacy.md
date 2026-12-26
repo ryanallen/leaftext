@@ -73,7 +73,7 @@ Check the operating system, offline features and update options before installin
 
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
-| **Works fully offline** | [✅][l-offline] | [✅][o-offline] | [✅][t-seen] | [✅][c-seen] |
+| Works fully offline | [✅][l-offline] | [✅][o-offline] | [✅][t-seen] | [✅][c-seen] |
 | Network for updates, fonts | [✅][l-offline] | [✅][o-offline] | [✅][t-update-proxy] | [✅][c-update] |
 | Help on version line | [✅][l-help] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Public Discussions page | [✅][l-help] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |

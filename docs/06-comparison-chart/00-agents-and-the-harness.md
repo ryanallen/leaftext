@@ -29,7 +29,7 @@ This table compares document tools. For Claude Desktop, Codex, Pi and other agen
 | Written agent workflow | [✅][l-agent] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Untitled saves refused | [✅][l-agent] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Drawings described to agents | [✅][l-agent] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| **Agents message each other** | [✅][l-agent-tell] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Agents message each other | [✅][l-agent-tell] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Agents start agents | [✅][l-agent-start] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Helpers ask their starter | [✅][l-agent-start] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Remote agents join | [✅][l-agent-tell] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -38,7 +38,7 @@ This table compares document tools. For Claude Desktop, Codex, Pi and other agen
 | Ask agent about passage | [✅][l-agent-passage] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Circling agent warned | [✅][l-agent-circle] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Agent plugin install | [✅][l-agent-plugin] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| **Bot answers in Slack** | [✅][l-wisp] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Bot answers in Slack | [✅][l-wisp] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Bot answers in Discord | [✅][l-wisp] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Bot hears voice notes | [✅][l-wisp] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Bot answers in iMessage | [✅][l-wisp] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
