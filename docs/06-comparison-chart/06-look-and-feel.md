@@ -6,7 +6,7 @@ Compare type, layout and motion. Preview Leaftext’s [theme gallery](https://le
 
 [Theme families](#theme-families) · [Fonts and icons](#fonts-and-icons) · [The window](#the-window) · [Motion and surfaces](#motion-and-surfaces)
 
-[How to read the marks](../05-compare.md#the-chart) · A question mark means the feature is unconfirmed.
+[How to read the marks](../05-compare.md#the-chart)
 
 ## Theme families
 
@@ -28,9 +28,9 @@ Compare type, layout and motion. Preview Leaftext’s [theme gallery](https://le
 | New family each launch | [✅][l-random] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | No repeats before all | [✅][l-random] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Rotation survives restarts | [✅][l-random] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| A theme per window | [✅][l-choose] | ? | ? | ? |
+| A theme per window | [✅][l-choose] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Random card morphs | [✅][l-random] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Theme color bar | [✅][l-families] | ? | ? | ? |
+| Theme color bar | [✅][l-families] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | System appearance | [✅][l-appearance] | [✅][o-appearance] | [✅][t-dark] | [✅][c-seen] |
 | Light appearance | [✅][l-appearance] | [✅][o-appearance] | [✅][t-dark] | [✅][c-seen] |
 | Dark appearance | [✅][l-appearance] | [✅][o-appearance] | [✅][t-dark] | [✅][c-seen] |
@@ -38,7 +38,7 @@ Compare type, layout and motion. Preview Leaftext’s [theme gallery](https://le
 | Follows system live | [✅][l-appearance] | [✅][o-appearance] | [✅][t-dark] | [✅][c-seen] |
 | Palette bottom sheet | [✅][l-choose] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Cards in own colors | [✅][l-choose] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Current family ringed | [✅][l-choose] | ? | ? | [❌][c-seen] |
+| Current family ringed | [✅][l-choose] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Applies at once | [✅][l-choose] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Four ways to close | [✅][l-choose] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Picker scrolls to family | [✅][l-choose] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -48,7 +48,7 @@ Compare type, layout and motion. Preview Leaftext’s [theme gallery](https://le
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
 | Typeface per family | [✅][l-fonts] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Fonts cached | [✅][l-fonts] | ? | ? | ? |
+| Fonts cached | [✅][l-fonts] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | GitHub uses system fonts | [✅][l-fonts] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Picker loads fonts briefly | [✅][l-fonts] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | System fallback offline | [✅][l-fonts] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -56,7 +56,7 @@ Compare type, layout and motion. Preview Leaftext’s [theme gallery](https://le
 | Reading and interface fonts | [✅][l-fonts] | [✅][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | Seven icon sets | [✅][l-icons] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Seven named icon packs | [✅][l-icons] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Drawings in every menu | [✅][l-icons] | ? | ? | ? |
+| Drawings in every menu | [✅][l-icons] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Icons shipped inside | [✅][l-icons] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Missing icons fall back | [✅][l-icons] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Diagram icons shared | [✅][l-icons] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -67,20 +67,20 @@ Compare type, layout and motion. Preview Leaftext’s [theme gallery](https://le
 
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
-| One token contract | [✅][l-tokens] | [✅][o-seen] | ? | [❌][c-seen] |
+| One token contract | [✅][l-tokens] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Per-level heading colors | [✅][l-tokens] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Table bands and grid | [✅][l-tokens] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Code and syntax colors | [✅][l-tokens] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Focus and selection colors | [✅][l-tokens] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Readable ink on fills | [✅][l-tokens] | ? | ? | [❌][c-seen] |
+| Readable ink on fills | [✅][l-tokens] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Missing token fails build | [✅][l-tokens] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Transparent hover wash | [✅][l-hover-token] | ? | ? | [❌][c-seen] |
+| Transparent hover wash | [✅][l-hover-token] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Goldenrod hovers gold | [✅][l-hover-token] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Boxes in theme surfaces | [✅][l-diagrams] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Arrows in muted ink | [✅][l-diagrams] | ? | ? | [❌][c-seen] |
+| Arrows in muted ink | [✅][l-diagrams] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Twelve categorical colors | [✅][l-diagrams] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Gantt state colors | [✅][l-diagrams] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Labels in document face | [✅][l-diagrams] | ? | ? | [❌][c-seen] |
+| Labels in document face | [✅][l-diagrams] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Ink picked per fill | [✅][l-diagrams] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Diagrams redrawn on theme | [✅][l-diagrams] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Diagram contrast gated | [✅][l-diagrams] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -105,7 +105,7 @@ Compare type, layout and motion. Preview Leaftext’s [theme gallery](https://le
 | Own window buttons | [✅][l-windows] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Red close hover | [✅][l-windows] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | F11 full screen | [✅][l-windows] | [❌][o-seen] | [✅][t-keys] | [✅][c-seen] |
-| See-through Mac strip | [✅][l-macos] | [✅][o-appearance] | ? | ? |
+| See-through Mac strip | [✅][l-macos] | [✅][o-appearance] | [❌][t-seen] | [❌][c-seen] |
 | Theme-colored Mac dots | [✅][l-macos] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Marks on hover | [✅][l-macos] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Dots fold away | [✅][l-macos] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -114,27 +114,27 @@ Compare type, layout and motion. Preview Leaftext’s [theme gallery](https://le
 | Double-click zooms | [✅][l-macos] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Eight resize edges | [✅][l-windows] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Resize arrows per zone | [✅][l-windows] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
-| Mac minimum size held | [✅][l-macos] | ? | ? | ? |
-| Drags leave window | [✅][l-windows] | ? | ? | ? |
+| Mac minimum size held | [✅][l-macos] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Drags leave window | [✅][l-windows] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Windows snapping kept | [✅][l-windows] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Band hidden maximized | [✅][l-windows] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Buttons never shrink | [✅][l-windows] | ? | ? | ? |
-| Controls light gently | [✅][l-hover] | ? | ? | ? |
+| Buttons never shrink | [✅][l-windows] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Controls light gently | [✅][l-hover] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Sheets land springily | [✅][l-hover] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Folds slide open | [✅][l-collapsible] | ? | ? | ? |
+| Folds slide open | [✅][l-collapsible] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | One overhead light | [✅][l-tokens] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Pane springs, bounces | [✅][l-pane] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Nub slams home | [✅][l-toolbar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | File type badges | [✅][l-tabs] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Hover-only tab controls | [✅][l-tabs] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Hand only on links | [✅][l-pointer] | ? | ? | ? |
-| Pixel-grid window buttons | [✅][l-windows] | ? | ? | ? |
+| Hand only on links | [✅][l-pointer] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Pixel-grid window buttons | [✅][l-windows] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Taskbar preview icon | [✅][l-windows] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Drawn edge resizing | [✅][l-windows] | ? | ? | ? |
+| Drawn edge resizing | [✅][l-windows] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Own scrollbars everywhere | [✅][l-scrollbars] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Rounded Mac window | [✅][l-macos] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
-| Smooth trackpad glide | [✅][l-macos] | ? | ? | ? |
-| F11, middle square exit | [✅][l-windows] | ? | ? | ? |
+| Smooth trackpad glide | [✅][l-macos] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| F11, middle square exit | [✅][l-windows] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Fading tab close cross | [✅][l-tabs] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Motion and surfaces
@@ -143,32 +143,32 @@ Compare type, layout and motion. Preview Leaftext’s [theme gallery](https://le
 | --- | --- | --- | --- | --- |
 | Sheets rise and settle | [✅][l-reduce-motion] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Closing pulls first | [✅][l-reduce-motion] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Drag dismissal follows hand | [✅][l-reduce-motion] | ? | ? | ? |
-| Reduce Motion closes instantly | [✅][l-reduce-motion] | ? | ? | ? |
-| Scrim fades with sheet | [✅][l-reduce-motion] | ? | ? | ? |
+| Drag dismissal follows hand | [✅][l-reduce-motion] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Reduce Motion closes instantly | [✅][l-reduce-motion] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Scrim fades with sheet | [✅][l-reduce-motion] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Single overhead light | [✅][l-tokens] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Lighter bands on light | [✅][l-tokens] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Corner buttons light gradually | [✅][l-hover] | ? | ? | ? |
-| Warning buttons deepen | [✅][l-hover] | ? | ? | ? |
+| Corner buttons light gradually | [✅][l-hover] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Warning buttons deepen | [✅][l-hover] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Tray rubber-bands | [✅][l-toolbar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Pill slides, bounces | [✅][l-toolbar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Mac-shaped window | [✅][l-macos] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
-| Smooth Mac moves | [✅][l-macos] | ? | ? | ? |
-| Half-strength inactive colors | [✅][l-inactive] | ? | ? | ? |
-| Accent ink checked | [✅][l-tokens] | ? | ? | ? |
-| Borders held 3:1 | [✅][l-tokens] | ? | ? | ? |
-| Striped rows readable | [✅][l-tokens] | ? | ? | ? |
+| Smooth Mac moves | [✅][l-macos] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Half-strength inactive colors | [✅][l-inactive] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Accent ink checked | [✅][l-tokens] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Borders held 3:1 | [✅][l-tokens] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Striped rows readable | [✅][l-tokens] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Window dims behind | [✅][l-inactive] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
-| Colors at half strength | [✅][l-inactive] | ? | ? | ? |
-| Fifth-second fade | [✅][l-inactive] | ? | ? | ? |
-| Motion setting keeps state | [✅][l-inactive] | ? | ? | ? |
-| Exports full strength | [✅][l-inactive] | ? | ? | ? |
-| Follows system setting | [✅][l-reduce-motion] | ? | ? | ? |
-| Nothing slides or fades | [✅][l-reduce-motion] | ? | ? | ? |
-| Spinners turn slower | [✅][l-reduce-motion] | ? | ? | ? |
+| Colors at half strength | [✅][l-inactive] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Fifth-second fade | [✅][l-inactive] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Motion setting keeps state | [✅][l-inactive] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Exports full strength | [✅][l-inactive] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Follows system setting | [✅][l-reduce-motion] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Nothing slides or fades | [✅][l-reduce-motion] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Spinners turn slower | [✅][l-reduce-motion] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Table edge marks stay | [✅][l-reduce-motion] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Placeholders stay dim | [✅][l-reduce-motion] | ? | ? | ? |
-| Tenth-second hover light | [✅][l-reduce-motion] | ? | ? | ? |
+| Placeholders stay dim | [✅][l-reduce-motion] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Tenth-second hover light | [✅][l-reduce-motion] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 [l-families]: ../01-features/06-themes.md#families
 [l-earned]: ../01-features/06-themes.md#earned-families

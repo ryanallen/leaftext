@@ -6253,7 +6253,7 @@ body.leaf-app {
   overflow: hidden;
   /* Nothing paints the whole window: past the app's own edge the window is where the shadow falls, and a page color there would be the app painting its own halo out to the frame. The app surface below carries the color. */
   background: transparent;
-  /* How far the app is held off the window, which is how much room the shadow band has to fall in — the same spread every floating surface inside the app throws, so the app has one shadow size rather than two, and the same on all four sides, which is what a light hung overhead and centered gives. Zero here: a window with no frame of its own has nothing outside it to cast onto, and a browser has no window at all. The class below turns it on; the flush rule further down closes the gutter by writing the surface's own inset. */
+  /* How far the app is held off the window, which is how much room the shadow band has to fall in — the same spread every floating surface inside the app throws, so the app has one shadow size rather than two, and the same on all four sides. Zero here: a window with no frame of its own has nothing outside it to cast onto, and a browser has no window at all. The class below turns it on; the flush rule further down closes the gutter by writing the surface's own inset. */
   --app-shadow-spread: 0px;
   /* The window's corner where the window has one, decided here and by the Mac rule below, so there is one place to read the number from wherever a corner is drawn. 8px is Windows' own figure for a top-level app window and what a browser starts from. It sits on the body, where the Mac rule writes its own. A window filling the screen has no corner at all rather than a different number, so the flush rule below writes it on the surface. */
   --app-window-radius: var(--lt-radius-lg);
@@ -6291,7 +6291,7 @@ body.mac-frame {
 body.mac-frame .app-surface {
   --reader-card-radius: var(--lt-radius-window-inner);
 }
-/* Maximized, in full screen, and in a browser: the app is the whole window, so it draws neither an edge nor a corner nor a gutter for a shadow to fall in — each would be a frame inside the screen edge, and there is nothing behind the window to cast onto. All three are written here rather than by zeroing `--app-shadow-spread` and `--app-window-radius` on the body: a custom property inherits, so a value changed there is re-resolved on every element of the open document — 101 to 103 ms of style on a megabyte note per maximize, against under 4 ms written here. The band reads those two as well, which is why they sit on the body at all, and it is not drawn in any of these three states (the rule below), so this surface is their only reader here. Filling the screen means maximized on Windows or full screen on either platform — never a Mac's maximized, which is a zoomed window that still floats over what is behind it and still casts a shadow. Hence `:not(.mac-frame)`: both platforms report maximized, and only one of them means this by it. */
+/* Maximized, in full screen, and in a browser: the app is the whole window, so it draws neither an edge nor a corner nor a gutter for a shadow to fall in — each would be a frame inside the screen edge, and there is nothing behind the window to cast onto. All three are written here rather than by zeroing `--app-shadow-spread` and `--app-window-radius` on the body: a custom property inherits, so a value changed there is re-resolved on every element of the open document — 101 to 103 ms of style on a megabyte note per maximize, against under 4 ms written here. Filling the screen means maximized on Windows or full screen on either platform — never a Mac's maximized, which is a zoomed window that still floats over what is behind it and still casts a shadow. Hence `:not(.mac-frame)`: both platforms report maximized, and only one of them means this by it. */
 body:not(.frameless) .app-surface,
 body.frameless:not(.mac-frame).is-maximized .app-surface,
 body.frameless.is-fullscreen .app-surface {
@@ -6438,7 +6438,7 @@ body.frameless.is-fullscreen .startup-card {
   align-items: center;
   height: var(--app-bar-row);
   padding: 0;
-  /* The chrome shade under a fine dithered dot grid, for a rough old-cassette texture. Flat and opaque, never translucent: a translucent bar takes its tone from whatever sits behind it, so it can never match the pane it meets. */
+  /* Flat and opaque, never translucent: a translucent bar takes its tone from whatever sits behind it, so it can never match the pane it meets. */
   background-color: var(--lt-surface);
   /* Hairline top divider in the window's outer border color, separating the reader from the native title bar above it. The bottom divider is drawn by ::after so the tab in front can draw its accent line over it. */
   border-top: var(--lt-stroke-1) solid var(--lt-border);
@@ -8136,7 +8136,7 @@ body.is-library-settling .page-head {
 .library-shell.library-closed .reader-seam {
   right: calc(-1 * var(--reader-gutter));
 }
-/* The card's two top corners, where the app bar's divider turns down into the card's side borders. The card can't round these itself: its top is square and tucked under the bar, so the visible corner falls at the bar's bottom edge. Each element covers the junction with the chrome surface and grain, masks the page's quarter disc back out of it (which also hides the few px of straight border the arc stands in for), and keeps an arc of no color on ::after, since the page carries no outline. The bottom corners need none of this — the card rounds those itself. The two inner corners a split makes are turned by arcs of the same kind, hung off .reader-seam rather than placed here. .reader-corner-tl is a child of .library-pane and hangs off `left: 100%`, the grid line the card's left border starts on, rather than off --library-rail-width: a fractional pane width rounds to different device pixels in different containing blocks, which left the arc a pixel off the border it is meant to continue. */
+/* The card's two top corners, where the app bar's divider turns down into the card's side borders. The card can't round these itself: its top is square and tucked under the bar, so the visible corner falls at the bar's bottom edge. Each element covers the junction with the chrome surface, masks the page's quarter disc back out of it (which also hides the few px of straight border the arc stands in for), and keeps an arc of no color on ::after, since the page carries no outline. The bottom corners need none of this — the card rounds those itself. The two inner corners a split makes are turned by arcs of the same kind, hung off .reader-seam rather than placed here. .reader-corner-tl is a child of .library-pane and hangs off `left: 100%`, the grid line the card's left border starts on, rather than off --library-rail-width: a fractional pane width rounds to different device pixels in different containing blocks, which left the arc a pixel off the border it is meant to continue. */
 .reader-corner {
   /* Where the mask cuts the page back out: a half pixel inside the arc's inner edge, so the stroke (which the mask also covers, being a child) survives whole instead of having its inner edge nibbled off. */
   --reader-corner-cut: calc(var(--lt-radius-md) - 0.5px);
@@ -10115,7 +10115,6 @@ body.has-reader-toolbar:not(.is-embedded) :is(.reader-toolbar, .reader-graph-sta
 .reader-tool-group[hidden] {
   display: none;
 }
-/* The reading view's tools, sunk into the bar beside the button that turns that view on. A recess says "these belong to the thing next to them"; another row of same-level buttons would just read as more views. Grained on the same window-anchored lattice as the bar and the rail, so it is the same surface pressed in rather than a different one laid on top. */
 /* The vault's own sync button, at the end of its crumb row. Carries a count rather than a bare dot: "3" is a reason to press it, a dot is only a rumor. Absent entirely when there is nothing waiting -- see renderVaultSyncButton. */
 .library-sync {
   display: inline-flex;
@@ -10313,7 +10312,7 @@ body.has-reader-toolbar:not(.is-embedded) :is(.reader-toolbar, .reader-graph-sta
   min-height: 0;
   overflow: clip;
 }
-/* Exactly as wide as a view button is tall, so the tray is the width of one control and rises rather than widening the bar; its own tools are smaller and center inside it. A column, because the tray goes up. Everything below this line is the well it always was — the wash, the grain and the inset edge move across as they are. */
+/* Exactly as wide as a view button is tall, so the tray is the width of one control and rises rather than widening the bar; its own tools are smaller and center inside it. A column, because the tray goes up. */
 .reader-view-tools {
   display: inline-flex;
   flex-direction: column;
@@ -10327,7 +10326,6 @@ body.has-reader-toolbar:not(.is-embedded) :is(.reader-toolbar, .reader-graph-sta
   margin: 0;
   padding: var(--lt-space-2) 0;
   border-radius: var(--lt-radius-md);
-  /* A well cut into the bar: a wash of shadow over its face, and more inside the top edge. Black at an alpha, never a mix toward the foreground — that lightens on a dark theme, which is a recess lit from inside. Not a shade mixed from the chrome token either, so the bar stays one color. */
   background-color: transparent;
 }
 .reader-view-tools[hidden] {
@@ -10372,7 +10370,7 @@ body.has-reader-toolbar:not(.is-embedded) :is(.reader-toolbar, .reader-graph-sta
   pointer-events: none;
   transform: translateY(-50%);
 }
-/* Smaller than a view button, and never blue: the blue chip is how this bar says which view you are in, and a setting inside a view must not wear it. On gets a page-colored fill raised out of the recess's grain, so the state reads at a glance; off sits flat and muted. */
+/* Smaller than a view button. On gets a soft fill, so the state reads at a glance; off sits flat and muted. */
 .reader-subtool {
   display: inline-flex;
   align-items: center;
@@ -10402,7 +10400,7 @@ body.has-reader-toolbar:not(.is-embedded) :is(.reader-toolbar, .reader-graph-sta
     color: var(--lt-foreground);
   }
 }
-/* On is a lit chip in its own frame: the page color pushed away from the recess, so it lifts off the grain on a light theme and a dark one alike, and a hairline drawing the edge of what is switched on. The page color alone is the tone of the bar behind it and reads as nothing. */
+/* On is a soft fill a step off the page: the page color alone is the tone of the bar behind it and reads as nothing. */
 .reader-subtool[aria-pressed="true"] {
   color: var(--lt-foreground);
   background: var(--lt-surface-muted);
@@ -10688,7 +10686,7 @@ body.has-chat:not(.chat-on-the-right) .library-shell.library-closed .console-lay
   grid-row: 1;
   position: relative;
   pointer-events: none;
-  /* The wash the dot screen sits on, one band for the top and one for the bottom. On the element, not the bands: those carry the mask that fades the dots, and a mask takes the whole box with it, so the wash would come out ramped twice. A parent's background paints under its pseudo-elements, which puts it behind the screen for free. */
+  /* The wash under the fade, one band for the top and one for the bottom. On the element, not the bands: those carry a mask, and a mask takes the whole box with it, so the wash would come out ramped twice. A parent's background paints under its pseudo-elements, which puts it behind them for free. */
   background-image: linear-gradient(
       to bottom,
       var(--reader-edge-fade-surface) 0 var(--reader-edge-fade-hold),
@@ -13984,7 +13982,7 @@ body.is-block-dragging .document-body [data-src-start] {
 :root[data-code-view="true"] body.beside-on-the-left .split-close:not(.is-left) {
   margin-right: calc(var(--lt-space-8) + var(--cv-minimap-width, 0px) + var(--cv-minimap-standoff));
 }
-/* The top-right corner of the faked page: the same convex arc reader-corner-tr draws at the card's real right corner in the reading view, moved in to the minimap stroke. Only the offset changes — outside the corner is the shell's grain here as well, now that the page fill stops at the frame (the shell's ::before), so the chrome fill and the mask cutting the page's disc back out of it are both right as they stand. Its z-index 11 keeps it above Monaco, which is why the corner lives here and not on a shell pseudo (::before paints behind the editor). The right offset matches ::after's faked edge; the arc's own geometry (top: 100% - 1px, the radius+1 box, the top/right borders) is inherited from .reader-corner(-tr). */
+/* The top-right corner of the faked page: the same convex arc reader-corner-tr draws at the card's real right corner in the reading view, moved in to the minimap stroke. Only the offset changes — outside the corner is the shell's own color here as well, now that the page fill stops at the frame (the shell's ::before), so the chrome fill and the mask cutting the page's disc back out of it are both right as they stand. Its z-index 11 keeps it above Monaco, which is why the corner lives here and not on a shell pseudo (::before paints behind the editor). The right offset matches ::after's faked edge; the arc's own geometry (top: 100% - 1px, the radius+1 box, the top/right borders) is inherited from .reader-corner(-tr). */
 :root[data-code-view="true"] .reader-corner-tr {
   right: calc(var(--reader-gutter) + var(--cv-minimap-width, 0px) + var(--cv-minimap-standoff) + var(--app-chat-trail, 0px));
 }
@@ -14481,7 +14479,7 @@ body.mac-frame .table-lane::after {
   color: var(--lt-markdown-heading);
   font-weight: var(--lt-weight-600);
 }
-/* Cards, and the last word on a cell: this block sits below the striping on purpose. Those two are written for a grid, they carry the same weight as these selectors, and a card is one surface — left above them, every second card came out shaded and every cell in it wore a box of its own. */
+/* Cards, and the last word on a cell: this block sits below the grid's own cell rules on purpose. They carry the same weight as these selectors, and a card is one surface — left above them, every cell in a card draws the grid's line under it. */
 /* The sites have no reader container, so their screen rule shares the card shape the window keys to its reader container. `no-cards` is the measured answer: it silences the width fallback for a grid that fits, while `is-cards` cards a grid that does not fit — and only for a reader under the card width, because the changeover reads `--reader-table-cards` off the lane first. Above it a wide grid keeps its lane, its two bands and the sideways wheel, which is the whole reading those three shipped features draw. */
 /* On a screen and never on paper. The reader is a query container on the printed sheet too, and a printed lane is written as a pixel width off the chosen paper — narrower than this number on most of them — so an unguarded container query cards every table in an export or a print, which is the one place a grid has all the room it needs. The media rule under it already says `screen and` for the same reason. */
 /* The cell is a block, never a flex box. A flex container makes every child its own item, so a cell of three links and the words between them came out as six columns side by side, each one broken a word-piece per line; and a flex item cannot shrink under its longest unbreakable word, so a path ran clean out of the card. As a block the whole cell is one run of words, the label an inline box at the head of it, and `overflow-wrap: anywhere` is what lets a path break rather than overhang. */
@@ -14944,7 +14942,7 @@ body.mac-frame .table-lane::after {
     display: table-cell;
   }
 }
-/* The `tr` is here to out-specify the striping rules above, which are one element deeper than a bare `.frontmatter td` and would otherwise put a speckled stripe through the one table meant to carry no chrome at all. */
+/* The `tr` keeps this ahead of the grid's own cell rules, which draw a line under each row, on the one table meant to carry no chrome at all. */
 .document-body .frontmatter tr th,
 .document-body .frontmatter tr td {
   text-align: left;
@@ -15463,7 +15461,7 @@ body.table-resizing.is-row button {
   contain: inline-size;
   column-gap: var(--lt-space-6);
   align-items: center;
-  /* Clear of the column handle, which stands on the table's top edge and used to cover the second line of words over a narrow table. */
+  /* Clear of the column handle, which stands on the table's top edge and covers a second line of words over a narrow table. */
   margin-block-end: var(--lt-space-16);
   opacity: 0;
   pointer-events: none;
@@ -22929,7 +22927,6 @@ header.top:has(#familyPick) {
     background: var(--paper);
     color: var(--ink);
   }
-  .brand-button .brand-word { font: 650 18px/1 Inter, Arial, sans-serif; letter-spacing: -.06em; }
   .reader-layout .document-body {
     color: var(--ink);
     font: 400 17px/1.62 Inter, Arial, sans-serif;

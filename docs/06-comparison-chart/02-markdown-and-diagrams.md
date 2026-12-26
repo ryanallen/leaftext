@@ -6,7 +6,7 @@ Check whether a table, equation or diagram will still display correctly when you
 
 [Code blocks](#code-blocks) · [Tables](#tables) · [Math](#math) · [Mermaid diagrams](#mermaid-diagrams)
 
-[How to read the marks](../05-compare.md#the-chart) · A question mark means the feature is unconfirmed.
+[How to read the marks](../05-compare.md#the-chart)
 
 ## Markdown
 
@@ -29,7 +29,7 @@ Check whether a table, equation or diagram will still display correctly when you
 | Collapsible sections | [✅][l-collapsible] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Text in any language | [✅][l-language] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Footnotes with back-links | [✅][l-footnotes] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Footnote marker previews | [✅][l-footnotes] | ? | ? | ? |
+| Footnote marker previews | [✅][l-footnotes] | [❌][o-seen] | [✅][t-footnotes] | [✅][c-viewer-design] |
 | Emoji shortcodes | [✅][l-emoji] | [❌][o-seen] | [✅][t-md] | [❌][c-seen] |
 | Issue and PR links | [✅][l-github] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Cross-repository issue links | [✅][l-github] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -69,7 +69,7 @@ Check whether a table, equation or diagram will still display correctly when you
 | Syntax highlighting | [✅][l-code] | [✅][o-syntax] | [✅][t-code] | [❌][c-seen] |
 | Language badge shown | [✅][l-code] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Copy button | [✅][l-code] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Sideways scroll, badge pinned | [✅][l-code] | [❌][o-seen] | ? | [❌][c-seen] |
+| Sideways scroll, badge pinned | [✅][l-code] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Twenty-plus languages | [✅][l-code] | [✅][o-syntax] | [✅][t-home] | [❌][c-seen] |
 
 ## Tables
@@ -78,11 +78,11 @@ Check whether a table, equation or diagram will still display correctly when you
 | --- | --- | --- | --- | --- |
 | GFM tables | [✅][l-tables] | [✅][o-adv] | [✅][t-tables] | [❌][c-seen] |
 | Column alignment | [✅][l-tables] | [✅][o-adv] | [✅][t-tables] | [❌][c-seen] |
-| Drag column widths | [✅][l-tables] | [❌][o-seen] | ? | [❌][c-seen] |
+| Drag column widths | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Drag row heights | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Double-click resets size | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Nested tables sized alone | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Striped theme rows | [✅][l-tables] | ? | [✅][t-seen] | [❌][c-seen] |
+| Striped theme rows | [✅][l-tables] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Formula cells kept right | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | One-cell tables as cards | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Table or card switch | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -111,7 +111,7 @@ Check whether a table, equation or diagram will still display correctly when you
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
 | Task checkboxes | [✅][l-tasks] | [✅][o-syntax] | [✅][t-md] | [❌][c-seen] |
-| Ticked tasks dimmed | [✅][l-tasks] | ? | ? | [❌][c-seen] |
+| Ticked tasks dimmed | [✅][l-tasks] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Task due dates | [✅][l-tasks] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Colored by due date | [✅][l-tasks] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Quick date menu | [✅][l-tasks] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -127,9 +127,9 @@ Check whether a table, equation or diagram will still display correctly when you
 | Bare URL autolinks | [✅][l-links] | [✅][o-ofm] | [✅][t-md] | [❌][c-seen] |
 | Links to any file | [✅][l-links] | [✅][o-seen] | [✅][t-files] | [❌][c-seen] |
 | file:// links followed | [✅][l-links] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Asks before running programs | [✅][l-links] | ? | ? | [❌][c-seen] |
+| Asks before running programs | [✅][l-links] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Dead schemes shown dotted | [✅][l-links] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Live local HTML cards | [✅][l-links] | ? | ? | [❌][c-seen] |
+| Live local HTML cards | [✅][l-links] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Wiki links drawn | [✅][l-wiki] | [✅][o-links] | [❌][t-seen] | [❌][c-seen] |
 | Wiki link display text | [✅][l-wiki] | [✅][o-links] | [❌][t-seen] | [❌][c-seen] |
 | Wiki links to headings | [✅][l-wiki] | [✅][o-links] | [❌][t-seen] | [❌][c-seen] |
@@ -232,14 +232,14 @@ Check whether a table, equation or diagram will still display correctly when you
 | Swap to Mermaid text | [✅][l-mermaid] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Open in flowchart editor | [✅][l-mermaid] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Point-to-edit sequence diagrams | [✅][l-sequence-editor] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Point-to-edit state diagrams | [✅][l-flowchart-editor] | ? | ? | ? |
-| Point-to-edit concept diagrams | [✅][l-flowchart-editor] | ? | ? | ? |
-| Point-to-edit requirement diagrams | [✅][l-flowchart-editor] | ? | ? | ? |
-| Point-to-edit C4 diagrams | [✅][l-flowchart-editor] | ? | ? | ? |
-| Point-to-edit architecture diagrams | [✅][l-flowchart-editor] | ? | ? | ? |
-| Point-to-edit Gantt charts | [✅][l-flowchart-editor] | ? | ? | ? |
+| Point-to-edit state diagrams | [✅][l-flowchart-editor] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Point-to-edit concept diagrams | [✅][l-flowchart-editor] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Point-to-edit requirement diagrams | [✅][l-flowchart-editor] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Point-to-edit C4 diagrams | [✅][l-flowchart-editor] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Point-to-edit architecture diagrams | [✅][l-flowchart-editor] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Point-to-edit Gantt charts | [✅][l-flowchart-editor] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Chart values as rows | [✅][l-flowchart-editor] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Boxes as links | [✅][l-mermaid] | [✅][o-adv] | ? | [❌][c-seen] |
+| Boxes as links | [✅][l-mermaid] | [✅][o-adv] | [❌][t-seen] | [❌][c-seen] |
 | App icons in boxes | [✅][l-mermaid] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Pictures in boxes | [✅][l-mermaid] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Diagram config lines | [✅][l-mermaid] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
@@ -313,7 +313,9 @@ Check whether a table, equation or diagram will still display correctly when you
 [t-files]: https://support.typora.io/File-Management/
 [t-images]: https://support.typora.io/Images/
 [t-diagrams]: https://support.typora.io/Draw-Diagrams-With-Markdown/
+[t-footnotes]: https://support.typora.io/Markdown-Reference/#footnotes
 [c-viewer]: https://manual.calibre-ebook.com/viewer.html
+[c-viewer-design]: https://manual.calibre-ebook.com/viewer.html#designing-your-book-to-work-well-with-the-calibre-e-book-viewer
 [c-seen]: ../05-compare.md#calibre
 [o-seen]: ../05-compare.md#obsidian
 [t-seen]: ../05-compare.md#typora

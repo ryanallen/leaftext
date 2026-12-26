@@ -328,7 +328,7 @@ Your system's accessibility setting for cutting animation, which Leaftext follow
 
 ## Relational table
 
-An ordinary Markdown table with a temporary RDB view over it: cards, a board, a list, sorting, filtering and relations to rows in another table. The table stays as plain Markdown, and only an optional description comment is written. See [Relational tables](01-features/08-relational-tables.md).
+An ordinary Markdown table with a temporary RDB view over it: cards, sorting, filtering and relations to rows in another table. The table stays as plain Markdown, and only an optional description comment is written. See [Relational tables](01-features/08-relational-tables.md).
 
 ## Save
 

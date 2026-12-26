@@ -15,7 +15,7 @@ A [relational table](../GLOSSARY.md#relational-table) uses ordinary [GitHub Flav
 
 ## Open a relational table
 
-Point at a [table](../01-features/01-rendering.md#tables) with a header row and at least two body rows. A quiet bar appears above it with **Table**, **Cards**, **Board**, **Sort**, **Filter** and **Describe**, centered over the table, and the copy and whole-window buttons at the same bar's right end. The layout on screen is marked.
+Point at a [table](../01-features/01-rendering.md#tables) with a header row and at least two body rows. A quiet bar appears above it with **Table**, **Cards**, **Sort**, **Filter** and **Describe**, centered over the table, and the copy and whole-window buttons at the same bar's right end. The layout on screen is marked.
 
 A smaller table stays an ordinary table, with only those two buttons in the bar.
 
@@ -27,59 +27,11 @@ The view works from the values already in the table. Leaftext recognizes numbers
 
 **Table** is the Markdown table as written. **Cards** shows one card per record, as many side by side as the page holds.
 
-**Board** lays the records out as a kanban board, with a lane per value of a short-list column such as a status or stage. The lanes stand side by side across the window. Each is headed by a small ring in its cards' color, filled more the further along it stands. Each card shows its title, one quiet line of what it is, its sentence, and its other fields as small chips.
-
-Lanes keep their width and the board scrolls sideways, fading the edge with more lanes past it; a card held near that edge rolls the board toward them. The field button beside a view says which columns it is using for as long as the document stays open.
+A card is led by its title. That is the first column where it reads as a name, or the first column of words where it holds an address or a rank. **Card fields**, beside **Cards**, picks the title and the picture for as long as the document stays open.
 
 ![The same records as a grid of cards two across, each led by its title with its id, author, status, pages, read and due listed under it, and Cards marked in the bar with a Card fields button beside it](../../imgs/relational-cards-v4.png)
 
-![The same records as a board: finished, reading and reference lanes side by side with their counts, each card the book's title over its other fields as small chips, the third lane fading where the column ends, and Board raised in the layout control](../../imgs/relational-board-3.png)
-
-### Working a board
-
-On an unlocked page a board is edited where it stands, and every change is an ordinary edit that waits for Save and comes back with one Undo:
-
-- **Drag a card** to another lane to change its value, or above another card to move its row in the table.
-- **From the keyboard**, with a card focused, `Alt` with Left or Right moves it to the next lane. `Alt` with Up or Down moves it past the card above or below. On a Mac, use Option.
-- **The plus** at the top of a lane adds a card there: type its title and press Enter.
-- **Press a card** to edit every field of it in place, or remove it.
-- **Add a lane** from the last lane on the board. **Press a lane's name** to rename it, which renames every card in it, or **drag a lane by its head** to move it among the others. An empty lane you added can be removed from its foot.
-
-### What a card says
-
-- **Its title**, from the column that names the record. A table led by a column of whole numbers is ranked rather than keyed, so the title is the first column of words after it. A link in the title cell opens what it points at, even on a locked page.
-- **One quiet line**: a bug's red badge, then the rank as `#4`, then the record's short repeating choice, such as a track — `BUG #4 · Progress`.
-- **What it waits on**: a `Blocked by` column's words, on a line of their own in the warning color.
-- **Its sentence**: the first column most of whose cells are three words or more and that is not a short repeating choice, two lines at most.
-- **Its other fields** as chips. A dash says nothing and draws none, and a cell drawn as a badge stays that badge.
-
-### A board that stays a board
-
-A note can say its tables open as a board. Put the column to group by in the frontmatter, and the lanes in the order you want them:
-
-```yaml
----
-board: Status
-board-columns: [Backlog, Doing, Review, Done]
----
-```
-
-Every table in the note with a `Status` column opens as a board grouped by it, every time. That holds from the first card, and before it: a heading row with no rows under it opens as the kept lanes, empty, ready for a card. `board-columns` orders the lanes and keeps a lane with no cards in it.
-
-Adding a lane on a board writes both fields for you. Switching a kept board to Table or Cards from the bar lasts until the note is opened again.
-
-A board whose stages are written somewhere else says so with `board-moves`, a sentence:
-
-```yaml
----
-board: Stage
-board-moves: "Stages move when the ticket does: /design, /dev, /test and /done write it."
----
-```
-
-That board offers no plus, new lane, rename or removal. A card dragged or moved from the keyboard goes back where it stood, while the note's sentence shows.
-
-A view you set stays set while the document is open, including when the file changes underneath. Editing a cell, dragging a card between columns, or another program writing the file all redraw the page. The layout, sort, filters and chosen fields come back with it, and a changed record is drawn as it now reads.
+A view you set stays set while the document is open, including when the file changes underneath. Editing a cell or another program writing the file redraws the page. The layout, sort, filters and chosen fields come back with it, and a changed record is drawn as it now reads.
 
 Adding or deleting a table above the one you are on is the exception. The view belongs to a table's place in the document, and your table is no longer at that place, so it returns as an ordinary table.
 
@@ -119,7 +71,7 @@ You do not have to set up a relational table. If Leaftext guesses a column wrong
 
 ## Editing a relational table
 
-Open the [reading-view padlock](../01-features/07-editing.md#the-padlock) to edit. A date, a value from a short list or a relation can open a picker instead of a caret. Dragging a board card to another column changes that row's grouping cell. Each action writes only the cell that changed and is one Undo step.
+Open the [reading-view padlock](../01-features/07-editing.md#the-padlock) to edit. A date, a value from a short list or a relation can open a picker instead of a caret. Each action writes only the cell that changed and is one Undo step.
 
 ### Point at a row without typing its address
 
@@ -137,7 +89,7 @@ An address typed or pasted into the box is written as it always was.
 
 ## On a published site and in an embed
 
-The same bar works on a Leaftext site published to the web, and on a document embedded in another product. **Table**, **Cards**, **Board**, **Sort**, **Filter** and **Describe** all work as in the desktop app.
+The same bar works on a Leaftext site published to the web, and on a document embedded in another product. **Table**, **Cards**, **Sort**, **Filter** and **Describe** all work as in the desktop app.
 
 A published site resolves relations only among the pages it serves. A link to a row on another page of the site becomes a relation. A link to a page the site does not publish reads as a red relation, since that page is not there.
 

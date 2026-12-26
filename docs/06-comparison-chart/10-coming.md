@@ -12,10 +12,10 @@ These entries describe plans. For features you can use today, see [the compariso
 | --- | --- | --- | --- | --- |
 | Declared book covers | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [✅][c-gui] |
 | Every picture-book picture | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
-| Deck speaker notes | [❌][l-roadmap] | ? | [❌][t-seen] | [❌][c-seen] |
+| Deck speaker notes | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Slide pictures and charts | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Deck export per slide | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Custom heading anchors | [❌][l-roadmap] | ? | ? | [❌][c-seen] |
+| Custom heading anchors | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Glossary word forms | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Frontmatter top sheet | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | HTML in browser | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -35,8 +35,8 @@ These entries describe plans. For features you can use today, see [the compariso
 
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
-| Richer library pane | [❌][l-roadmap] | ? | ? | ? |
-| Drag files around | [❌][l-roadmap] | [✅][o-dnd] | [✅][t-files] | ? |
+| Richer library pane | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [✅][c-gui-grid] |
+| Drag files around | [❌][l-roadmap] | [✅][o-dnd] | [✅][t-files] | [✅][c-gui-device] |
 | Clickable tags | [❌][l-roadmap] | [✅][o-tags] | [❌][t-seen] | [✅][c-seen] |
 | Clientless cloud services | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Cloud documents opened | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -55,7 +55,7 @@ These entries describe plans. For features you can use today, see [the compariso
 
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
-| Serve local site | [❌][l-roadmap] | ? | ? | [✅][c-server] |
+| Serve local site | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [✅][c-server] |
 | Theme editor | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Every view in browser | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [✅][c-server] |
 | Web relational tables | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -111,19 +111,19 @@ These entries describe plans. For features you can use today, see [the compariso
 | Mirrored remote vaults | [❌][l-roadmap] | [✅][o-sync] | [❌][t-seen] | [❌][c-seen] |
 | Browser sign-in tokens | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Mirror folder kinds | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Mirror removed with vault | [❌][l-roadmap] | ? | ? | [❌][c-seen] |
+| Mirror removed with vault | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Loopback browser sign-in | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Tokens in system store | [❌][l-roadmap] | ? | ? | [❌][c-seen] |
+| Tokens in system store | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Account shown in panel | [❌][l-roadmap] | [✅][o-sync] | [❌][t-seen] | [❌][c-seen] |
-| Readable after sign-out | [❌][l-roadmap] | ? | ? | [❌][c-seen] |
+| Readable after sign-out | [❌][l-roadmap] | [✅][o-sync-faq] | [❌][t-seen] | [❌][c-seen] |
 | Upstream renames followed | [❌][l-roadmap] | [✅][o-sync] | [❌][t-seen] | [❌][c-seen] |
-| Backs off refusals | [❌][l-roadmap] | ? | ? | [❌][c-seen] |
-| Offline as a line | [❌][l-roadmap] | ? | ? | [❌][c-seen] |
+| Backs off refusals | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Offline as a line | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Opening never waits | [❌][l-roadmap] | [✅][o-sync] | [❌][t-seen] | [❌][c-seen] |
 | Local first, then push | [❌][l-roadmap] | [✅][o-sync] | [❌][t-seen] | [❌][c-seen] |
-| Refused pushes kept | [❌][l-roadmap] | ? | ? | [❌][c-seen] |
-| Sign-in pages confirm | [❌][l-roadmap] | ? | ? | [❌][c-seen] |
-| Lost races keep yours | [❌][l-roadmap] | ? | ? | [❌][c-seen] |
+| Refused pushes kept | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Sign-in pages confirm | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Lost races keep yours | [❌][l-roadmap] | [✅][o-sync-conflicts] | [❌][t-seen] | [❌][c-seen] |
 
 ## Embedding in other products
 
@@ -136,7 +136,7 @@ These entries describe plans. For features you can use today, see [the compariso
 | Shared buffer and undo | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Opens raw bytes | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Static export module | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Local site preview | [❌][l-roadmap] | ? | ? | ? |
+| Local site preview | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Sample embed page | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Source editor embedded | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Module size ceilings | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -144,15 +144,15 @@ These entries describe plans. For features you can use today, see [the compariso
 | Embedding API commands | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | React provider and hook | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Embedded shared undo | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Only used pictures copied | [❌][l-roadmap] | ? | ? | ? |
+| Only used pictures copied | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Held for later
 
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
-| Chromebook install | [❌][l-roadmap] | ? | ? | ? |
+| Chromebook install | [❌][l-roadmap] | [✅][o-install] | [✅][t-linux] | [❌][c-seen] |
 | Reader inside Scholar | [❌][l-roadmap] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Signed installers | [❌][l-roadmap] | ? | ? | ? |
+| Signed installers | [❌][l-roadmap] | [❌][o-seen] | [✅][t-signed] | [❌][c-seen] |
 
 [l-roadmap]: ../05-compare.md#on-our-roadmap
 [l-mcp]: ../05-compare.md#outside-tools-through-mcp
@@ -166,13 +166,20 @@ These entries describe plans. For features you can use today, see [the compariso
 [t-md-export]: https://support.typora.io/Markdown-Export/
 [t-images]: https://support.typora.io/Images/
 [t-files]: https://support.typora.io/File-Management/
+[t-linux]: https://support.typora.io/Typora-on-Linux/#chromeos--chrome-book
+[t-signed]: https://support.typora.io/What's-New-1.1/#security
 [c-gui]: https://manual.calibre-ebook.com/gui.html
+[c-gui-device]: https://manual.calibre-ebook.com/gui.html#device
+[c-gui-grid]: https://manual.calibre-ebook.com/gui.html#cover-grid
 [c-viewer]: https://manual.calibre-ebook.com/viewer.html
 [c-faq]: https://manual.calibre-ebook.com/faq.html
 [c-seen]: ../05-compare.md#calibre
 [c-server]: https://manual.calibre-ebook.com/server.html
 [o-cli]: https://obsidian.md/help/cli
+[o-install]: https://obsidian.md/help/install
 [o-publish]: https://obsidian.md/help/publish
 [o-seen]: ../05-compare.md#obsidian
 [o-sync]: https://obsidian.md/help/sync
+[o-sync-conflicts]: https://obsidian.md/help/sync/troubleshoot
+[o-sync-faq]: https://obsidian.md/help/sync/faq
 [t-seen]: ../05-compare.md#typora

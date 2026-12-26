@@ -22,7 +22,7 @@ Start with [installation](02-installation.md#install) or [open your first file](
 | Find a passage or reopen a tab | [Move around](01-features/02-navigation.md) | [Navigation](09-details/navigation.md) |
 | Search a folder of notes | [Add a vault](01-features/03-library.md) | [Library](09-details/library.md) |
 | Jump to a page or slide | [Use the minimap](01-features/04-minimap.md) | [Minimap](09-details/minimap.md) |
-| Turn rows into a board | [Organize records](01-features/08-relational-tables.md) | [Tables](09-details/relational-tables.md) |
+| Turn rows into cards | [Organize records](01-features/08-relational-tables.md) | [Tables](09-details/relational-tables.md) |
 | Change colors or type | [Pick a theme](01-features/06-themes.md) | [Themes](09-details/themes.md) |
 | Set up reading and voice options | [Preferences](01-features/05-settings.md) | [Settings](09-details/settings.md) |
 | Track reading progress | [Visit your Grove](01-features/09-progress.md) | [Progress](09-details/progress.md) |

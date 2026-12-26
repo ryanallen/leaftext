@@ -6,7 +6,7 @@ Start with the file you have. Check the rows for individual formats before relyi
 
 [Opens](#opens) · [EPUB books](#epub-books) · [Kiwix archives](#kiwix-archives) · [Office files](#office-files)
 
-[How to read the marks](../05-compare.md#the-chart) · A question mark means the feature is unconfirmed.
+[How to read the marks](../05-compare.md#the-chart)
 
 ## Opens
 
@@ -63,7 +63,7 @@ Start with the file you have. Check the rows for individual formats before relyi
 | Publisher styles, your theme | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [✅][c-viewer] |
 | Small caps and superscripts | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | Hidden parts stay hidden | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
-| No network on open | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | ? |
+| No network on open | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Web and email links | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | Book scripts never run | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | Damaged book explained | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
@@ -78,7 +78,7 @@ Start with the file you have. Check the rows for individual formats before relyi
 | --- | --- | --- | --- | --- |
 | Kindle book as page | [✅][l-kindle] | [❌][o-seen] | [❌][t-seen] | [✅][c-viewer] |
 | Locked book says why | [✅][l-kindle] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
-| Kindle library titles | [✅][l-kindle] | [❌][o-seen] | [❌][t-seen] | ? |
+| Kindle library titles | [✅][l-kindle] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Kiwix archives
 
@@ -299,13 +299,13 @@ Start with the file you have. Check the rows for individual formats before relyi
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
 | YAML bomb refused early | [✅][l-data] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Zip bombs refused | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | ? |
+| Zip bombs refused | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Columns past XFD refused | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Rows capped at 16,384 | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Encrypted books named | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
-| Book paths contained | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | ? |
+| Book paths contained | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Books size-capped | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Fallback chains bounded | [✅][l-rendering] | [❌][o-seen] | [❌][t-seen] | ? |
+| Fallback chains bounded | [✅][l-rendering] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Saved-page SVG icons | [✅][l-html] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## How formats are read

@@ -6,7 +6,7 @@ Check how each app searches files, follows links and keeps folders up to date.
 
 [Vaults](#vaults) · [Search](#search) · [Graph](#graph) · [GitHub sync](#github-sync)
 
-[How to read the marks](../05-compare.md#the-chart) · A question mark means the feature is unconfirmed.
+[How to read the marks](../05-compare.md#the-chart)
 
 ## Vaults
 
@@ -16,32 +16,32 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Switcher opens on hover | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Machine, box, cloud marks | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Switcher lights as one | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Vaults sorted alphabetically | [✅][l-vaults] | ? | [❌][t-seen] | [❌][c-seen] |
-| Name goes to top | [✅][l-vaults] | ? | [❌][t-seen] | [❌][c-seen] |
+| Vaults sorted alphabetically | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Name goes to top | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Whole-machine library mode | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | New vault from picker | [✅][l-vaults] | [✅][o-vaults] | [✅][t-files] | [❌][c-seen] |
 | Clone repository as vault | [✅][l-clone] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Free books online | [✅][l-books-online] | [❌][o-seen] | [❌][t-seen] | [✅][c-get-books] |
-| Internet Archive text search | [✅][l-books-online] | ? | ? | ? |
-| Public EPUB access check | [✅][l-books-online] | ? | ? | ? |
-| Open Library free-work search | [✅][l-books-online] | ? | ? | ? |
-| Books by popularity | [✅][l-books-online] | [❌][o-seen] | [❌][t-seen] | ? |
+| Internet Archive text search | [✅][l-books-online] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Public EPUB access check | [✅][l-books-online] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Open Library free-work search | [✅][l-books-online] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Books by popularity | [✅][l-books-online] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Rename, repoint, remove vaults | [✅][l-vaults] | [✅][o-vaults] | [❌][t-seen] | [❌][c-seen] |
 | Nothing written into folder | [✅][l-vaults] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Vault registry database | [✅][l-vaults] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Innermost nested vault wins | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Folder, clone, remote kinds | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Signed-in name, stored token | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Named views removed | [✅][l-vaults] | ? | ? | [❌][c-seen] |
+| Named views removed | [✅][l-vaults] | [✅][o-workspaces] | [❌][t-seen] | [❌][c-seen] |
 | Obsidian types found | [✅][l-frontmatter] | [✅][o-props] | [❌][t-seen] | [❌][c-seen] |
 | Per-note type pins | [✅][l-frontmatter] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Quotes kept on write | [✅][l-frontmatter] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | CRLF line ends kept | [✅][l-frontmatter] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | List forms kept | [✅][l-frontmatter] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Up to 32 aliases | [✅][l-names] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Drive-top system folders | [✅][l-skipped] | ? | ? | [❌][c-seen] |
-| Symlink loops refused | [✅][l-skipped] | [✅][o-symlinks] | ? | [❌][c-seen] |
-| Long Windows paths | [✅][l-vaults] | ? | ? | ? |
+| Drive-top system folders | [✅][l-skipped] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Symlink loops refused | [✅][l-skipped] | [✅][o-symlinks] | [❌][t-seen] | [❌][c-seen] |
+| Long Windows paths | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Hover-open vault list | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Vault word is switcher | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Opens hover, pins press | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -60,7 +60,7 @@ Check how each app searches files, follows links and keeps folders up to date.
 | No account held | [✅][l-cloud] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Moved cloud folders found | [✅][l-cloud] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Google Drive app fetched | [✅][l-cloud] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Restore removed Drive account | [✅][l-cloud] | ? | ? | ? |
+| Restore removed Drive account | [✅][l-cloud] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Late installs found | [✅][l-cloud] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Cloud mark on vaults | [✅][l-cloud] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Client records read | [✅][l-cloud] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -70,10 +70,10 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
 | One folder at once | [✅][l-tree] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Instant folder open | [✅][l-tree] | ? | ? | [❌][c-seen] |
+| Instant folder open | [✅][l-tree] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Back row steps out | [✅][l-tree] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Breadcrumb path | [✅][l-tree] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Breadcrumb refits | [✅][l-tree] | ? | [❌][t-seen] | [❌][c-seen] |
+| Breadcrumb refits | [✅][l-tree] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Hidden crumbs menu | [✅][l-tree] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Folders first, alphabetical | [✅][l-tree] | [✅][o-explorer] | [✅][t-files] | [❌][c-seen] |
 | Dot folders listed | [✅][l-tree] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
@@ -82,23 +82,23 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Pane follows file | [✅][l-tree] | [✅][o-explorer] | [✅][t-seen] | [❌][c-seen] |
 | Switches to file's vault | [✅][l-tree] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Folder remembered | [✅][l-tree] | [✅][o-seen] | [✅][t-files] | [❌][c-seen] |
-| Gone folder falls back | [✅][l-tree] | ? | ? | [❌][c-seen] |
+| Gone folder falls back | [✅][l-tree] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | One folder per click | [✅][l-tree] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | One-frame folder lists | [✅][l-tree] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Headings replace files | [✅][l-pane-outline] | [❌][o-seen] | [✅][t-outline] | [❌][c-seen] |
 | Folder-named back row | [✅][l-pane-outline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Folder brings files back | [✅][l-pane-outline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Pane stays put | [✅][l-pane-outline] | ? | ? | [❌][c-seen] |
-| Title alone, no outline | [✅][l-pane-outline] | ? | ? | [❌][c-seen] |
+| Pane stays put | [✅][l-pane-outline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Title alone, no outline | [✅][l-pane-outline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Every readable format listed | [✅][l-file-types] | [✅][o-explorer] | [✅][t-seen] | [❌][c-seen] |
 | Cursor rule files | [✅][l-file-types] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Extensionless text listed | [✅][l-file-types] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Nothing in .git read | [✅][l-file-types] | [✅][o-seen] | ? | [❌][c-seen] |
+| Nothing in .git read | [✅][l-file-types] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Empty-folder counts | [✅][l-file-types] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Data files, no links | [✅][l-file-types] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Every folder openable | [✅][l-skipped] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Drive-top folders skipped | [✅][l-skipped] | ? | ? | [❌][c-seen] |
-| Broken shortcuts omitted | [✅][l-skipped] | ? | ? | [❌][c-seen] |
+| Drive-top folders skipped | [✅][l-skipped] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Broken shortcuts omitted | [✅][l-skipped] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Build folders unsearched | [✅][l-skipped] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Skipped folders named | [✅][l-skipped] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Open document still reloads | [✅][l-skipped] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -113,27 +113,27 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Cut a file | [✅][l-file-actions] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Copy a file | [✅][l-file-actions] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Copy file path | [✅][l-file-actions] | [✅][o-seen] | [✅][t-files] | [❌][c-seen] |
-| Copy folder path | [✅][l-folders] | ? | ? | [❌][c-seen] |
+| Copy folder path | [✅][l-folders] | [✅][o-explorer] | [❌][t-seen] | [❌][c-seen] |
 | Rename in place | [✅][l-file-actions] | [✅][o-explorer] | [✅][t-files] | [❌][c-seen] |
-| Case-only renames | [✅][l-file-actions] | [✅][o-seen] | ? | [❌][c-seen] |
+| Case-only renames | [✅][l-file-actions] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Reveal in file manager | [✅][l-file-actions] | [✅][o-seen] | [✅][t-files] | [✅][c-seen] |
 | File properties | [✅][l-file-actions] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Delete to trash | [✅][l-file-actions] | [✅][o-notes] | [✅][t-files] | [❌][c-seen] |
 | Page right-click actions | [✅][l-file-actions] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Copy highlighted words | [✅][l-file-actions] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Failures said | [✅][l-file-actions] | ? | ? | [❌][c-seen] |
+| Failures said | [✅][l-file-actions] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Open picture big | [✅][l-picture-actions] | [❌][o-seen] | [❌][t-seen] | [✅][c-viewer] |
 | Copy picture pixels | [✅][l-picture-actions] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
-| Copy picture path | [✅][l-picture-actions] | [❌][o-seen] | ? | [❌][c-seen] |
+| Copy picture path | [✅][l-picture-actions] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Reveal picture file | [✅][l-picture-actions] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Picture properties | [✅][l-picture-actions] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Remove, file kept | [✅][l-picture-actions] | ? | ? | [❌][c-seen] |
-| Picture removal undo | [✅][l-picture-actions] | ? | [✅][t-seen] | [❌][c-seen] |
+| Remove, file kept | [✅][l-picture-actions] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Picture removal undo | [✅][l-picture-actions] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Asks, naming file | [✅][l-delete] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Safe answer focused | [✅][l-delete] | ? | ? | [❌][c-seen] |
+| Safe answer focused | [✅][l-delete] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Undo in message | [✅][l-delete] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Ctrl+Z undeletes | [✅][l-delete] | [❌][o-seen] | [✅][t-files] | [❌][c-seen] |
-| Never overwrites newer | [✅][l-delete] | ? | ? | [❌][c-seen] |
+| Never overwrites newer | [✅][l-delete] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Failed undo explained | [✅][l-delete] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Open a folder | [✅][l-folders] | [✅][o-explorer] | [✅][t-files] | [❌][c-seen] |
 | Favorite a folder | [✅][l-folders] | [✅][o-bookmarks] | [✅][t-files] | [❌][c-seen] |
@@ -150,10 +150,10 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Reveal with file selected | [✅][l-file-actions] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Copy for file manager | [✅][l-cut-copy] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Busy clipboard reported | [✅][l-cut-copy] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Bad names refused | [✅][l-file-actions] | [✅][o-seen] | ? | [❌][c-seen] |
-| Bare names become Markdown | [✅][l-file-actions] | [✅][o-seen] | ? | [❌][c-seen] |
-| Unreadable extensions refused | [✅][l-file-actions] | ? | ? | [❌][c-seen] |
-| Unopenable files listed | [✅][l-file-types] | ? | ? | [❌][c-seen] |
+| Bad names refused | [✅][l-file-actions] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Bare names become Markdown | [✅][l-file-actions] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Unreadable extensions refused | [✅][l-file-actions] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Unopenable files listed | [✅][l-file-types] | [✅][o-settings] | [❌][t-files] | [❌][c-seen] |
 | Paste never overwrites | [✅][l-cut-copy] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Deleted files restorable | [✅][l-delete] | [✅][o-notes] | [✅][t-seen] | [❌][c-seen] |
 | Get Info brought forward | [✅][l-file-actions] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -161,11 +161,11 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Typed ending decides | [✅][l-export] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | One PDF sheet | [✅][l-export] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Whole-page photographs | [✅][l-export] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| WebP and JPEG quality | [✅][l-export] | [❌][o-seen] | ? | [❌][c-seen] |
+| WebP and JPEG quality | [✅][l-export] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Numbered shared assets | [✅][l-export] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Header-read picture sizes | [✅][l-images] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Open window, every file | [✅][l-open] | ? | ? | ? |
-| New from rename box | [✅][l-folders] | ? | ? | [❌][c-seen] |
+| Open window, every file | [✅][l-open] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| New from rename box | [✅][l-folders] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Search
 
@@ -173,49 +173,49 @@ Check how each app searches files, follows links and keeps folders up to date.
 | --- | --- | --- | --- | --- |
 | Whole-vault search | [✅][l-search] | [✅][o-search] | [✅][t-search] | [✅][c-gui] |
 | Results under bar | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Name matches first | [✅][l-search] | [❌][o-seen] | ? | ? |
+| Name matches first | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Aliases count | [✅][l-search] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Folder names count | [✅][l-search] | [✅][o-seen] | ? | [❌][c-seen] |
+| Folder names count | [✅][l-search] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Density-ranked content | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Headings outrank paragraphs | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Every term required | [✅][l-search] | [✅][o-search] | ? | [✅][c-seen] |
+| Every term required | [✅][l-search] | [✅][o-search] | [❌][t-seen] | [✅][c-seen] |
 | Filters in box | [✅][l-search] | [✅][o-search] | [❌][t-seen] | [✅][c-gui] |
-| Three rows per file | [✅][l-search] | [❌][o-seen] | ? | ? |
+| Three rows per file | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Best 50 files | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Skipped folders named | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Results stream in | [✅][l-search] | [✅][o-seen] | [✅][t-seen] | ? |
+| Results stream in | [✅][l-search] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Placeholder rows | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Lands on line | [✅][l-search] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
-| Repeat searches instant | [✅][l-search] | ? | ? | ? |
-| Narrowing reads less | [✅][l-search] | ? | ? | ? |
-| Reads on arrival | [✅][l-search] | ? | ? | ? |
-| Stale reads stopped | [✅][l-search] | ? | ? | ? |
+| Repeat searches instant | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Narrowing reads less | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Reads on arrival | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Stale reads stopped | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | One vault read | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Rows keep place | [✅][l-search] | ? | ? | ? |
-| No disk index | [✅][l-search] | [❌][o-seen] | ? | [❌][c-seen] |
+| Rows keep place | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| No disk index | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | No lowercased copy | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Twenty appearances counted | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Missing term stops early | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Fifty snippets built | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Long-lived search thread | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Four name tiers | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Filter parser never fails | [✅][l-filters] | [✅][o-seen] | ? | ? |
-| Nested brackets limited | [✅][l-filters] | ? | ? | ? |
-| Any-language case folding | [✅][l-search] | ? | ? | ? |
+| Filter parser never fails | [✅][l-filters] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Nested brackets limited | [✅][l-filters] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Any-language case folding | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Rarest-letter skip | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Snippets mark matches | [✅][l-search] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Five scored fields | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Capped density scoring | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Web links on map | [✅][l-graph] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Web page link map | [✅][l-graph] | ? | ? | ? |
+| Web page link map | [✅][l-graph] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | CACHEDIR.TAG respected | [✅][l-skipped] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Searchable before listing | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Smallest read first | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Densest-first graph | [✅][l-graph] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Graph reused | [✅][l-graph] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Rows kept, dropped removed | [✅][l-search] | ? | ? | ? |
+| Rows kept, dropped removed | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Clear-search cross | [✅][l-search] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
-| Scope menu | [✅][l-search] | [❌][o-seen] | ? | ? |
+| Scope menu | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Searching line ring | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Rows never rebuilt | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
@@ -236,10 +236,10 @@ Check how each app searches files, follows links and keeps folders up to date.
 | OR and AND | [✅][l-filters] | [✅][o-search] | [❌][t-seen] | [✅][c-gui] |
 | Grouping brackets | [✅][l-filters] | [✅][o-search] | [❌][t-seen] | [✅][c-seen] |
 | Relative date words | [✅][l-filters] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
-| Half-typed never errors | [✅][l-filters] | [✅][o-seen] | ? | ? |
+| Half-typed never errors | [✅][l-filters] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Paths stay text | [✅][l-filters] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Filter read back | [✅][l-filters] | [✅][o-search] | [❌][t-seen] | [❌][c-seen] |
-| Unset fields named | [✅][l-filters] | [❌][o-seen] | [❌][t-seen] | ? |
+| Unset fields named | [✅][l-filters] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Field completion | [✅][l-filters] | [✅][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | Live completion | [✅][l-filters] | [✅][o-seen] | [❌][t-seen] | [✅][c-seen] |
 
@@ -281,7 +281,7 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Three alias forms | [✅][l-names] | [✅][o-aliases] | [❌][t-seen] | [❌][c-seen] |
 | Quoted aliases keep commas | [✅][l-names] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Aliases everywhere | [✅][l-names] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| File names win | [✅][l-names] | ? | [❌][t-seen] | [❌][c-seen] |
+| File names win | [✅][l-names] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Conflicts named | [✅][l-names] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Map keeps file name | [✅][l-names] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Thirty-two per note | [✅][l-names] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -293,25 +293,25 @@ Check how each app searches files, follows links and keeps folders up to date.
 | --- | --- | --- | --- | --- |
 | **Map of links** | [✅][l-graph] | [✅][o-graph] | [❌][t-seen] | [❌][c-seen] |
 | Web addresses as nodes | [✅][l-graph] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Five link kinds mapped | [✅][l-graph] | ? | [❌][t-seen] | [❌][c-seen] |
+| Five link kinds mapped | [✅][l-graph] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | View beside reading | [✅][l-graph] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | No vault needed | [✅][l-graph] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Vault or neighborhood | [✅][l-graph] | [✅][o-graph] | [❌][t-seen] | [❌][c-seen] |
 | Reads only pointed | [✅][l-graph] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Opens framed | [✅][l-graph] | ? | [❌][t-seen] | [❌][c-seen] |
-| Keeps your view | [✅][l-graph] | ? | [❌][t-seen] | [❌][c-seen] |
-| Follows leaving nodes | [✅][l-graph] | ? | [❌][t-seen] | [❌][c-seen] |
+| Opens framed | [✅][l-graph] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Keeps your view | [✅][l-graph] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Follows leaving nodes | [✅][l-graph] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Open document highlighted | [✅][l-graph] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Decluttered names | [✅][l-graph] | ? | [❌][t-seen] | [❌][c-seen] |
+| Decluttered names | [✅][l-graph] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Direction arrows | [✅][l-graph] | [✅][o-graph] | [❌][t-seen] | [❌][c-seen] |
-| Two-way single line | [✅][l-graph] | ? | [❌][t-seen] | [❌][c-seen] |
-| Click keeps map | [✅][l-graph] | ? | [❌][t-seen] | [❌][c-seen] |
+| Two-way single line | [✅][l-graph] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Click keeps map | [✅][l-graph] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Hover lights neighbors | [✅][l-graph] | [✅][o-graph] | [❌][t-seen] | [❌][c-seen] |
 | Drag, pan, zoom | [✅][l-graph] | [✅][o-graph] | [❌][t-seen] | [❌][c-seen] |
-| Pane opens keep map | [✅][l-graph] | ? | [❌][t-seen] | [❌][c-seen] |
+| Pane opens keep map | [✅][l-graph] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Edits redraw in place | [✅][l-graph] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Instant return | [✅][l-graph] | ? | [❌][t-seen] | [❌][c-seen] |
-| Leaving returns you | [✅][l-graph] | ? | [❌][t-seen] | [❌][c-seen] |
+| Instant return | [✅][l-graph] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Leaving returns you | [✅][l-graph] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Focus to Everything | [✅][l-graph] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Unread documents mapped | [✅][l-graph] | [✅][o-graph] | [❌][t-seen] | [❌][c-seen] |
 | Domain-labeled rings | [✅][l-graph] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -372,19 +372,19 @@ Check how each app searches files, follows links and keeps folders up to date.
 | --- | --- | --- | --- | --- |
 | Vault watched deep | [✅][l-live] | [✅][o-seen] | [✅][t-files] | [❌][c-seen] |
 | New files appear | [✅][l-live] | [✅][o-seen] | [✅][t-files] | [✅][c-seen] |
-| Rows never swap | [✅][l-live] | ? | ? | ? |
-| Git folders ignored | [✅][l-live] | [✅][o-seen] | ? | [❌][c-seen] |
+| Rows never swap | [✅][l-live] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Git folders ignored | [✅][l-live] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Own actions refresh | [✅][l-live] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Per-file patches | [✅][l-live] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Ticks findable | [✅][l-live] | ? | ? | [❌][c-seen] |
+| Ticks findable | [✅][l-live] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Branch switch batched | [✅][l-live] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Changes held while reading | [✅][l-live] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Focus rereads count | [✅][l-live] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | FSEvents and ReadDirectoryChanges | [✅][l-live] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Browsed folders shallow | [✅][l-live] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Bursts become one | [✅][l-live] | ? | ? | ? |
-| Lost changes reread | [✅][l-live] | ? | ? | ? |
-| Attribute changes ignored | [✅][l-live] | ? | ? | ? |
+| Bursts become one | [✅][l-live] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Lost changes reread | [✅][l-live] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Attribute changes ignored | [✅][l-live] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Launchers and pane
 
@@ -396,14 +396,14 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Screenshot pasted into console | [✅][l-console] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Finished console marked | [✅][l-console-done] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Agents in one list | [✅][l-console-agents] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Agent account names | [✅][l-agent-status] | ? | ? | ? |
-| Agent context status | [✅][l-agent-status] | ? | ? | ? |
-| Agent model picker | [✅][l-agent-status] | ? | ? | ? |
-| Compact agent conversation | [✅][l-agent-status] | ? | ? | ? |
-| Restart agent conversation | [✅][l-agent-status] | ? | ? | ? |
-| Agent limits and resets | [✅][l-agent-status] | ? | ? | ? |
-| Agent reasoning effort picker | [✅][l-agent-status] | ? | ? | ? |
-| Pickers name the selection | [✅][l-agent-status] | ? | ? | ? |
+| Agent account names | [✅][l-agent-status] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Agent context status | [✅][l-agent-status] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Agent model picker | [✅][l-agent-status] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Compact agent conversation | [✅][l-agent-status] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Restart agent conversation | [✅][l-agent-status] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Agent limits and resets | [✅][l-agent-status] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Agent reasoning effort picker | [✅][l-agent-status] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Pickers name the selection | [✅][l-agent-status] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Side question mid-task | [✅][l-agent-chat] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Agents name their consoles | [✅][l-agent-name] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Console links open | [✅][l-console] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -426,7 +426,7 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Calendar launcher | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Empty launchers hidden | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Lists over document | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Theme icon set | [✅][l-launchers] | ? | ? | [❌][c-seen] |
+| Theme icon set | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Chevron when narrow | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Grove row | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Launcher registry | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -437,10 +437,10 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Moves as one | [✅][l-layout] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Drag the divider | [✅][l-layout] | [✅][o-tabs] | [✅][t-seen] | [❌][c-seen] |
 | Width remembered exactly | [✅][l-layout] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Drag shut small | [✅][l-layout] | ? | ? | [❌][c-seen] |
+| Drag shut small | [✅][l-layout] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Reader stays 360 px | [✅][l-layout] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Narrow full-width sheet | [✅][l-narrow] | ? | ? | [❌][c-seen] |
-| Sheet closes on pick | [✅][l-narrow] | ? | ? | [❌][c-seen] |
+| Narrow full-width sheet | [✅][l-narrow] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Sheet closes on pick | [✅][l-narrow] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Active vault remembered | [✅][l-layout] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | 25,000 documents per vault | [✅][l-facts] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
@@ -457,12 +457,12 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Find it repoints | [✅][l-favorites] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Drag favorites | [✅][l-favorites] | [✅][o-bookmarks] | [❌][t-seen] | [❌][c-seen] |
 | Order saved | [✅][l-favorites] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Dragged row lifts | [✅][l-favorites] | ? | [❌][t-seen] | [❌][c-seen] |
-| Grabbed-hand pointer | [✅][l-favorites] | ? | [❌][t-seen] | [❌][c-seen] |
-| Rows step aside | [✅][l-favorites] | ? | [❌][t-seen] | [❌][c-seen] |
+| Dragged row lifts | [✅][l-favorites] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Grabbed-hand pointer | [✅][l-favorites] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Rows step aside | [✅][l-favorites] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Textured landing gap | [✅][l-favorites] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | App's own easing | [✅][l-favorites] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Missing rows dimmed | [✅][l-favorites] | ? | [❌][t-seen] | [❌][c-seen] |
+| Missing rows dimmed | [✅][l-favorites] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Gone vault marked | [✅][l-favorites] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Hover-only heart | [✅][l-favorites] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Marked before saved | [✅][l-favorites] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -522,6 +522,8 @@ Check how each app searches files, follows links and keeps folders up to date.
 [o-props]: https://obsidian.md/help/properties
 [o-symlinks]: https://obsidian.md/help/symlinks
 [o-git]: https://obsidian.md/help/sync-notes
+[o-settings]: https://obsidian.md/help/settings
+[o-workspaces]: https://obsidian.md/help/plugins/workspaces
 [t-files]: https://support.typora.io/File-Management/
 [t-search]: https://support.typora.io/Search/
 [t-outline]: https://support.typora.io/Outline/

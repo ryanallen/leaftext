@@ -1,6 +1,6 @@
 # Relational tables
 
-> Turn a Markdown table into a board
+> Turn a Markdown table into cards
 
 Give each row a unique name in the first column. You can then link to a record from another note or view the same rows as cards.
 

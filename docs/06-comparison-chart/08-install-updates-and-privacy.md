@@ -6,7 +6,7 @@ Check the operating system, offline features and update options before installin
 
 [Install](#install) · [Offline and help](#offline-and-help) · [Updates](#updates) · [Safety and platform](#safety-and-platform)
 
-[How to read the marks](../05-compare.md#the-chart) · A question mark means the feature is unconfirmed.
+[How to read the marks](../05-compare.md#the-chart)
 
 ## Install
 
@@ -14,14 +14,14 @@ Check the operating system, offline features and update options before installin
 | --- | --- | --- | --- | --- |
 | Free to use | [✅][l-install] | [✅][o-license] | [❌][t-activation] | [✅][c-faq] |
 | No account needed | [✅][l-install] | [✅][o-seen] | [❌][t-activation] | [✅][c-seen] |
-| No plugins needed | [✅][l-install] | ? | ? | ? |
+| No plugins needed | [✅][l-install] | [✅][o-plugins] | [✅][t-md] | [✅][c-plugins] |
 | No prerequisites | [✅][l-install] | [✅][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | Universal Mac image | [✅][l-install] | [✅][o-install] | [✅][t-seen] | [✅][c-seen] |
 | Windows 10, 11 installer | [✅][l-install] | [✅][o-install] | [✅][t-seen] | [✅][c-seen] |
 | One-screen installer | [✅][l-install] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Pick install folder | [✅][l-install] | ? | [✅][t-seen] | [✅][c-seen] |
+| Pick install folder | [✅][l-install] | [❌][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | No administrator prompt | [✅][l-admin] | [✅][o-seen] | [✅][t-windows] | [❌][c-seen] |
-| Opens after installing | [✅][l-install] | [✅][o-seen] | ? | ? |
+| Opens after installing | [✅][l-install] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | One Start Menu entry | [✅][l-where] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Per-user install | [✅][l-where] | [✅][o-seen] | [✅][t-windows] | [❌][c-seen] |
 | Data kept apart | [✅][l-where] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
@@ -36,12 +36,12 @@ Check the operating system, offline features and update options before installin
 | Every extension registered | [✅][l-associations] | [❌][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Own icon on files | [✅][l-associations] | [❌][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Listed under Open with | [✅][l-associations] | [❌][o-seen] | [✅][t-seen] | [✅][c-seen] |
-| Never steals defaults | [✅][l-associations] | ? | ? | ? |
+| Never steals defaults | [✅][l-associations] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Unclaimed extensions open here | [✅][l-associations] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Double-click adds tab | [✅][l-associations] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Source extensions offered | [✅][l-associations] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Cursor rules registered | [✅][l-associations] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Mac HTML alternate handler | [✅][l-associations] | ? | ? | ? |
+| Mac HTML alternate handler | [✅][l-associations] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Opening files
 
@@ -49,24 +49,24 @@ Check the operating system, offline features and update options before installin
 | --- | --- | --- | --- | --- |
 | Ctrl+O opens | [✅][l-launch] | [✅][o-seen] | [✅][t-keys] | [✅][c-seen] |
 | Drag onto window | [✅][l-launch] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
-| Recent files list | [✅][l-launch] | ? | [✅][t-files] | [✅][c-seen] |
+| Recent files list | [✅][l-launch] | [✅][o-switcher] | [✅][t-files] | [✅][c-seen] |
 | Command-line path | [✅][l-launch] | [✅][o-cli] | [✅][t-shell] | [✅][c-viewer] |
 | Open with menu | [✅][l-launch] | [❌][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | New document start | [✅][l-launch] | [✅][o-explorer] | [✅][t-keys] | [❌][c-seen] |
 | Add notes folder | [✅][l-launch] | [✅][o-vaults] | [✅][t-files] | [❌][c-seen] |
-| Early files wait | [✅][l-launch] | ? | ? | ? |
-| Ten-file drop draws once | [✅][l-launch] | ? | ? | ? |
-| Finder multi-file open | [✅][l-launch] | ? | ? | ? |
-| Launch file replaces front | [✅][l-launch] | ? | ? | ? |
-| Relative paths resolved | [✅][l-launch] | ? | ? | ? |
+| Early files wait | [✅][l-launch] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Ten-file drop draws once | [✅][l-launch] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Finder multi-file open | [✅][l-launch] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Launch file replaces front | [✅][l-launch] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Relative paths resolved | [✅][l-launch] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Local-day launch counts | [✅][l-launch] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Grows after drawing | [✅][l-window] | ? | ? | ? |
-| Raw mouse ignored | [✅][l-launch] | ? | ? | ? |
-| Startup grows on timer | [✅][l-window] | ? | ? | ? |
-| Second launch queued | [✅][l-launch] | ? | ? | ? |
-| First screen early | [✅][l-window] | ? | ? | ? |
-| Only changes restyled | [✅][l-window] | ? | ? | ? |
-| Single running window | [✅][l-launch] | [❌][o-seen] | [❌][t-seen] | ? |
+| Grows after drawing | [✅][l-window] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Raw mouse ignored | [✅][l-launch] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Startup grows on timer | [✅][l-window] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Second launch queued | [✅][l-launch] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| First screen early | [✅][l-window] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Only changes restyled | [✅][l-window] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Single running window | [✅][l-launch] | [❌][o-seen] | [❌][t-seen] | [✅][c-viewer-cli] |
 | Explorer files tabbed | [✅][l-launch] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Offline and help
@@ -74,11 +74,11 @@ Check the operating system, offline features and update options before installin
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
 | **Works fully offline** | [✅][l-offline] | [✅][o-offline] | [✅][t-seen] | [✅][c-seen] |
-| Network for updates, fonts | [✅][l-offline] | ? | ? | ? |
-| Help on version line | [✅][l-help] | ? | ? | ? |
+| Network for updates, fonts | [✅][l-offline] | [✅][o-offline] | [✅][t-update-proxy] | [✅][c-update] |
+| Help on version line | [✅][l-help] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Public Discussions page | [✅][l-help] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Nothing sent from app | [✅][l-help] | [✅][o-seen] | [❌][t-privacy] | [✅][c-seen] |
-| Version line copyable | [✅][l-help] | ? | ? | ? |
+| Version line copyable | [✅][l-help] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Quickstart demo file | [✅][l-try] | [✅][o-sandbox] | [✅][t-seen] | [✅][c-seen] |
 
 ## Updates
@@ -89,36 +89,36 @@ Check the operating system, offline features and update options before installin
 | Bell only when due | [✅][l-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Verified background download | [✅][l-updates] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Installs next launch | [✅][l-updates] | [✅][o-updates] | [✅][t-seen] | [❌][c-seen] |
-| Mac swaps bundle | [✅][l-updates] | ? | ? | [❌][c-seen] |
-| Returns by itself | [✅][l-updates] | ? | ? | [❌][c-seen] |
+| Mac swaps bundle | [✅][l-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Returns by itself | [✅][l-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Restart to update | [✅][l-updates] | [✅][o-updates] | [✅][t-seen] | [❌][c-seen] |
-| One try per version | [✅][l-updates] | ? | ? | [❌][c-seen] |
+| One try per version | [✅][l-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Silent with nothing new | [✅][l-updates] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Never blocks startup | [✅][l-updates] | [✅][o-seen] | ? | [❌][c-seen] |
+| Never blocks startup | [✅][l-updates] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Always updates | [✅][l-settings-updates] | [❌][o-updates] | [❌][t-seen] | [❌][c-faq] |
 | Checks every launch | [✅][l-settings-updates] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Rechecks every six hours | [✅][l-settings-updates] | ? | ? | [❌][c-seen] |
+| Rechecks every six hours | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Background installer download | [✅][l-settings-updates] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Bad downloads deleted | [✅][l-settings-updates] | ? | ? | [❌][c-seen] |
-| Digest checked | [✅][l-settings-updates] | [✅][o-seen] | ? | [❌][c-seen] |
+| Bad downloads deleted | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Digest checked | [✅][l-settings-updates] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Spinning bell, filling button | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Installs before windows | [✅][l-settings-updates] | [✅][o-seen] | ? | [❌][c-seen] |
-| No admin prompt updating | [✅][l-settings-updates] | [✅][o-seen] | ? | [❌][c-seen] |
+| Installs before windows | [✅][l-settings-updates] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| No admin prompt updating | [✅][l-settings-updates] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Restart button | [✅][l-settings-updates] | [✅][o-updates] | [✅][t-seen] | [❌][c-seen] |
-| No boot loop | [✅][l-settings-updates] | ? | ? | [❌][c-seen] |
-| Failed install explained | [✅][l-settings-updates] | ? | ? | [❌][c-seen] |
+| No boot loop | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Failed install explained | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Quiet when current | [✅][l-settings-updates] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Bell only with news | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| One staged installer | [✅][l-settings-updates] | ? | ? | [❌][c-seen] |
-| Staging folder per version | [✅][l-settings-updates] | ? | ? | [❌][c-seen] |
-| Size-capped download | [✅][l-settings-updates] | ? | ? | [❌][c-seen] |
-| Hashed while arriving | [✅][l-settings-updates] | ? | ? | [❌][c-seen] |
-| Checked before running | [✅][l-settings-updates] | [✅][o-seen] | ? | [❌][c-seen] |
-| Finished download only | [✅][l-settings-updates] | ? | ? | [❌][c-seen] |
-| Old stages cleaned | [✅][l-settings-updates] | ? | ? | [❌][c-seen] |
-| Verdict read once | [✅][l-settings-updates] | ? | ? | [❌][c-seen] |
-| Old Mac bundle kept | [✅][l-settings-updates] | ? | ? | [❌][c-seen] |
-| Six updater states | [✅][l-settings-updates] | ? | ? | [❌][c-seen] |
+| One staged installer | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Staging folder per version | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Size-capped download | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Hashed while arriving | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Checked before running | [✅][l-settings-updates] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Finished download only | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Old stages cleaned | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Verdict read once | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Old Mac bundle kept | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Six updater states | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Settings
 
@@ -128,10 +128,10 @@ Check the operating system, offline features and update options before installin
 | Saved on use | [✅][l-options] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Plain JSON settings | [✅][l-files] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Marked settings read | [✅][l-files] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Bad settings kept | [✅][l-files] | ? | ? | ? |
-| Unknown keys ignored | [✅][l-files] | ? | ? | ? |
-| Offline license notices | [✅][l-options] | ? | [✅][t-seen] | [✅][c-seen] |
-| Version on home | [✅][l-options] | ? | ? | ? |
+| Bad settings kept | [✅][l-files] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Unknown keys ignored | [✅][l-files] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Offline license notices | [✅][l-options] | [❌][o-seen] | [✅][t-seen] | [✅][c-seen] |
+| Version on home | [✅][l-options] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Padlocks remembered | [✅][l-padlocks] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Theme choice saved | [✅][l-theme] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Random without repeats | [✅][l-theme] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -143,23 +143,23 @@ Check the operating system, offline features and update options before installin
 | Flash from clicked word | [✅][l-flash-words] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Read aloud | [✅][l-read-aloud] | [❌][o-seen] | [❌][t-seen] | [✅][c-viewer] |
 | ElevenLabs voices | [✅][l-read-aloud] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Your own Personal Voice | [✅][l-read-aloud] | [❌][o-seen] | [❌][t-seen] | ? |
-| Read-aloud sentence skips | [✅][l-read-aloud] | ? | ? | ? |
+| Your own Personal Voice | [✅][l-read-aloud] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Read-aloud sentence skips | [✅][l-read-aloud] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Typing help default | [✅][l-typing-help] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Pager, minimap always | [✅][l-pager] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Small launch window | [✅][l-window] | ? | ? | ? |
-| Grows when ready | [✅][l-window] | ? | ? | ? |
-| First frame early | [✅][l-window] | ? | ? | ? |
+| Small launch window | [✅][l-window] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Grows when ready | [✅][l-window] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| First frame early | [✅][l-window] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Reopens at size | [✅][l-window] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Reopens maximized | [✅][l-window] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
-| Laid out before growing | [✅][l-window] | ? | ? | ? |
-| Launch size unsaved | [✅][l-window] | ? | ? | ? |
-| Size apart from maximized | [✅][l-window] | ? | ? | ? |
-| Full screen unsaved | [✅][l-window] | ? | ? | ? |
+| Laid out before growing | [✅][l-window] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Launch size unsaved | [✅][l-window] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Size apart from maximized | [✅][l-window] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Full screen unsaved | [✅][l-window] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Closing keeps words | [✅][l-unsaved] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Compared on launch | [✅][l-unsaved] | ? | ? | [❌][c-seen] |
+| Compared on launch | [✅][l-unsaved] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Untitled notes carried | [✅][l-unsaved] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Empty notes dropped | [✅][l-unsaved] | ? | ? | [❌][c-seen] |
+| Empty notes dropped | [✅][l-unsaved] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Bubble remembered | [✅][l-bubble] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Introduction remembered | [✅][l-bubble] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Quiet between hints | [✅][l-bubble] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -171,53 +171,53 @@ Check the operating system, offline features and update options before installin
 
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
-| Plain text journal | [✅][l-journal] | [✅][o-seen] | [✅][t-seen] | ? |
-| Writing never logged | [✅][l-journal] | [✅][o-seen] | ? | ? |
-| Two small files | [✅][l-journal] | ? | ? | ? |
-| Journal never sent | [✅][l-journal] | [✅][o-seen] | ? | ? |
+| Plain text journal | [✅][l-journal] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
+| Writing never logged | [✅][l-journal] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Two small files | [✅][l-journal] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Journal never sent | [✅][l-journal] | [✅][o-seen] | [❌][t-privacy] | [❌][c-seen] |
 | Failed syncs logged | [✅][l-journal] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Journal lines timed | [✅][l-journal] | ? | ? | ? |
-| Unexpected close noticed | [✅][l-journal] | ? | ? | ? |
-| Launch notices queued | [✅][l-journal] | ? | ? | ? |
-| Press clears notices | [✅][l-journal] | ? | ? | ? |
-| Journal rolls over | [✅][l-journal] | ? | ? | ? |
-| Page errors logged | [✅][l-journal] | [❌][o-seen] | [✅][t-seen] | ? |
-| Missed window responses logged | [✅][l-journal] | ? | ? | ? |
-| Missed page responses logged | [✅][l-journal] | ? | ? | ? |
-| Response recovery paired | [✅][l-journal] | ? | ? | ? |
-| Journal of faults | [✅][l-journal] | [❌][o-seen] | [✅][t-seen] | ? |
+| Journal lines timed | [✅][l-journal] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Unexpected close noticed | [✅][l-journal] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Launch notices queued | [✅][l-journal] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Press clears notices | [✅][l-journal] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Journal rolls over | [✅][l-journal] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Page errors logged | [✅][l-journal] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
+| Missed window responses logged | [✅][l-journal] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Missed page responses logged | [✅][l-journal] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Response recovery paired | [✅][l-journal] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Journal of faults | [✅][l-journal] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
 
 ## Safety and platform
 
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
 | Commands answer values | [✅][l-rendering-pipeline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Readers tested hostile | [✅][l-rendering-pipeline] | ? | ? | ? |
-| Corrupt documents explained | [✅][l-rendering-pipeline] | ? | ? | ? |
-| Raw HTML sanitizer | [✅][l-inline-html] | [✅][o-html] | ? | [❌][c-seen] |
-| Lengths checked first | [✅][l-rendering-pipeline] | ? | ? | ? |
+| Readers tested hostile | [✅][l-rendering-pipeline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Corrupt documents explained | [✅][l-rendering-pipeline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Raw HTML sanitizer | [✅][l-inline-html] | [✅][o-html] | [✅][t-html] | [❌][c-seen] |
+| Lengths checked first | [✅][l-rendering-pipeline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Pages served per file | [✅][l-html] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Damaged containers named | [✅][l-epub] | ? | ? | ? |
-| Too much, said plainly | [✅][l-rendering-pipeline] | ? | ? | ? |
-| Unplaceable pictures refused | [✅][l-images] | ? | ? | ? |
+| Damaged containers named | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Too much, said plainly | [✅][l-rendering-pipeline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Unplaceable pictures refused | [✅][l-images] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | System clipboard and trash | [✅][l-cut-copy] | [✅][o-notes] | [✅][t-seen] | [✅][c-seen] |
 | Recycle Bin restore | [✅][l-delete] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Mac Put Back kept | [✅][l-delete] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
-| Trash on any drive | [✅][l-delete] | ? | ? | ? |
-| HTTPS only | [✅][l-offline] | ? | ? | ? |
-| Secrets kept off commands | [✅][l-offline] | ? | ? | ? |
-| Rate limits respected | [✅][l-offline] | ? | ? | ? |
-| System credential store | [✅][l-github] | [✅][o-seen] | ? | ? |
-| Always-show scrollbars read | [✅][l-scrollbars] | ? | ? | ? |
+| Trash on any drive | [✅][l-delete] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| HTTPS only | [✅][l-offline] | [✅][o-offline] | [❌][t-seen] | [❌][c-seen] |
+| Secrets kept off commands | [✅][l-offline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Rate limits respected | [✅][l-offline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| System credential store | [✅][l-github] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Always-show scrollbars read | [✅][l-scrollbars] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Every app command
 
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
 | Open a document | [✅][l-launch] | [✅][o-seen] | [✅][t-keys] | [✅][c-seen] |
-| Open a recent file | [✅][l-recent] | ? | [✅][t-files] | [✅][c-seen] |
+| Open a recent file | [✅][l-recent] | [✅][o-switcher] | [✅][t-files] | [✅][c-seen] |
 | Start a document | [✅][l-new] | [✅][o-explorer] | [✅][t-keys] | [❌][c-seen] |
-| Open license notices | [✅][l-options] | ? | ? | ? |
+| Open license notices | [✅][l-options] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Paste a file | [✅][l-cut-copy] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Reveal a file | [✅][l-file-actions] | [✅][o-seen] | [✅][t-files] | [✅][c-seen] |
 | Copy a file | [✅][l-cut-copy] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
@@ -233,7 +233,7 @@ Check the operating system, offline features and update options before installin
 | Undo a delete | [✅][l-delete] | [❌][o-seen] | [✅][t-files] | [❌][c-seen] |
 | Show file properties | [✅][l-file-actions] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Reveal a picture | [✅][l-picture-actions] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Copy picture's path | [✅][l-picture-actions] | [❌][o-seen] | ? | [❌][c-seen] |
+| Copy picture's path | [✅][l-picture-actions] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Show picture properties | [✅][l-picture-actions] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Copy a picture | [✅][l-picture-actions] | [✅][o-seen] | [✅][t-seen] | [✅][c-viewer] |
 | Close, switch, move tabs | [✅][l-tabs] | [✅][o-tabs] | [❌][t-seen] | [❌][c-seen] |
@@ -243,7 +243,7 @@ Check the operating system, offline features and update options before installin
 | Follow a link | [✅][l-open-links] | [✅][o-links] | [✅][t-md] | [✅][c-viewer] |
 | Open in browser | [✅][l-open-links] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Open glossary entries | [✅][l-glossary] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Reveal a link's file | [✅][l-open-links] | [✅][o-seen] | ? | [❌][c-seen] |
+| Reveal a link's file | [✅][l-open-links] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Copy a link's path | [✅][l-open-links] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Measure linked documents | [✅][l-hints] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Preview a link | [✅][l-hints] | [✅][o-preview] | [❌][t-seen] | [❌][c-seen] |
@@ -259,7 +259,7 @@ Check the operating system, offline features and update options before installin
 | First-run hints | [✅][l-bubble] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Move and size window | [✅][l-window] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Resize by edge | [✅][l-window] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
-| Save your place | [✅][l-recents] | [✅][o-seen] | ? | [✅][c-viewer] |
+| Save your place | [✅][l-recents] | [✅][o-seen] | [❌][t-seen] | [✅][c-viewer] |
 | Library and graph layout | [✅][l-files] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Vault git status | [✅][l-github] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Create a repository | [✅][l-github] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -268,7 +268,7 @@ Check the operating system, offline features and update options before installin
 | Automatic sync switch | [✅][l-github] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Ignore nested repositories | [✅][l-github] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Set git identity | [✅][l-github] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Refresh a vault | [✅][l-vaults] | ? | ? | [❌][c-seen] |
+| Refresh a vault | [✅][l-vaults] | [❌][o-seen] | [✅][t-refresh] | [❌][c-seen] |
 | Open source beside | [✅][l-split] | [✅][o-edit] | [❌][t-seen] | [❌][c-seen] |
 | Save split layout | [✅][l-split] | [✅][o-tabs] | [❌][t-seen] | [❌][c-seen] |
 | Add a vault | [✅][l-vaults] | [✅][o-vaults] | [✅][t-files] | [❌][c-seen] |
@@ -289,7 +289,7 @@ Check the operating system, offline features and update options before installin
 | Complete note names | [✅][l-typing-help] | [✅][o-links] | [❌][t-seen] | [❌][c-seen] |
 | Complete headings | [✅][l-typing-help] | [✅][o-links] | [❌][t-seen] | [❌][c-seen] |
 | Hover a note | [✅][l-typing-help] | [✅][o-preview] | [❌][t-seen] | [❌][c-seen] |
-| Check links | [✅][l-typing-help] | ? | ? | ? |
+| Check links | [✅][l-typing-help] | [❌][o-seen] | [❌][t-seen] | [✅][c-check] |
 | Read a table | [✅][l-rdb] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Tick a task | [✅][l-inline] | [✅][o-syntax] | [✅][t-md] | [❌][c-seen] |
 | Edit several blocks | [✅][l-inline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -302,7 +302,7 @@ Check the operating system, offline features and update options before installin
 | Undo an edit | [✅][l-undo] | [✅][o-shortcuts] | [✅][t-seen] | [✅][c-edit] |
 | Redo an edit | [✅][l-undo] | [✅][o-shortcuts] | [✅][t-seen] | [✅][c-edit] |
 | Apply updates | [✅][l-updates] | [✅][o-updates] | [✅][t-seen] | [❌][c-seen] |
-| Report page errors | [✅][l-journal] | ? | ? | ? |
+| Report page errors | [✅][l-journal] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 [l-install]: ../02-installation.md#install
 [l-admin]: ../02-installation.md#does-it-need-administrator-rights
@@ -396,6 +396,8 @@ Check the operating system, offline features and update options before installin
 [o-syntax]: https://obsidian.md/help/syntax
 [o-props]: https://obsidian.md/help/properties
 [o-shortcuts]: https://obsidian.md/help/editing-shortcuts
+[o-plugins]: https://obsidian.md/help/plugins
+[o-switcher]: https://obsidian.md/help/plugins/quick-switcher
 [t-activation]: https://support.typora.io/activation/
 [t-windows]: https://support.typora.io/Typora-on-Windows/
 [t-keys]: https://support.typora.io/Shortcut-Keys/
@@ -409,10 +411,17 @@ Check the operating system, offline features and update options before installin
 [t-search]: https://support.typora.io/Search/
 [t-images]: https://support.typora.io/Images/
 [t-export]: https://support.typora.io/Export/
+[t-update-proxy]: https://support.typora.io/What's-New-1.3/#other
+[t-html]: https://support.typora.io/HTML/#limitations
+[t-refresh]: https://support.typora.io/File-Management/#refresh-file-list--tree
 [c-faq]: https://manual.calibre-ebook.com/faq.html
 [c-viewer]: https://manual.calibre-ebook.com/viewer.html
 [c-gui]: https://manual.calibre-ebook.com/gui.html
 [c-edit]: https://manual.calibre-ebook.com/edit.html
+[c-check]: https://manual.calibre-ebook.com/edit.html#checking-the-book
+[c-plugins]: https://manual.calibre-ebook.com/customize.html#customizing-calibre-with-plugins
+[c-update]: https://manual.calibre-ebook.com/faq.html#why-doesn-t-calibre-have-an-automatic-update
+[c-viewer-cli]: https://manual.calibre-ebook.com/generated/en/ebook-viewer.html#cmdoption-ebook-viewer-new-instance
 [c-seen]: ../05-compare.md#calibre
 [o-seen]: ../05-compare.md#obsidian
 [t-seen]: ../05-compare.md#typora

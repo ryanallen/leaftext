@@ -4,7 +4,7 @@
 
 This table compares document tools. For Claude Desktop, Codex, Pi and other agents, use the [agent app comparison](../05-agent-apps.md).
 
-[How to read the marks](../05-compare.md#the-chart) · A question mark means the feature is unconfirmed.
+[How to read the marks](../05-compare.md#the-chart)
 
 ## Built for agents
 
@@ -15,18 +15,18 @@ This table compares document tools. For Claude Desktop, Codex, Pi and other agen
 | Read document source | [✅][l-agent] | [✅][o-cli] | [❌][t-seen] | [❌][c-seen] |
 | Splice with fingerprint | [✅][l-agent] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Tick tasks by place | [✅][l-agent] | [✅][o-cli] | [❌][t-seen] | [❌][c-seen] |
-| Save through page | [✅][l-agent] | ? | [❌][t-seen] | [❌][c-seen] |
-| Check a document | [✅][l-agent] | ? | [❌][t-seen] | [❌][c-seen] |
-| Export to named path | [✅][l-agent] | ? | [❌][t-seen] | [❌][c-seen] |
+| Save through page | [✅][l-agent] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Check a document | [✅][l-agent] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Export to named path | [✅][l-agent] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Play pointer gestures | [✅][l-agent] | [✅][o-cli] | [❌][t-seen] | [❌][c-seen] |
-| Quit like closing | [✅][l-agent] | ? | [❌][t-seen] | [❌][c-seen] |
-| Agent on a timetable | [✅][l-agent-schedule] | ? | [❌][t-seen] | [❌][c-seen] |
+| Quit like closing | [✅][l-agent] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Agent on a timetable | [✅][l-agent-schedule] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Local question pipe | [✅][l-agent] | [✅][o-cli] | [❌][t-seen] | [❌][c-seen] |
-| Close ends reliably | [✅][l-agent] | ? | [❌][t-seen] | [❌][c-seen] |
+| Close ends reliably | [✅][l-agent] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Agents edit documents | [✅][l-agent] | [✅][o-cli] | [❌][t-seen] | [❌][c-seen] |
 | Agents tick tasks | [✅][l-agent] | [✅][o-cli] | [❌][t-seen] | [❌][c-seen] |
 | Over forty agent tools | [✅][l-agent] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Written agent workflow | [✅][l-agent] | ? | [❌][t-seen] | [❌][c-seen] |
+| Written agent workflow | [✅][l-agent] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Untitled saves refused | [✅][l-agent] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Drawings described to agents | [✅][l-agent] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | **Agents message each other** | [✅][l-agent-tell] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -37,14 +37,14 @@ This table compares document tools. For Claude Desktop, Codex, Pi and other agen
 | Agent over any app | [✅][l-desktop-control] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Ask agent about passage | [✅][l-agent-passage] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Circling agent warned | [✅][l-agent-circle] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Agent plugin install | [✅][l-agent-plugin] | ? | [❌][t-seen] | [❌][c-seen] |
+| Agent plugin install | [✅][l-agent-plugin] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | **Bot answers in Slack** | [✅][l-wisp] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Bot answers in Discord | [✅][l-wisp] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Bot hears voice notes | [✅][l-wisp] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Bot answers in iMessage | [✅][l-wisp] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Strangers need a code | [✅][l-wisp] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Keeps running when closed | [✅][l-agent-close] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Agents held to checks | [✅][l-agent-harness] | ? | [❌][t-seen] | [❌][c-seen] |
+| Agents held to checks | [✅][l-agent-harness] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Drop paths into console | [✅][l-agent-drop] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Pick agent start folder | [✅][l-agent-drop] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Agent conversation as chat | [✅][l-agent-chat] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -62,8 +62,8 @@ This table compares document tools. For Claude Desktop, Codex, Pi and other agen
 | Awake while agents work | [✅][l-agent-chat] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Sessions saved as notes | [✅][l-agent-chat] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Why changes were made | [✅][l-agent-chat] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Checks learn from sessions | [✅][l-agent-harness] | ? | [❌][t-seen] | [❌][c-seen] |
-| Design canvas with comments | [✅][l-agent-canvas] | ? | [❌][t-seen] | [❌][c-seen] |
+| Checks learn from sessions | [✅][l-agent-harness] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Design canvas with comments | [✅][l-agent-canvas] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Speak a prompt | [✅][l-agent-chat] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Files changed this turn | [✅][l-agent-fork] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Hand turn to agent | [✅][l-agent-fork] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |

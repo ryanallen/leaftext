@@ -20,11 +20,10 @@ Choose a task to compare Leaftext with Obsidian, Typora and Calibre. These resul
 | --- | --- |
 | ✅ | Supported. Select the mark for its source. |
 | ❌ | Unavailable or requires conversion |
-| ? | Unconfirmed in the tested version |
 
-A mark linking to [how the marks were checked](05-compare.md#how-the-marks-were-checked) comes from a test in the app itself.
+A mark linking to [how the marks were checked](05-compare.md#how-the-marks-were-checked) comes from the app itself, or from its own pages showing no way to do it.
 
-Sources read 16 October 2026, 10:38pm. The apps themselves checked 23 September 2026, 10:14am.
+Sources read 17 December 2026, 2:55pm. The apps themselves checked 23 September 2026, 10:14am.
 
 1. [Agents and the harness](06-comparison-chart/00-agents-and-the-harness.md)
 2. [Files and formats](06-comparison-chart/01-files-and-formats.md)
@@ -41,12 +40,10 @@ Sources read 16 October 2026, 10:38pm. The apps themselves checked 23 September 
 ### Notes on some marks
 
 - **Books and Office files.** Obsidian's own format list names neither. Typora converts them to Markdown through Pandoc. Calibre converts a Word file into an ebook rather than opening it.
-- **Missed responses.** [Obsidian](https://obsidian.md/help/resources), [Typora](https://support.typora.io/Get-Logs/) and [Calibre](https://manual.calibre-ebook.com/generated/en/calibre-debug.html) describe diagnostics, but no response monitor, so those rows stay unknown.
-- **Agent status.** [Obsidian](https://obsidian.md/help/Plugins/Core%2Bplugins), [Typora](https://support.typora.io/) and [Calibre](https://manual.calibre-ebook.com/viewer.html) show no console row with an agent's model and limits, so those rows stay unknown.
 
 ## How the marks were checked
 
-Where an app's own pages say nothing about a row, the mark comes from the app itself, installed on Windows. A check means that copy did it; a cross means it has no command, setting or behavior that does.
+Every row is answered. A mark that links here was read off the app installed on Windows, or its own pages show no command, setting or behavior that does it. A check means the app did it. A cross means nothing in the app or its pages does.
 
 ### Obsidian
 

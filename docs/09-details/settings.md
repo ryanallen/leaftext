@@ -272,10 +272,6 @@ Move or close a Home box from the quiet controls on its heading; the small plus 
   **Check everything** asks every service at once and writes what each said on its row, giving each ten seconds; while the wisp is unlit it checks nothing
 - **Keep running when you close the window**, the switch under its name, is on by default. Closing the last window hides Leaftext behind its icon in the notification area or menu bar, so your wisp keeps working. Quit on the icon, or the quit key, ends Leaftext. Off, closing the last window quits. Saved as `keep_running`
 
-### The board
-
-- **The board the [Board place](agents.md#the-board) shows**, picked on Pick a board, made with New board or opened as a file, and kept across launches. A file is kept only once it draws as a board. One deleted or no longer a board is forgotten, and the next press opens Pick a board saying why. Saved as `chat_board`
-
 ### Pager
 
 - **Always on.** It is not a choice any more, and there is nothing to switch

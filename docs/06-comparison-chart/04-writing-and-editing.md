@@ -6,7 +6,7 @@ Compare editing a formatted page with changing its source. The saving section co
 
 [Writing in the page](#writing-in-the-page) · [Table editing](#table-editing) · [Flowchart editor](#flowchart-editor) · [Saving](#saving)
 
-[How to read the marks](../05-compare.md#the-chart) · A question mark means the feature is unconfirmed.
+[How to read the marks](../05-compare.md#the-chart)
 
 ## New documents
 
@@ -14,7 +14,7 @@ Compare editing a formatted page with changing its source. The saving section co
 | --- | --- | --- | --- | --- |
 | New document plus | [✅][l-new] | [✅][o-seen] | [✅][t-keys] | [❌][c-seen] |
 | Opens ready to type | [✅][l-new] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Untitled names numbered | [✅][l-new] | [✅][o-seen] | ? | [❌][c-seen] |
+| Untitled names numbered | [✅][l-new] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | No file until saved | [✅][l-new] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Save As picks place | [✅][l-new] | [❌][o-seen] | [✅][t-keys] | [❌][c-seen] |
 | Mac format menu | [✅][l-new] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -27,11 +27,11 @@ Compare editing a formatted page with changing its source. The saving section co
 | --- | --- | --- | --- | --- |
 | **Type in the page** | [✅][l-inline] | [✅][o-edit] | [✅][t-home] | [❌][c-seen] |
 | Blocks edited in place | [✅][l-inline] | [✅][o-edit] | [✅][t-home] | [❌][c-seen] |
-| Markup kept for you | [✅][l-inline] | [✅][o-seen] | ? | [❌][c-seen] |
-| Exact byte splices | [✅][l-inline] | [✅][o-seen] | ? | [❌][c-seen] |
-| Untouched text untouched | [✅][l-inline] | [✅][o-seen] | ? | [❌][c-seen] |
+| Markup kept for you | [✅][l-inline] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Exact byte splices | [✅][l-inline] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Untouched text untouched | [✅][l-inline] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Checkboxes save instantly | [✅][l-inline] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Table character checkboxes | [✅][l-inline] | ? | ? | ? |
+| Table character checkboxes | [✅][l-inline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Task date menu | [✅][l-inline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Cell edits keep spacing | [✅][l-inline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Alignment markers survive | [✅][l-inline] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
@@ -86,7 +86,7 @@ Compare editing a formatted page with changing its source. The saving section co
 | File name heading shown | [✅][l-rename] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Rename from heading | [✅][l-rename] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Rename followed everywhere | [✅][l-rename] | [✅][o-links] | [❌][t-seen] | [❌][c-seen] |
-| Titled headings edit | [✅][l-rename] | ? | ? | [❌][c-seen] |
+| Titled headings edit | [✅][l-rename] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Rename sheets from headings | [✅][l-rename] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Type mail in place | [✅][l-email] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Mail line endings kept | [✅][l-email] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -102,13 +102,13 @@ Compare editing a formatted page with changing its source. The saving section co
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
 | Click values to type | [✅][l-fields] | [✅][o-props] | [❌][t-seen] | [❌][c-seen] |
-| Enter keeps, Escape abandons | [✅][l-fields] | ? | [❌][t-seen] | [❌][c-seen] |
+| Enter keeps, Escape abandons | [✅][l-fields] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Save from a field | [✅][l-fields] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Date field calendar | [✅][l-fields] | [✅][o-props] | [❌][t-seen] | [❌][c-seen] |
-| Shared values listed | [✅][l-fields] | ? | [❌][t-seen] | [❌][c-seen] |
+| Shared values listed | [✅][l-fields] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Real tick boxes | [✅][l-fields] | [✅][o-props] | [❌][t-seen] | [❌][c-seen] |
 | Removable tag chips | [✅][l-fields] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| No guessed controls | [✅][l-fields] | ? | [❌][t-seen] | [❌][c-seen] |
+| No guessed controls | [✅][l-fields] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Rename a field | [✅][l-fields] | [✅][o-props] | [❌][t-seen] | [❌][c-seen] |
 | Remove a field | [✅][l-fields] | [✅][o-props] | [❌][t-seen] | [❌][c-seen] |
 | Suggested field names | [✅][l-fields] | [✅][o-props] | [❌][t-seen] | [❌][c-seen] |
@@ -116,9 +116,9 @@ Compare editing a formatted page with changing its source. The saving section co
 | Chips hold commas | [✅][l-fields] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Comments and order kept | [✅][l-fields] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Empty frontmatter removed | [✅][l-fields] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Hidden when locked | [✅][l-fields] | ? | [❌][t-seen] | [❌][c-seen] |
-| Only read names offered | [✅][l-fields] | ? | [❌][t-seen] | [❌][c-seen] |
-| Nested fields refused | [✅][l-fields] | ? | [❌][t-seen] | [❌][c-seen] |
+| Hidden when locked | [✅][l-fields] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Only read names offered | [✅][l-fields] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Nested fields refused | [✅][l-fields] | [✅][o-props] | [❌][t-seen] | [❌][c-seen] |
 | Real dates checked | [✅][l-fields] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Obsidian types honored | [✅][l-fields] | [✅][o-props] | [❌][t-seen] | [❌][c-seen] |
 
@@ -126,11 +126,11 @@ Compare editing a formatted page with changing its source. The saving section co
 
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
-| Emptied blocks removed | [✅][l-deleting] | ? | ? | [❌][c-seen] |
-| Blank lines never stack | [✅][l-deleting] | [❌][o-seen] | ? | [❌][c-seen] |
+| Emptied blocks removed | [✅][l-deleting] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Blank lines never stack | [✅][l-deleting] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Highlights cross blocks | [✅][l-deleting] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Cross-block delete joins | [✅][l-deleting] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Uncuttable blocks whole | [✅][l-deleting] | ? | ? | [❌][c-seen] |
+| Uncuttable blocks whole | [✅][l-deleting] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | One undo per delete | [✅][l-deleting] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Empty file, blank page | [✅][l-deleting] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Select-all widens | [✅][l-deleting] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -144,7 +144,7 @@ Compare editing a formatted page with changing its source. The saving section co
 | Loose lists type naturally | [✅][l-deleting] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Multi-paragraph items use source | [✅][l-deleting] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Last block editable | [✅][l-deleting] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Footnote lines follow markers | [✅][l-deleting] | ? | ? | [❌][c-seen] |
+| Footnote lines follow markers | [✅][l-deleting] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Block gutter and adding blocks
 
@@ -174,14 +174,14 @@ Compare editing a formatted page with changing its source. The saving section co
 | Paste pictures | [✅][l-pictures] | [✅][o-attach] | [✅][t-images] | [❌][c-seen] |
 | Saved beside note | [✅][l-pictures] | [✅][o-attach] | [✅][t-images] | [❌][c-seen] |
 | Named after note | [✅][l-pictures] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Keeps picture format | [✅][l-pictures] | ? | [✅][t-seen] | [❌][c-seen] |
+| Keeps picture format | [✅][l-pictures] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Duplicates stored once | [✅][l-pictures] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Unsaved notes asked | [✅][l-pictures] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Pasted text stays | [✅][l-pictures] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Picked files referenced | [✅][l-pictures] | [✅][o-seen] | [✅][t-images] | [❌][c-seen] |
 | Paths written for you | [✅][l-pictures] | [✅][o-seen] | [✅][t-images] | [❌][c-seen] |
 | Spaces written safely | [✅][l-pictures] | [✅][o-seen] | [✅][t-images] | [❌][c-seen] |
-| Delete from right-click | [✅][l-pictures] | ? | [✅][t-images] | [❌][c-seen] |
+| Delete from right-click | [✅][l-pictures] | [❌][o-seen] | [✅][t-images] | [❌][c-seen] |
 | Pasted pictures recognized | [✅][l-pictures] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 
 ## Badge and bar boxes
@@ -202,17 +202,17 @@ Compare editing a formatted page with changing its source. The saving section co
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
 | Tab walks cells | [✅][l-table-edit] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Enter moves down | [✅][l-table-edit] | ? | ? | [❌][c-seen] |
+| Enter moves down | [✅][l-table-edit] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Tab adds rows | [✅][l-table-edit] | [✅][o-seen] | [✅][t-tables] | [❌][c-seen] |
-| Caret lands at end | [✅][l-table-edit] | ? | ? | [❌][c-seen] |
+| Caret lands at end | [✅][l-table-edit] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Row and column grips | [✅][l-table-edit] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Drag rows and columns | [✅][l-table-edit] | [✅][o-seen] | [✅][t-tables] | [❌][c-seen] |
-| Drop outside cancels | [✅][l-table-edit] | ? | ? | [❌][c-seen] |
+| Drop outside cancels | [✅][l-table-edit] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Align columns | [✅][l-table-edit] | [✅][o-adv] | [✅][t-tables] | [❌][c-seen] |
 | Sort writes file | [✅][l-table-edit] | [✅][o-adv] | [❌][t-seen] | [❌][c-seen] |
-| Stable sorting | [✅][l-table-edit] | ? | [❌][t-seen] | [❌][c-seen] |
+| Stable sorting | [✅][l-table-edit] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Add and delete rows | [✅][l-table-edit] | [✅][o-adv] | [✅][t-tables] | [❌][c-seen] |
-| Last row protected | [✅][l-table-edit] | ? | ? | [❌][c-seen] |
+| Last row protected | [✅][l-table-edit] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Copy as CSV | [✅][l-table-edit] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Markdown tables when unlocked | [✅][l-table-edit] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | File order restorable | [✅][l-table-edit] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -243,29 +243,29 @@ Compare editing a formatted page with changing its source. The saving section co
 | Bar over selection | [✅][l-format-bar] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | Bold button | [✅][l-format-bar] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Italic button | [✅][l-format-bar] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Strikethrough button | [✅][l-format-bar] | [❌][o-seen] | ? | [❌][c-seen] |
+| Strikethrough button | [✅][l-format-bar] | [❌][o-seen] | [✅][t-keys] | [❌][c-seen] |
 | Code button | [✅][l-format-bar] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Link button | [✅][l-format-bar] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Lit current format | [✅][l-format-bar] | [❌][o-seen] | ? | [❌][c-seen] |
+| Lit current format | [✅][l-format-bar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Press again removes | [✅][l-format-bar] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Joins code spans | [✅][l-format-bar] | ? | ? | [❌][c-seen] |
-| Selection kept after | [✅][l-format-bar] | ? | ? | [❌][c-seen] |
-| Link box prefilled | [✅][l-format-bar] | [❌][o-seen] | ? | [❌][c-seen] |
+| Joins code spans | [✅][l-format-bar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Selection kept after | [✅][l-format-bar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Link box prefilled | [✅][l-format-bar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Badge from bar | [✅][l-format-bar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Block type buttons | [✅][l-format-bar] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Grays at limits | [✅][l-format-bar] | [❌][o-seen] | ? | [❌][c-seen] |
+| Grays at limits | [✅][l-format-bar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Heading level steps | [✅][l-format-bar] | [✅][o-seen] | [✅][t-keys] | [❌][c-seen] |
 | Copy as words | [✅][l-format-bar] | [❌][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Theme-color highlight | [✅][l-format-bar] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
-| Overlapping highlights join | [✅][l-format-bar] | ? | ? | ? |
+| Overlapping highlights join | [✅][l-format-bar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Annotate as footnote | [✅][l-format-bar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Remove notes easily | [✅][l-format-bar] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
-| Notes leave with markers | [✅][l-format-bar] | [❌][o-seen] | [❌][t-seen] | ? |
+| Notes leave with markers | [✅][l-format-bar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Annotate while locked | [✅][l-format-bar] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | One undo each | [✅][l-format-bar] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Keyboard formatting | [✅][l-format-bar] | [✅][o-shortcuts] | [✅][t-keys] | [❌][c-seen] |
-| Backticks fenced safely | [✅][l-format-bar] | ? | ? | [❌][c-seen] |
-| No empty formatting | [✅][l-format-bar] | ? | ? | [❌][c-seen] |
+| Backticks fenced safely | [✅][l-format-bar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| No empty formatting | [✅][l-format-bar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Comments
 
@@ -287,18 +287,18 @@ Compare editing a formatted page with changing its source. The saving section co
 | Tray per view | [✅][l-padlock] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Undo button | [✅][l-undo] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Redo button | [✅][l-undo] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Word-at-a-time undo | [✅][l-undo] | [❌][o-seen] | ? | [❌][c-seen] |
-| Undo groups end sensibly | [✅][l-undo] | ? | ? | [❌][c-seen] |
+| Word-at-a-time undo | [✅][l-undo] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Undo groups end sensibly | [✅][l-undo] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Whole-edit undo after | [✅][l-undo] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Save clears history | [✅][l-undo] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Flowchart own history | [✅][l-undo] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Undo file deletes | [✅][l-undo] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Per-document undo | [✅][l-undo] | [✅][o-seen] | [✅][t-seen] | [✅][c-edit] |
-| Redo keeps displaced | [✅][l-undo] | ? | ? | [❌][c-seen] |
+| Redo keeps displaced | [✅][l-undo] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Save clears both | [✅][l-undo] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Typing runs grouped | [✅][l-undo] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Offsets checked | [✅][l-undo] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| One-byte task flips | [✅][l-undo] | [✅][o-seen] | ? | [❌][c-seen] |
+| One-byte task flips | [✅][l-undo] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | One date spelling | [✅][l-undo] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Tasks named by place | [✅][l-undo] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Blocks mapped to bytes | [✅][l-undo] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -475,12 +475,12 @@ Compare editing a formatted page with changing its source. The saving section co
 | Recolors on theme | [✅][l-code-view] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Color squares shown | [✅][l-code-view] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Color words ignored | [✅][l-code-view] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Wrapped source lines | [✅][l-code-view] | [✅][o-seen] | [✅][t-seen] | ? |
-| Pinned line numbers | [✅][l-code-view] | [✅][o-seen] | [❌][t-seen] | ? |
-| Refusals explained | [✅][l-code-view] | ? | ? | [❌][c-seen] |
-| Source minimap | [✅][l-code-view] | [❌][o-seen] | [❌][t-seen] | ? |
+| Wrapped source lines | [✅][l-code-view] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
+| Pinned line numbers | [✅][l-code-view] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Refusals explained | [✅][l-code-view] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Source minimap | [✅][l-code-view] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Place kept both ways | [✅][l-code-view] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Exact spot returned | [✅][l-code-view] | ? | ? | [❌][c-seen] |
+| Exact spot returned | [✅][l-code-view] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Source editing
 
@@ -491,10 +491,10 @@ Compare editing a formatted page with changing its source. The saving section co
 | Full editing basics | [✅][l-source-edit] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Tab indents lines | [✅][l-source-edit] | [✅][o-seen] | [✅][t-keys] | [✅][c-seen] |
 | Colors as you type | [✅][l-source-edit] | [✅][o-seen] | [✅][t-seen] | [✅][c-edit] |
-| Multi-megabyte files quick | [✅][l-source-edit] | ? | ? | ? |
+| Multi-megabyte files quick | [✅][l-source-edit] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Sends only edits | [✅][l-source-edit] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Buffers survive closing | [✅][l-source-edit] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Reading shows unsaved | [✅][l-source-edit] | [❌][o-seen] | ? | ? |
+| Reading shows unsaved | [✅][l-source-edit] | [❌][o-seen] | [❌][t-seen] | [✅][c-edit-preview] |
 | Current heading pinned | [✅][l-pinned] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Deeper headings stack | [✅][l-pinned] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Five rows maximum | [✅][l-pinned] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -516,11 +516,11 @@ Compare editing a formatted page with changing its source. The saving section co
 | Only on triggers | [✅][l-typing-help] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Wand toggles help | [✅][l-typing-help] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Checks off main thread | [✅][l-typing-help] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| File names before aliases | [✅][l-typing-help] | ? | [❌][t-seen] | [❌][c-seen] |
-| Missing notes left alone | [✅][l-typing-help] | ? | [❌][t-seen] | [❌][c-seen] |
+| File names before aliases | [✅][l-typing-help] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Missing notes left alone | [✅][l-typing-help] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Cross-note heading completion | [✅][l-typing-help] | [✅][o-links] | [❌][t-seen] | [❌][c-seen] |
 | Completion in the page | [✅][l-typing-help] | [✅][o-links] | [❌][t-seen] | [❌][c-seen] |
-| Linked notes offered first | [✅][l-typing-help] | ? | [❌][t-seen] | [❌][c-seen] |
+| Linked notes offered first | [✅][l-typing-help] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Saving
 
@@ -528,13 +528,13 @@ Compare editing a formatted page with changing its source. The saving section co
 | --- | --- | --- | --- | --- |
 | Save appears on typing | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Green Save and dot | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Undo clears unsaved | [✅][l-save] | [❌][o-seen] | ? | [❌][c-seen] |
+| Undo clears unsaved | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Ctrl+S saves | [✅][l-save] | [✅][o-seen] | [✅][t-keys] | [❌][c-seen] |
 | Refused saves explained | [✅][l-save] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Edits kept on close | [✅][l-save] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Own saves never reload | [✅][l-save] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Original encoding saved | [✅][l-save] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Missing file, nothing changed | [✅][l-write-fail] | ? | ? | [❌][c-seen] |
+| Missing file, nothing changed | [✅][l-write-fail] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Failed save indicators | [✅][l-write-fail] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Failed ticks reverted | [✅][l-write-fail] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Flowchart kept on failure | [✅][l-write-fail] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -546,12 +546,12 @@ Compare editing a formatted page with changing its source. The saving section co
 | Unsaved edits kept | [✅][l-external] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Big documents fetched | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Unsaved edits rendered | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Plain-word refusals | [✅][l-save] | [❌][o-seen] | ? | [❌][c-seen] |
+| Plain-word refusals | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Code edits as changes | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | First save asks | [✅][l-save] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Cell writes keep spacing | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Multi-block single undo | [✅][l-save] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Field edits undo once | [✅][l-save] | ? | [❌][t-seen] | [❌][c-seen] |
+| Field edits undo once | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Block drags undo once | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Refused ticks restored | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Pending ticks keep Save | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -571,7 +571,7 @@ Compare editing a formatted page with changing its source. The saving section co
 | Hidden HTML editable | [✅][l-formats] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Raw HTML read-only | [✅][l-formats] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | HTML pages typed on | [✅][l-html-edit] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Running page typed on | [✅][l-html-edit] | ? | ? | ? |
+| Running page typed on | [✅][l-html-edit] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | JSON values editable | [✅][l-data-edit] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | YAML values editable | [✅][l-data-edit] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Read-only YAML explained | [✅][l-data-edit] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -619,7 +619,7 @@ Compare editing a formatted page with changing its source. The saving section co
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
 | Table right-click menu | [✅][l-table-edit] | [✅][o-adv] | [✅][t-tables] | [❌][c-seen] |
-| Link right-click menu | [✅][l-open-links] | [✅][o-seen] | [✅][t-seen] | ? |
+| Link right-click menu | [✅][l-open-links] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | File right-click menu | [✅][l-file-actions] | [✅][o-explorer] | [✅][t-files] | [❌][c-seen] |
 | Folder right-click menu | [✅][l-file-actions] | [✅][o-explorer] | [✅][t-files] | [❌][c-seen] |
 | Picture right-click menu | [✅][l-picture-actions] | [✅][o-seen] | [✅][t-seen] | [✅][c-viewer] |
@@ -696,6 +696,7 @@ Compare editing a formatted page with changing its source. The saving section co
 [t-images]: https://support.typora.io/Images/
 [t-tables]: https://support.typora.io/Table-Editing/
 [c-edit]: https://manual.calibre-ebook.com/edit.html
+[c-edit-preview]: https://manual.calibre-ebook.com/edit.html#the-live-preview-panel
 [c-viewer]: https://manual.calibre-ebook.com/viewer.html
 [c-seen]: ../05-compare.md#calibre
 [o-seen]: ../05-compare.md#obsidian

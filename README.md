@@ -34,7 +34,7 @@ Every feature is an app you open in the same window.
 - [Themes](docs/01-features/06-themes.md) — eighteen themes and six to earn, light and dark
 - [Books](docs/01-features/01-rendering.md#epub-books) — EPUB books read as one document
 - [Office files](docs/01-features/01-rendering.md#office-and-opendocument-files) — Word, Excel and PowerPoint as pages
-- [Tables](docs/01-features/08-relational-tables.md) — tables that link, add up and turn into boards
+- [Tables](docs/01-features/08-relational-tables.md) — tables that link, add up and turn into cards
 - [Minimap](docs/01-features/04-minimap.md) — the whole page at a glance
 - [Tabs and history](docs/01-features/02-navigation.md) — never lose your place
 - [Grove](docs/01-features/09-progress.md) — a record of your reading that grows
@@ -177,11 +177,11 @@ Point at a table and a grip appears beside the row and above the column: take ei
 
 Right-click the cell a total belongs in and open Math: the sum, average, count, smallest or largest of the rows above it or the cells to its left, two cells you press multiplied, divided, added or subtracted, or a range you pick. The number goes into the file with a [formula line](docs/GLOSSARY.md#formula-line) under the table saying what that cell is, and Leaftext keeps it right as the rows under it change — one press of undo takes an edit and its totals back together. **[A table that adds itself up →](docs/01-features/07-editing.md#a-table-that-adds-itself-up)**
 
-### Read a table as cards or a real board
+### Read a table as cards
 
-![The same records as a board: finished, reading and reference lanes side by side with their counts, each card the book's title over its other fields as small chips, and Board raised in the layout control](imgs/relational-board-3.png)
+![The same records as a grid of cards two across, each led by its title with its id, author, status, pages, read and due listed under it, and Cards marked in the bar with a Card fields button beside it](imgs/relational-cards-v4.png)
 
-Point at a table with a header row and a few body rows and a quiet bar appears above it: **Table**, **Cards**, **Board**, **Sort**, **Filter** and **Describe**. Leaftext works out what each column holds — numbers, dates, checkboxes, short repeated values, pictures, links into another table — and a cell's link can pull in the row it points at. On an unlocked page a board is worked where it stands: drag cards between lanes, add and rename lanes, and every move is an ordinary edit to the table that waits for Save. A `board:` line in the frontmatter keeps a note's tables opening as a board. **[Relational tables →](docs/01-features/08-relational-tables.md)**
+Point at a table with a header row and a few body rows and a quiet bar appears above it: **Table**, **Cards**, **Sort**, **Filter** and **Describe**. Leaftext works out what each column holds — numbers, dates, checkboxes, short repeated values, pictures, links into another table — and a cell's link can pull in the row it points at. **Cards** shows one card per record, and sorting or filtering never changes the file. **[Relational tables →](docs/01-features/08-relational-tables.md)**
 
 ### Draw a flowchart instead of typing one
 
