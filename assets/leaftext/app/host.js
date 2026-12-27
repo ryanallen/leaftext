@@ -47,6 +47,8 @@ export const COMMANDS = {
   setWispDiscordMember: [REFUSED, 'a published page has no wisp reading Discord'],
   setWispImessageMember: [REFUSED, 'a published page has no wisp reading iMessage'],
   wispImessagePrivacy: [REFUSED, 'a published page has no wisp reading iMessage'],
+  wispWatch: [REFUSED, 'a published page has no wisp for a watch to pair with'],
+  wispCharacter: [REFUSED, 'a published page has no wisp to wear a character'],
   wispPeople: [REFUSED, 'a published page has no wisp anyone could be let in to'],
   wispLetIn: [REFUSED, 'a published page has no wisp anyone could be let in to'],
   wispRefuse: [REFUSED, 'a published page has no wisp anyone could be let in to'],

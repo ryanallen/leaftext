@@ -46,6 +46,7 @@ Check whether a table, equation or diagram will still display correctly when you
 | Scripts and iframes stripped | [✅][l-inline-html] | [❌][o-iframes] | [❌][t-html] | [❌][c-seen] |
 | Accents through CJK | [✅][l-language] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Multi-byte safe editing | [✅][l-language] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
+| Custom heading anchors | [✅][l-headings] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Frontmatter
 
@@ -61,6 +62,7 @@ Check whether a table, equation or diagram will still display correctly when you
 | Broken frontmatter still renders | [✅][l-frontmatter] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Fields edited in place | [✅][l-frontmatter] | [✅][o-props] | [❌][t-seen] | [❌][c-seen] |
 | Poem meter beside title | [✅][l-frontmatter] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Frontmatter top sheet | [✅][l-frontmatter] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Code blocks
 
@@ -82,7 +84,6 @@ Check whether a table, equation or diagram will still display correctly when you
 | Drag row heights | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Double-click resets size | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Nested tables sized alone | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Striped theme rows | [✅][l-tables] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Formula cells kept right | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | One-cell tables as cards | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Table or card switch | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -93,14 +94,12 @@ Check whether a table, equation or diagram will still display correctly when you
 | Narrow tables become cards | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Small-capital card headings | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Full-window tables | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| One-cell writes keep padding | [✅][l-edit-table] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Short rows not padded | [✅][l-edit-table] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Nested tables edit cells | [✅][l-edit-table] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Widened tables stay centered | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Cards on muted lane | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Plain card labels | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Unheaded columns unlabeled | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Modifier wheel scrolls sideways | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Pinned widths never clip | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Copy and expand buttons | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Full-window glossary dimming | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -114,7 +113,6 @@ Check whether a table, equation or diagram will still display correctly when you
 | Ticked tasks dimmed | [✅][l-tasks] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Task due dates | [✅][l-tasks] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Colored by due date | [✅][l-tasks] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Quick date menu | [✅][l-tasks] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Undo date changes | [✅][l-tasks] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Typed dates validated | [✅][l-tasks] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 

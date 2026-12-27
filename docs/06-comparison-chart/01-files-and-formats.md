@@ -71,6 +71,7 @@ Start with the file you have. Check the rows for individual formats before relyi
 | Obfuscated fonts read | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | Picture-heavy books drawn | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | Outline, minimap, find, pager | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Declared book covers | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [✅][c-gui] |
 
 ## Kindle books
 
@@ -97,14 +98,12 @@ Start with the file you have. Check the rows for individual formats before relyi
 | Inline styles mapped | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | Byline skips drop cap | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Empty chapters skipped | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| SVG covers kept | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | Comic pages drawn once | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | Books open on cover | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | First page at top | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | Every chapter outlined | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [✅][c-viewer] |
 | Word counts in cards | [✅][l-hints] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Slide lists and tables | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Removed bullets drawn plain | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | OpenDocument list openings | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Cards only when cramped | [✅][l-tables] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Labels on bars | [✅][l-bars] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -216,6 +215,8 @@ Start with the file you have. Check the rows for individual formats before relyi
 | Hidden panels stay hidden | [✅][l-html] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Saved pages keep theme | [✅][l-html] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Sprite icons drawn | [✅][l-html] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| HTML in browser | [✅][l-opening-a-link-in-a-new-page] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Serve local site | [✅][l-html] | [❌][o-seen] | [❌][t-seen] | [✅][c-server] |
 
 ## Email
 
@@ -234,8 +235,6 @@ Start with the file you have. Check the rows for individual formats before relyi
 | Edit mail in place | [✅][l-eml] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Exact editable ranges | [✅][l-eml] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Controls dropped whole | [✅][l-eml] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Images from cid parts | [✅][l-eml] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Readable attachment sizes | [✅][l-eml] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Line endings kept | [✅][l-eml] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Eight-bit legacy bodies | [✅][l-eml] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
@@ -248,7 +247,6 @@ Start with the file you have. Check the rows for individual formats before relyi
 | Word tables drawn | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Every sheet as table | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Every slide drawn | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Master slide bullets | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Untitled slides titled | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Presentation builds | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Macros never run | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -266,7 +264,6 @@ Start with the file you have. Check the rows for individual formats before relyi
 | One zip reader | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Every zip member kind | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Unpacked only when read | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Oversized members refused | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Untouched parts copied exactly | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Word numbering read | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Removed bullets drawn plain | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -276,6 +273,8 @@ Start with the file you have. Check the rows for individual formats before relyi
 | Titles from placeholders | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Excel shared strings | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Cells saved inline | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Deck speaker notes | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Slide pictures and charts | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Encodings
 
@@ -298,11 +297,9 @@ Start with the file you have. Check the rows for individual formats before relyi
 
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
-| YAML bomb refused early | [✅][l-data] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Zip bombs refused | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Columns past XFD refused | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Rows capped at 16,384 | [✅][l-office] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Encrypted books named | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | Book paths contained | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Books size-capped | [✅][l-epub] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Fallback chains bounded | [✅][l-rendering] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -376,3 +373,6 @@ Start with the file you have. Check the rows for individual formats before relyi
 [c-seen]: ../05-compare.md#calibre
 [o-seen]: ../05-compare.md#obsidian
 [t-seen]: ../05-compare.md#typora
+[c-gui]: https://manual.calibre-ebook.com/gui.html
+[l-opening-a-link-in-a-new-page]: ../01-features/02-navigation.md#opening-a-link-in-a-new-page
+[c-server]: https://manual.calibre-ebook.com/server.html

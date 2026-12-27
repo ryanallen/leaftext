@@ -2,7 +2,7 @@
 
 > Find a preference or change a default
 
-Adjust each feature where you use it. For example, open the graph to change its size or use the palette to change the theme.
+Adjust each feature where you use it. For example, open the graph to change its size or choose Themes in More to change the theme.
 
 [Reading tools](#speed-reader) · [Wisp](#your-wisp) · [Updates](#updates) · [Data folders](#paths)
 
@@ -25,10 +25,6 @@ Open the home screen to check your version. You’ll find it at the bottom. [Det
 Each file has one job: your preferences, your recent files, your reading places, your Grove and your vaults.
 
 See [every file →](../09-details/settings.md#files)
-
-## Example
-
-An example `settings.json`, with every field explained, is on the details page. [Details →](../09-details/settings.md#example)
 
 ## Recents
 
@@ -76,7 +72,7 @@ The wand in the code view turns typing help on and off. [Details →](../09-deta
 
 ### Your wisp
 
-Your wisp is a bot of your own. Message it in Leaftext or connect Slack or Discord. On Mac you can also connect iMessage. It runs on the AI account and folder you choose. [Details →](../09-details/settings.md#your-wisp)
+Your wisp is a bot of your own. Message it in Leaftext or connect Slack or Discord. On Mac you can also connect iMessage, and you can pair an Apple Watch. It runs on the AI account and folder you choose. [Details →](../09-details/settings.md#your-wisp)
 
 ### Pager
 

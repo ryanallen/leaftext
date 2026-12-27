@@ -49,6 +49,8 @@ Choose an export format for a single file or compare ways to publish a folder.
 | Export bodies checked | [✅][l-images] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Picture addresses distrusted | [✅][l-images] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Exported minimap | [✅][l-export] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Deck export per slide | [✅][l-export] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Markdown export | [✅][l-export] | [❌][o-seen] | [✅][t-md-export] | [❌][c-seen] |
 
 ## The published site
 
@@ -62,7 +64,6 @@ Choose an export format for a single file or compare ways to publish a folder.
 | Mark pages on sites | [✅][l-site] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Sites follow theme | [✅][l-site] | [✅][o-publish] | [❌][t-seen] | [❌][c-seen] |
 | Steady reading width | [✅][l-site] | [✅][o-publish] | [❌][t-seen] | [❌][c-seen] |
-| App renderer draws | [✅][l-site] | [✅][o-publish] | [❌][t-seen] | [❌][c-seen] |
 | Baked front page | [✅][l-site] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Site heading anchors | [✅][l-site] | [✅][o-publish] | [❌][t-seen] | [❌][c-seen] |
 | Copyable code blocks | [✅][l-site] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -80,7 +81,6 @@ Choose an export format for a single file or compare ways to publish a folder.
 | Design system gallery | [✅][l-see-all] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Crawler and AI indexes | [✅][l-site] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Renderer compiled for web | [✅][l-site] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Same engine in browser | [✅][l-site] | [✅][o-publish] | [❌][t-seen] | [❌][c-seen] |
 | Pages served singly | [✅][l-html] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | History per heading | [✅][l-site] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Site name leads | [✅][l-site] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -124,3 +124,4 @@ Choose an export format for a single file or compare ways to publish a folder.
 [o-publish]: https://obsidian.md/help/publish
 [o-seen]: ../05-compare.md#obsidian
 [t-seen]: ../05-compare.md#typora
+[t-md-export]: https://support.typora.io/Markdown-Export/

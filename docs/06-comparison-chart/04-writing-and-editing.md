@@ -93,9 +93,9 @@ Compare editing a formatted page with changing its source. The saving section co
 | Enter splits paragraphs | [✅][l-email] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Move mail paragraphs | [✅][l-email] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Coded parts explained | [✅][l-email] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| No mail format bar | [✅][l-email] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Legacy charset preserved | [✅][l-email] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Missing characters named | [✅][l-email] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Edit whole emails | [✅][l-email] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Frontmatter fields
 
@@ -120,7 +120,7 @@ Compare editing a formatted page with changing its source. The saving section co
 | Only read names offered | [✅][l-fields] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Nested fields refused | [✅][l-fields] | [✅][o-props] | [❌][t-seen] | [❌][c-seen] |
 | Real dates checked | [✅][l-fields] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Obsidian types honored | [✅][l-fields] | [✅][o-props] | [❌][t-seen] | [❌][c-seen] |
+| Suggested field values | [✅][l-fields] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Deleting
 
@@ -183,6 +183,7 @@ Compare editing a formatted page with changing its source. The saving section co
 | Spaces written safely | [✅][l-pictures] | [✅][o-seen] | [✅][t-images] | [❌][c-seen] |
 | Delete from right-click | [✅][l-pictures] | [❌][o-seen] | [✅][t-images] | [❌][c-seen] |
 | Pasted pictures recognized | [✅][l-pictures] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
+| Drop pictures in | [✅][l-pictures] | [✅][o-attach] | [✅][t-images] | [❌][c-seen] |
 
 ## Badge and bar boxes
 
@@ -226,7 +227,6 @@ Compare editing a formatted page with changing its source. The saving section co
 | Row arithmetic formulas | [✅][l-formulas] | [✅][o-bases-formulas] | [❌][t-seen] | [❌][c-seen] |
 | Pick cells to total | [✅][l-formulas] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Number and rule together | [✅][l-formulas] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Totals kept right | [✅][l-formulas] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Quiet total bar | [✅][l-formulas] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Totals hold in sorts | [✅][l-formulas] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Hand-written TBLFM rules | [✅][l-formulas] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -266,6 +266,7 @@ Compare editing a formatted page with changing its source. The saving section co
 | Keyboard formatting | [✅][l-format-bar] | [✅][o-shortcuts] | [✅][t-keys] | [❌][c-seen] |
 | Backticks fenced safely | [✅][l-format-bar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | No empty formatting | [✅][l-format-bar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Button editor | [✅][l-format-bar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Comments
 
@@ -295,7 +296,6 @@ Compare editing a formatted page with changing its source. The saving section co
 | Undo file deletes | [✅][l-undo] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Per-document undo | [✅][l-undo] | [✅][o-seen] | [✅][t-seen] | [✅][c-edit] |
 | Redo keeps displaced | [✅][l-undo] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Save clears both | [✅][l-undo] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Typing runs grouped | [✅][l-undo] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Offsets checked | [✅][l-undo] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | One-byte task flips | [✅][l-undo] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -351,7 +351,6 @@ Compare editing a formatted page with changing its source. The saving section co
 | Every connector style | [✅][l-flow] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Line labels and stretch | [✅][l-flow] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Animated lines | [✅][l-flow] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Self-loops drawn | [✅][l-flow] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Subgraph directions | [✅][l-flow] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Quoted and Markdown labels | [✅][l-flow] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Colors carried through | [✅][l-flow] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -364,10 +363,7 @@ Compare editing a formatted page with changing its source. The saving section co
 | Fields in picker head | [✅][l-flow] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | More columns when short | [✅][l-flow] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Canvas press closes picker | [✅][l-flow] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Invisible hit lines | [✅][l-flow] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Lines brighten on hover | [✅][l-flow] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Hint names gestures | [✅][l-flow] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Self-loop support | [✅][l-flow] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Drop targets light | [✅][l-flow] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Pictures stay on shrink | [✅][l-flow] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Shape pictures redrawn | [✅][l-flow] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -499,8 +495,6 @@ Compare editing a formatted page with changing its source. The saving section co
 | Deeper headings stack | [✅][l-pinned] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Five rows maximum | [✅][l-pinned] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Click pinned heading | [✅][l-pinned] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Pinned in source | [✅][l-pinned] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Five-row source trail | [✅][l-pinned] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Typing help
 
@@ -549,11 +543,9 @@ Compare editing a formatted page with changing its source. The saving section co
 | Plain-word refusals | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Code edits as changes | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | First save asks | [✅][l-save] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Cell writes keep spacing | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Multi-block single undo | [✅][l-save] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Field edits undo once | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Block drags undo once | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Refused ticks restored | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Pending ticks keep Save | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | No redraw when unchanged | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Shared source buffer | [✅][l-save] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -586,7 +578,7 @@ Compare editing a formatted page with changing its source. The saving section co
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
 | Lens bar on tables | [✅][l-rdb-open] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Three table views | [✅][l-rdb-views] | [✅][o-bases-views] | [❌][t-seen] | [❌][c-seen] |
+| Table and card views | [✅][l-rdb-views] | [✅][o-bases-views] | [❌][t-seen] | [❌][c-seen] |
 | Sort and restore | [✅][l-rdb-views] | [✅][o-bases-views] | [❌][t-seen] | [❌][c-seen] |
 | Filter three ways | [✅][l-rdb-views] | [✅][o-bases-views] | [❌][t-seen] | [❌][c-seen] |
 | Several filters together | [✅][l-rdb-views] | [✅][o-bases-views] | [❌][t-seen] | [❌][c-seen] |
@@ -602,17 +594,16 @@ Compare editing a formatted page with changing its source. The saving section co
 | Cell pickers | [✅][l-rdb-edit] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Row link picker | [✅][l-rdb-pick] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | One undo per change | [✅][l-rdb-edit] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Types guessed from values | [✅][l-rdb-views] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Repeated values become choices | [✅][l-rdb-views] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | First column keys | [✅][l-rdb-relations] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Relations follow links | [✅][l-rdb-relations] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Rollup columns | [✅][l-rdb-relations] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Reciprocal columns | [✅][l-rdb-relations] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Multi-relation cells | [✅][l-rdb-relations] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Relation picker | [✅][l-rdb-edit] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Unknown types refused | [✅][l-rdb-describe] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Describe on command | [✅][l-rdb-describe] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Views survive redraw | [✅][l-rdb-views] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Web relational tables | [✅][l-on-a-published-site-and-in-an-embed] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Menus in the page
 
@@ -622,9 +613,7 @@ Compare editing a formatted page with changing its source. The saving section co
 | Link right-click menu | [✅][l-open-links] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | File right-click menu | [✅][l-file-actions] | [✅][o-explorer] | [✅][t-files] | [❌][c-seen] |
 | Folder right-click menu | [✅][l-file-actions] | [✅][o-explorer] | [✅][t-files] | [❌][c-seen] |
-| Picture right-click menu | [✅][l-picture-actions] | [✅][o-seen] | [✅][t-seen] | [✅][c-viewer] |
 | Tab right-click menu | [✅][l-tabs] | [✅][o-tabs] | [❌][t-seen] | [❌][c-seen] |
-| Task date menu | [✅][l-inline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Vault panel menu | [✅][l-vaults] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Insert row menu | [✅][l-adding] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Diagram export menu | [✅][l-flow-export] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -701,3 +690,4 @@ Compare editing a formatted page with changing its source. The saving section co
 [c-seen]: ../05-compare.md#calibre
 [o-seen]: ../05-compare.md#obsidian
 [t-seen]: ../05-compare.md#typora
+[l-on-a-published-site-and-in-an-embed]: ../01-features/08-relational-tables.md#on-a-published-site-and-in-an-embed

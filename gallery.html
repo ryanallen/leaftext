@@ -4995,6 +4995,8 @@
   --lt-white: #ffffff;
   --lt-spectrum-white: #ffffff;
   --lt-spectrum-black: #000000;
+  --lt-wisp-character: 96px;
+  --lt-character-ground: #000000;
   --lt-window-close: #e81123;
   --lt-window-close-foreground: #ffffff;
   --lt-pin-green: #8fcf8f;
@@ -20972,7 +20974,7 @@ p.shelf-foot {
 .wisp-runs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lt-space-6) var(--lt-space-12); margin-bottom: var(--lt-space-8); }
 .wisp-runs-part { display: inline-flex; align-items: center; gap: var(--lt-space-6); min-width: 0; }
 .wisp-runs-label { color: var(--lt-muted-foreground); font-size: var(--lt-text-12); }
-.wisp-runs-pick { min-width: 0; max-width: 36ch; padding: var(--lt-space-4) var(--lt-space-8); border: var(--lt-stroke-1) solid var(--lt-border); border-radius: var(--lt-radius-sm); background: var(--lt-surface-elevated); color: var(--lt-foreground); font-family: var(--app-font); font-size: var(--lt-text-12); }
+.wisp-runs-pick { min-width: 0; max-width: 36ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: var(--lt-space-4) var(--lt-space-8); border: var(--lt-stroke-1) solid var(--lt-border); border-radius: var(--lt-radius-sm); background: var(--lt-surface-elevated); color: var(--lt-foreground); font-family: var(--app-font); font-size: var(--lt-text-12); }
 .wisp-runs-pick:focus { border-color: var(--lt-border-strong); outline: none; }
 .wisp-runs-pick.is-none { color: var(--lt-danger); }
 .wisp-row-runs { flex: 0 1 55%; min-width: 0; overflow: hidden; color: var(--lt-muted-foreground); font-size: var(--lt-text-11); text-overflow: ellipsis; white-space: nowrap; }
@@ -20980,7 +20982,7 @@ p.shelf-foot {
 .wisp-chat-head { display: flex; flex: none; align-items: center; gap: var(--lt-space-8); height: var(--lt-space-48); padding: 0 var(--lt-space-12); border-bottom: var(--lt-stroke-1) solid var(--lt-border); }
 .wisp-chat-mark { color: var(--lt-foreground); }
 .wisp-chat-name { color: var(--lt-foreground); font-size: var(--lt-text-14); font-weight: var(--lt-weight-700); white-space: nowrap; }
-.wisp-chat-runs { flex: 1 1 auto; min-width: 0; overflow: hidden; color: var(--lt-muted-foreground); font-size: var(--lt-text-12); text-overflow: ellipsis; white-space: nowrap; }
+.wisp-chat-runs { flex: 1 1 0; min-width: 0; overflow: hidden; color: var(--lt-muted-foreground); font-size: var(--lt-text-12); text-overflow: ellipsis; white-space: nowrap; }
 /* Over the whole console, so its presses stand over the agent's own screen as well as the chat; the console keeps its terminal and chat below it. */
 .wisp-chat-head.is-over-console { position: absolute; top: var(--console-inset-top); left: var(--lt-space-8); right: var(--lt-space-8); z-index: 6; box-sizing: border-box; background: var(--lt-markdown-background); }
 .wisp-chat-head .theme-mode-btn { flex: none; white-space: nowrap; }
@@ -21006,6 +21008,13 @@ p.shelf-foot {
 .wisp-check-all { margin-top: var(--lt-space-8); }
 /* The same rows held in an agent account's Connections view in the New menu, inset to the menu's own rows. */
 .agent-connections { min-width: 0; padding: 0 var(--lt-space-8) var(--lt-space-6); }
+/* The character stands over the message box's top right corner and takes no room of its own, so the box growing under the typing carries it up. */
+.wisp-character-stand { position: relative; flex: none; height: 0; pointer-events: none; }
+.wisp-character { position: absolute; right: var(--lt-space-16); bottom: var(--lt-space-8); width: var(--lt-wisp-character); height: var(--lt-wisp-character); overflow: hidden; border-radius: var(--lt-radius-4xl); background: var(--lt-character-ground); }
+.wisp-character-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wisp-character-clip.is-front { z-index: 1; }
+/* The room it stands in, kept under the last line so it never covers one. */
+.console-chat-turns.has-wisp-character { padding-bottom: calc(var(--lt-wisp-character) + var(--lt-space-24)); }
 /* The Scheduled page: drawn in the main area where Home is, its list, templates and a task's own page. The form New task, a template or Edit opens stands in the Scheduled task sheet; its frame is in sheets.css, its fields here. */
 .schedule-page { box-sizing: border-box; width: min(860px, calc(100% - 40px)); height: 100%; margin: 0 auto; padding: var(--lt-space-32) 0; overflow-y: auto; color: var(--lt-foreground); font-family: var(--app-font); font-size: var(--lt-text-14); }
 .schedule-head { margin-bottom: var(--lt-space-16); }
@@ -23116,9 +23125,9 @@ header.top:has(#familyPick) {
 </div>
 <div class="tabs" role="tablist">
 <button type="button" role="tab" data-panel="colors" aria-selected="true" aria-controls="colors">Colors <b>94</b></button>
-<button type="button" role="tab" data-panel="values" aria-selected="false" aria-controls="values">Values <b>221</b></button>
+<button type="button" role="tab" data-panel="values" aria-selected="false" aria-controls="values">Values <b>223</b></button>
 <button type="button" role="tab" data-panel="icons" aria-selected="false" aria-controls="icons">Icons <b>120</b></button>
-<button type="button" role="tab" data-panel="interface" aria-selected="false" aria-controls="interface">Interface <b>222</b></button>
+<button type="button" role="tab" data-panel="interface" aria-selected="false" aria-controls="interface">Interface <b>223</b></button>
 </div>
 </header>
 <section class="panel" id="colors" role="tabpanel">
@@ -23434,6 +23443,8 @@ header.top:has(#familyPick) {
 <div class="value"><code>lt-white</code><code>#ffffff</code></div>
 <div class="value"><code>lt-spectrum-white</code><code>#ffffff</code></div>
 <div class="value"><code>lt-spectrum-black</code><code>#000000</code></div>
+<div class="value"><code>lt-wisp-character</code><code>96px</code></div>
+<div class="value"><code>lt-character-ground</code><code>#000000</code></div>
 <div class="value"><code>lt-window-close</code><code>#e81123</code></div>
 <div class="value"><code>lt-window-close-foreground</code><code>#ffffff</code></div>
 <div class="value"><code>lt-pin-green</code><code>#8fcf8f</code></div>
@@ -23931,6 +23942,10 @@ header.top:has(#familyPick) {
 <section class="part">
 <header><h3>Wisp chat head</h3><code class="built">.wisp-chat-head</code><span class="built">wisp.js, over the whole of the wisp's own standing console — its chat, or the agent's own screen when the chat cannot draw it — which the wisp's row brings forward as its chat: the mark, the wisp's name, what it runs on and where it works, New chat, which stops the chat standing and starts the wisp on a fresh conversation, Close, which stops the chat and leaves the wisp and its chats, and Settings, which opens the wisp's sheet; the chat's held prompt sits under it</span></header>
 <div class="stage"><div class="wisp-chat-head" style="max-width:640px"><span class="wisp-chat-mark">✦</span><span class="wisp-chat-name">Wisp</span><span class="wisp-chat-runs">Codex · Work · scholar-work</span><button type="button" class="theme-mode-btn">New chat</button><button type="button" class="theme-mode-btn">Close</button><button type="button" class="theme-mode-btn">Settings</button></div></div>
+</section>
+<section class="part">
+<header><h3>Wisp character</h3><code class="built">.wisp-character</code><span class="built">wisp-character.js, over the message box of the wisp's own chat once a character's folder is chosen: 96 pixels square on black, two players taking turns under one another so nothing shows at a join, listening while the agent asks, thinking while it works, wearing the mood of its answer or speaking it, asleep while the wisp is dark; still.png alone for somebody who asked for less motion, nothing playing while the chat is out of sight, and has-wisp-character on the chat's turns keeps room for it under the last line</span></header>
+<div class="stage"><div style="position:relative;height:112px;max-width:320px"><div class="wisp-character"><span class="wisp-character-clip is-front"></span></div></div></div>
 </section>
 <section class="part">
 <header><h3>Wisp runs on</h3><code class="built">.wisp-runs</code><span class="built">wisp.js, at the head of the wisp's sheet under its name: Runs on, a list of every account the New menu lists, and Works in, the folder its agent starts in, pressed to choose one in the system's folder window; either reads in red while nothing is chosen</span></header>

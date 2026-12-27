@@ -14,7 +14,7 @@ Change each option where you use it. The desktop app keeps those choices in your
 
 | Setting | Options | Default | Where the control is |
 | --- | --- | --- | --- |
-| [Theme](#theme) | Amaranth, Arabica, Bloodleaf, Fern, Ginger, GitHub, Goldenrod, Halcyon, Nightshade, Pippin, Sage, Random | Random | Themes in **More**, at the foot of the icon rail |
+| [Theme](#theme) | Any [theme family](../01-features/06-themes.md#families) you have, or Random | Random | Themes in **More**, at the foot of the icon rail |
 | [Appearance](../01-features/06-themes.md#appearance) | System, Light, Dark, Daylight | Daylight | The same [theme picker](../01-features/06-themes.md#choose) |
 | [Graph size](#graph-size) | Focus, Medium, Large, Everything | Focus | The [graph](../01-features/03-library.md#graph) view's own toolbar |
 | [Calendar date](#calendar-date) | Changed, Made, or a date field written in the vault | Due | The [calendar](../01-features/03-library.md#calendar) sheet |
@@ -23,7 +23,7 @@ Other preferences are saved here but set where they apply. They are the [Home bo
 
 **Speed Reader** is a reading-view tool on the [floating toolbar](../01-features/02-navigation.md#the-floating-toolbar), a way of reading rather than a setting to hunt for. It saves to the same file as the rest. The code view's [typing help](../01-features/07-editing.md#typing-help) wand works the same way: toggled where it applies, saved here.
 
-The [pager](#pager) stopped being a choice and is always on; the [minimap](#minimap) is put away and brought back by dragging the page's right edge, and that is saved here.
+The [pager](#pager) is always on; the [minimap](#minimap) is put away and brought back by dragging the page's right edge, and that is saved here.
 
 One preference is not saved here at all, because it is your system's: [Reduce Motion](#reduce-motion).
 
@@ -48,7 +48,7 @@ The version you run is at the foot of the home screen ([Updates](#updates)) and 
 | `{config_dir}/profile.json` | [Your Grove](../01-features/09-progress.md#where-it-is-kept): counts of what you do in Leaftext and the switch that turns the record off, never a file name or a word of a document |
 | `{config_dir}/reading-places.json` | How far you have read each document, for the [ribbon bookmark](../01-features/04-minimap.md#the-ribbon-bookmark): the document's path, the block and point in it you reached — in a book, the chapter and how far into it — the share of the page it occupied, and when you last read further. Older entries with only a share still open. It keeps the 1,000 documents you read most recently, and **Remove bookmark** deletes one |
 | `{config_dir}/growth-log.jsonl` | Every gain [your Grove](../01-features/09-progress.md#see-xp-as-it-lands) has kept, one line each with the time it happened on your own clock, what you did and what it was worth — never a file name or a word of a document. It is trimmed back to its newest 20,000 lines when it passes 3 MB |
-| `{config_dir}/mcp.json` | Kept for outside tool servers, in the `mcpServers` shape. No part of Leaftext reads this file or starts a server yet — [outside tools are still coming](../05-compare.md#outside-tools-through-mcp). When they arrive it is read from this folder alone, never from a vault, a document or a link, and a server is switched off with `"disabled": true` rather than deleted. A server names either a `command` the app starts or a `url` it reaches over HTTPS, never both, and an address may carry a `clientId` for a sign-in server that will not let the app register itself. An address is signed in through your own browser, and that sign-in is kept in the machine's credential store, never in this file — which is why a `headers` entry is refused |
+| `{config_dir}/mcp.json` | A list of outside tool servers. Nothing in Leaftext reads it. An agent in a console uses the tool servers in its own settings |
 | `{data_dir}/agent-accounts.json` | The names you give [Claude Code and Codex accounts](../01-features/10-agents.md#the-agents-status-under-its-console), keyed by agent and account folder |
 | `{data_dir}/manifest.db` | The [vaults](../01-features/03-library.md#vaults) you have named, and which one is active |
 | `{data_dir}/spoken-audio` | Completed ElevenLabs passages and their word timing, kept until you forget that account in the speaker's voice list |
@@ -220,7 +220,7 @@ Move or close a Home box from the quiet controls on its heading; the small plus 
 
 ### Your wisp
 
-- Your wisp is Leaftext's bot: an agent you talk to from Slack, Discord or iMessage. Its row is at the head of the conversations in the library pane, and pressing it opens its chat. That is the conversation its own console holds, drawn like every chat. Its message box takes a pasted picture, files, dictation and commands.
+- Your wisp is Leaftext's bot: an agent you talk to from Slack, Discord, iMessage or your Apple Watch. Its row is at the head of the conversations in the library pane, and pressing it opens its chat. That is the conversation its own console holds, drawn like every chat. Its message box takes a pasted picture, files, dictation and commands.
 
   A head over the chat names the wisp, what it runs on and where it works, and **Settings** there opens its sheet. With nothing chosen to run on or work in, the row opens the sheet instead
 - Its name is Wisp until you type another over it at the head of the sheet; a blank name goes back to Wisp. Saved as `wisp_name`, empty for Wisp
@@ -256,6 +256,18 @@ Move or close a Home box from the quiet controls on its heading; the small plus 
 
   It then answers you in its direct messages and in every text channel of every server it is in, as a reply, with no @ needed. A channel named after one of your skills hands its messages to that skill. Saved as `wisp_discord_member`; the token stays in the system's credential store
 - **Whether it listens**: from launch, while it is lit, Slack, Discord and iMessage each write one line to the app's journal. It says the service is listening, or what it lacks, such as nobody named under **Who may talk**. It writes again only when that changes, and a Discord refusal that repeats every minute is written once until it changes or clears.
+- **Apple Watch**: talk to your wisp from your wrist and hear it answer. What you say lands in the wisp's own chat, and each step and answer shows on the watch as it shows here. The watch app is not in the App Store yet.
+
+  The watch reaches this computer through [Tailscale Funnel](https://tailscale.com/kb/1223/funnel), which you turn on yourself. **Give it an address** on the **Apple Watch** row of **Connections** shows the steps. It lets anybody on the internet reach that one address, and only your paired watch is answered.
+
+  Then press **Pair a watch**. The row shows an address and an eight-character code to type on the watch. The code lasts five minutes, and five wrong tries end it. One watch is paired at a time, and **Forget** ends it at once. The watch is heard only while the wisp is lit.
+
+  An answer to words said on the watch is spoken aloud there. If the wisp is stopped on a question at the computer, the watch says so. Give the wisp another agent or folder while a message is still waiting, and the watch asks you to send it again.
+
+  Saved as `wisp_watch`, a fingerprint of the watch's key that cannot be turned back into the key
+- **A character**: a folder of short clips your wisp acts with, standing over its message box and on the watch. Press **Choose a folder** on the **Character** row. It rests, listens, thinks and speaks as the wisp does, and wears the feeling an answer ends on. **Remove** brings the star back, and the folder is never changed.
+
+  The folder needs `idle.mp4`. Every other clip is optional and named after what it acts out: `sleep`, `listening`, `thinking`, `speaking`, `happy`, `laughing`, `love`, `sad`, `angry`, `surprised`, `celebrating`, `tapped` and `error`. A mood may have a way in and a way out, such as `thinking-in.mp4` and `thinking-out.mp4`. `still.png` is shown instead when your computer asks for less motion. Saved as `wisp_character`
 - **Voice notes**: a voice note you send your wisp in Slack or Discord is turned into words by ElevenLabs' speech-to-text, using the key you gave **Read aloud**. The wisp answers *Heard:* and the words, then answers them. With no key kept it says so and runs nothing.
 
   The clip is fetched for that one request, at most 25 MB, and not kept; a Slack token needs `files:read` to fetch it
@@ -267,7 +279,7 @@ Move or close a Home box from the quiet controls on its heading; the small plus 
 
   Saved as `wisp_people`; codes are never written down
 - Its light is the dot at the sheet's top right and at the end of its row. Unlit on every copy, and while it is unlit your wisp makes no outside call at all; press the dot to turn it on. Saved as `bot_enabled`
-- Its **Connections** tab has a row each for Slack and Discord, and on a Mac one for iMessage. **Enter token** on Slack's row, and **Keep** in Discord's **Get token** guide, take a key into the system's credential store — never into `settings.json` — and the row then offers **Forget**.
+- Its **Connections** tab has a row each for Slack, Discord, your Apple Watch and its character, and on a Mac one for iMessage. **Enter token** on Slack's row, and **Keep** in Discord's **Get token** guide, take a key into the system's credential store — never into `settings.json` — and the row then offers **Forget**.
 
   **Check everything** asks every service at once and writes what each said on its row, giving each ten seconds; while the wisp is unlit it checks nothing
 - **Keep running when you close the window**, the switch under its name, is on by default. Closing the last window hides Leaftext behind its icon in the notification area or menu bar, so your wisp keeps working. Quit on the icon, or the quit key, ends Leaftext. Off, closing the last window quits. Saved as `keep_running`
@@ -366,14 +378,13 @@ These are the details behind [Installation](../02-installation.md).
 - The Windows installer shows one screen: the install folder, with **Change...** to pick another. Later updates keep it where you chose.
 - There is no elevation prompt and no confirmation screen. Leaftext installs for the current user, then the setup window closes and Leaftext opens in its place.
 - The installer adds one Start Menu entry and no desktop shortcut. Drag it to the desktop or taskbar if you want it there.
-- Copies from v0.1.364 or earlier installed into `C:Program Files` for the whole computer. A per-user installer has no authority to remove one, so uninstall it from **Settings → Apps** first.
+- Copies from v0.1.364 or earlier installed into `C:\Program Files` for the whole computer. A per-user installer has no authority to remove one, so uninstall it from **Settings → Apps** first.
 - A computer once given the older `.msi` installer shows two **Leaftext** rows in Installed apps, since each installer registers its own. Both use the same folder, so there is one copy. Remove the row with the older version.
 
 ### The first-launch warnings
 
-- Apple charges a yearly fee to have an app notarized. Leaftext is free and not enrolled, so macOS treats it like everything unnotarized. Nothing was scanned and nothing was flagged.
-- The Terminal command `xattr -cr` removes the "downloaded from the internet" tag macOS puts on the file. You do this once per installed app.
-- Windows warns because the installer is not signed with a paid certificate. Browsers press hard on an unsigned `.exe`, so expect to choose Keep there too.
+- The Mac app and its disk image carry the developer's Apple Developer ID and Apple's notarization. On first open, the Mac asks only whether to open an app from the internet.
+- The Windows app and its installer are signed through Microsoft, so Windows names Ryan Allen as the publisher. Windows can still warn about a new release until enough people have run it, because its reputation builds over time.
 
 ### File associations
 

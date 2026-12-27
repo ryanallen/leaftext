@@ -45,7 +45,6 @@ Look up a shortcut or compare how each reader handles tabs, links and long pages
 | Open any file | [✅][l-appbar] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Export button | [✅][l-appbar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | No settings button | [✅][l-appbar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Bell only for updates | [✅][l-appbar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Own title bar | [✅][l-appbar] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Mac dots in place | [✅][l-appbar] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Chevron overflow menu | [✅][l-appbar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -58,7 +57,6 @@ Look up a shortcut or compare how each reader handles tabs, links and long pages
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
 | Reading, source, graph | [✅][l-toolbar] | [✅][o-edit] | [❌][t-seen] | [❌][c-seen] |
-| Sliding pill bounce | [✅][l-toolbar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Moves on press | [✅][l-toolbar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Tools tray nub | [✅][l-toolbar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Padlock and wand tray | [✅][l-toolbar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -115,7 +113,6 @@ Look up a shortcut or compare how each reader handles tabs, links and long pages
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
 | Open beside from tab | [✅][l-split] | [✅][o-tabs] | [❌][t-seen] | [❌][c-seen] |
-| Side-by-side keyboard shortcut | [✅][l-split] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Open beside from library | [✅][l-split] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Drag tab right | [✅][l-split] | [✅][o-tabs] | [❌][t-seen] | [❌][c-seen] |
 | Columns keep own place | [✅][l-split] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -129,7 +126,6 @@ Look up a shortcut or compare how each reader handles tabs, links and long pages
 | Live source beside page | [✅][l-source-pair] | [✅][o-edit] | [❌][t-seen] | [❌][c-seen] |
 | Tabs belong to columns | [✅][l-split] | [✅][o-tabs] | [❌][t-seen] | [❌][c-seen] |
 | Pressed strip draws there | [✅][l-split] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Drag between strips | [✅][l-split] | [✅][o-tabs] | [❌][t-seen] | [❌][c-seen] |
 | One tab, both views | [✅][l-split] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Keyed card named | [✅][l-split] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Four rounded corners | [✅][l-split] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -156,9 +152,7 @@ Look up a shortcut or compare how each reader handles tabs, links and long pages
 | Minimap moves recorded | [✅][l-history] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Nearest glossary wins | [✅][l-glossary] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Failed lookup stops spinner | [✅][l-glossary] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Back steps remember place | [✅][l-history] | [✅][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | Behind links land right | [✅][l-history] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Renames through history | [✅][l-history] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Failed opens dropped | [✅][l-history] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Home screen
@@ -180,7 +174,6 @@ Look up a shortcut or compare how each reader handles tabs, links and long pages
 | Missing files dropped | [✅][l-recent] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Duplicates collapsed | [✅][l-recent] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Show-all sheet | [✅][l-recent] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Voices rotate per visit | [✅][l-recent] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Counts read naturally | [✅][l-recent] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Home web address | [✅][l-home-address] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
@@ -205,7 +198,6 @@ Look up a shortcut or compare how each reader handles tabs, links and long pages
 | Gutter thickens in place | [✅][l-scrollbars] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | App scrolls show bar | [✅][l-scrollbars] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Table edges fade | [✅][l-scrollbars] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Always-shown bars honored | [✅][l-scrollbars] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Find
 
@@ -232,13 +224,13 @@ Look up a shortcut or compare how each reader handles tabs, links and long pages
 | Replace one match | [✅][l-find] | [✅][o-seen] | [✅][t-search] | [❌][c-seen] |
 | Replace all, one undo | [✅][l-find] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Says when more remain | [✅][l-find] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Every match cursors | [✅][l-find] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Extra cursors clicked | [✅][l-find] | [✅][o-cursors] | [❌][t-seen] | [❌][c-seen] |
 | Split replace refused | [✅][l-find] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Highlights change nothing | [✅][l-find] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Wrap fallback | [✅][l-find] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Replace behind padlocks | [✅][l-find] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Own source-view find | [✅][l-find] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
+| Rendered multiple cursors | [✅][l-find] | [✅][o-cursors] | [❌][t-seen] | [❌][c-seen] |
 
 ## Outline
 
@@ -254,7 +246,6 @@ Look up a shortcut or compare how each reader handles tabs, links and long pages
 | Data and email outlines | [✅][l-outline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Long outlines windowed | [✅][l-outline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Arrow and page keys | [✅][l-outline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| First row is title | [✅][l-outline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | One size per level | [✅][l-outline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Footnote headings skipped | [✅][l-outline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Lone title, no outline | [✅][l-outline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -270,8 +261,6 @@ Look up a shortcut or compare how each reader handles tabs, links and long pages
 | Never blocks page | [✅][l-pager] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Hover card with length | [✅][l-pager] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Middle and right click | [✅][l-pager] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Hover names neighbor | [✅][l-pager] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Middle-click opens behind | [✅][l-pager] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Launch paths keep pager | [✅][l-pager] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Link hints
@@ -372,8 +361,8 @@ Look up a shortcut or compare how each reader handles tabs, links and long pages
 | Found walking up | [✅][l-glossary] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Hand-linked glossary terms | [✅][l-glossary] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Relative glossary links | [✅][l-glossary] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Matched across whitespace | [✅][l-glossary] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Define a word | [✅][l-define] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Glossary word forms | [✅][l-glossary] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Reload
 

@@ -64,7 +64,7 @@ A folder steps in right there, the sheet staying open, and New then starts in it
 | [Deleting](#deleting-asks-first-and-can-be-taken-back) | Delete asks before it goes, and offers the file back for a few seconds afterward — on the message, or with Ctrl+Z |
 | [Folder actions](#folders-and-the-space-around-them) | Right-click a folder on this computer — or the empty space in its pane — to make a file or a folder in it, paste, export it as a site, reveal it, or see its properties. A Books online category offers Open folder only |
 | [Calendar](#calendar) | A month, week or day of the vault's documents by when they were changed, made or dated; pick a day and its documents are listed under the month |
-| [Where the launchers went](#where-the-launchers-went) | Themes, Scheduled tasks, Calendar and your Grove are rows of More at the foot of the icon rail; Favorites and Recent are the pane's Pinned and Recent |
+| [What More holds](#what-more-holds) | Themes, Scheduled tasks, Calendar and your Grove are rows of More at the foot of the icon rail; Favorites and Recent are the pane's Pinned and Recent |
 | [Console](#console) | A command line for the folder shown in the library, opened from **New** in the icon rail or in the vault picker |
 | [Narrow windows](#narrow-windows) | Too tight for a pane beside the page? The library slides in over it as a full-width sheet |
 
@@ -100,7 +100,7 @@ A window dragged out of another starts in the vault it came from, and two window
 
 ### The bubble on your first launch
 
-A name and a caret is not much to go on. So the first time you open Leaftext with the pane showing, a small bubble points a chevron at the vault picker. It says **"Choose a vault and browse its folders here."**
+The first time you open Leaftext with the pane showing, a small bubble points a chevron at the vault picker. It says **"Choose a vault and browse its folders here."**
 
 It goes the moment you point at the row, and it never comes back — pressing the row does the same.
 
@@ -108,11 +108,9 @@ The bubble ignores the pointer, so moving across it neither removes the words no
 
 One bubble per launch at most, with a quiet launch in between, and nothing at all once you have met them. With the pane shut there is no bubble, and that launch is not spent — you get it the next time the pane is open.
 
-Anything that stands over the whole window takes it down while it is up.
-
 The glossary, the theme picker, the start screen's list and the flowchart editor all slide over the window. A [picture](../01-features/01-rendering.md#images), [table](../01-features/07-editing.md#inline-editing-the-reading-view) or [diagram](../01-features/01-rendering.md#mermaid-diagrams) opened on the whole window covers it too. A bubble left standing would point at a covered button, with no way to reach it.
 
-So the bubble steps aside, unmet, and returns beside its button once the last cover has gone. One cover opened over another keeps it away until both have gone. The launch is not spent, and the promise is still there to meet.
+So the bubble steps aside, unmet, and returns beside its button once the last cover has gone. One cover opened over another keeps it away until both have gone.
 
 ### Your first vault
 
@@ -288,7 +286,7 @@ While a document is in front, the sidebar holds its [outline](../01-features/02-
 
 ### File types
 
-The pane lists every file in the folder, the way Explorer or Finder does, in the folder's own order.
+The vault picker lists every file in the folder, the way Explorer or Finder does, in the folder's own order.
 
 The ones Leaftext opens read normally. That covers Markdown (`.md`, `.markdown`, `.mdown`, `.mdc`), including a [Cursor](https://cursor.com) project rule with a [field block](../01-features/07-editing.md#the-fields-at-the-top-of-a-note) at the top.
 
@@ -422,8 +420,6 @@ In Books online, a category's right-click menu offers **Open folder** only; the 
 
 The site's `index.html` opens directly from your disk and works on a static web host. It keeps links between exported documents, their pictures, diagrams and Previous and Next links, with one shared `assets` folder. A folder with a README uses it as its index; another folder gets a contents page.
 
-To put the site in team-docs, copy the exported folder into `public/docs/<slug>/` and point that repository's `staticPath` at its `index.html`.
-
 ### Picking several files
 
 Hold `Ctrl` (`Cmd` on a Mac) and click rows to pick them one at a time. Hold `Shift` and click to pick every row from the last one you clicked. Picked rows are tinted and outlined; the row of the document you have open keeps its own tint as well.
@@ -452,7 +448,7 @@ Over the open document, a dropped file is written into it as a reference, at the
 
 | The open document | A file | A picture |
 | --- | --- | --- |
-| Markdown | `[name](../01-features/path)` | `![name](../01-features/path)` |
+| Markdown | `[name](path)` | `![name](path)` |
 | HTML | `<a href="path">name</a>` | `<img src="path" alt="name">` |
 | XML | `<link href="path"/>` | `<img src="path"/>` |
 | JSON | `{ "$ref": "path" }` | the same |
@@ -620,7 +616,7 @@ The cross beside the day's name clears the day and leaves the month up. A search
 
 The keyboard works the month too. The arrows move a day or a week, Home and End reach the week's edges, and Page Up and Page Down turn the month. Enter or Space picks, and Escape closes the sheet.
 
-The calendar reads only the vault's text already held in memory, and it stays current: a file changed, made or re-dated while the sheet is open is counted again. Outside a vault there is no Calendar button.
+The calendar reads only the vault's text already held in memory, and it stays current: a file changed, made or re-dated while the sheet is open is counted again. Outside a vault, More has no Calendar row.
 
 ## Other names
 
@@ -660,8 +656,6 @@ A [tag](../GLOSSARY.md#tag) such as `#work` or `#work/reports` draws as a small 
 Tags in prose and the field block belong to the same set. A field value may include its leading `#` or leave it out. Tags inside code, link words, addresses, brace syntax and heading-only wiki references stay text.
 
 A tag needs a letter. A number on its own, or numbers held together by slashes or dashes as in `#2/` or `#2-`, is not a tag. A slash at a tag's end is not part of it. Outside a vault, tags still draw as tags.
-
-![Searching for a parent tag finds both the note with that tag and a note with a nested tag](../../imgs/tags-search-after-rename-v4.png)
 
 In the desktop app, right-click a tag for **Search for this tag** or **Rename everywhere…**. Enter the new name and choose whether to include nested tags. Leaftext counts the files before asking you to confirm. A rename keeps each note's encoding, line endings, quotes and other words. Save or discard unsaved edits in affected notes first.
 
@@ -747,7 +741,7 @@ They are found wherever a reader can click one: `[text](https://…)`, `<https:/
 
 ## GitHub sync
 
-![A vault's settings panel showing the connected GitHub repository address with Sync, Sync automatically and Change repo under it, and the sync button at the end of the Library row carrying a count of changes waiting to be pushed](../../imgs/github-sync-v2.png)
+![A vault's settings panel showing the connected GitHub repository address with Sync, Sync automatically and Change repo under it, and the sync button at the right of the top bar carrying a count of changes waiting to be pushed](../../imgs/github-sync-v3.png)
 
 A vault can be a git repository that pushes to GitHub. Open a vault's settings from the switcher to see where it stands.
 
@@ -823,11 +817,11 @@ The button says so too, for as long as it lasts. It turns red and reads **Stoppe
 
 Every failed sync writes one line into the [journal](../01-features/05-settings.md#journal), naming the vault, the step, how git ended and everything it said. So a sync that stopped while you were away leaves something to read. A sync that worked writes nothing.
 
-A **sync button appears at the end of the Library row** whenever there is work that has not reached GitHub, carrying the count.
+A **sync button appears at the right of the app bar** whenever there is work that has not reached GitHub, carrying the count.
 
 It spins as long as the sync really runs. Opening the vault's settings mid-sync keeps it spinning and the panel's rows dimmed, so a second sync cannot start. A vault too large to stage quickly is never cut off part way, since that would lock the repository.
 
-**Resting on it while it spins shows the upload's progress**, in a bar under the Library row. It reads the count and percentage git reports, such as `283 of 827 · 34%`. Keyboard focus opens the same bar, a press still does nothing, and a step with nothing to count draws no bar.
+**Resting on it while it spins shows the upload's progress**, in a bar under the button. It reads the count and percentage git reports, such as `283 of 827 · 34%`. Keyboard focus opens the same bar, a press still does nothing, and a step with nothing to count draws no bar.
 
 It fades out still spinning — more slowly under [Reduce Motion](../01-features/05-settings.md#reduce-motion), which slows every spinner rather than stopping it — and a growl in the corner says where the push landed.
 
@@ -891,7 +885,7 @@ The pane keeps up with changes on disk, so a file you just created shows up with
 - A [graph of one document](#graph) holds nothing in memory to patch, so it is simply read again. That is a folder listing and a file per link, cheap enough not to cache. It cannot go stale, and a redraw that produces the same picture never reaches the screen.
 - The [sync count](#syncing) is re-read too, after a change to any file in the vault. It is also re-read whenever the window is focused, which catches a commit made in a terminal. Such a commit writes only the repository's bookkeeping, which the watcher ignores.
 
-## Where the launchers went
+## What More holds
 
 Themes, Scheduled tasks, the Calendar and the Grove are rows of [More](../01-features/02-navigation.md#more), at the foot of the icon rail, sorted by what is in front. The Calendar sits beside a vault document, Scheduled tasks beside an agent while a dated checkbox is open. Themes and the Grove appear everywhere.
 
@@ -997,9 +991,9 @@ An agent that asks something while it starts, such as Codex offering its own upd
 
 A chat in the chat column comes back after Leaftext restarts, even one closed while its agent was still asking a startup question.
 
-A chat whose agent is still running brings that console forward instead. Nothing has to be closed. A chat at rest and out of sight for ten minutes, with its answer seen, is stopped for you, unless another agent waits on it. One that could not be stopped then is asked about again ten minutes later. Its row stays where it was.
+A chat whose agent is still running brings that console forward instead. Nothing has to be closed. A chat at rest and out of sight for ten minutes, with its answer seen, is stopped for you. It is left running where another agent waits on it or nothing has been said in it yet. One that could not be stopped then is asked about again ten minutes later. Its row stays where it was.
 
-Press **Library** for the files, and again for the chats; the files come back just where you left them. An agent whose saved list cannot be read says so in a line of its own rather than leaving its conversations out without a word.
+An agent whose saved list cannot be read says so in a line of its own rather than leaving its conversations out without a word.
 
 Each row has a three-dot button that shows when the pointer is over it, and the same menu opens on a right-click. Every entry carries its letter at the right, and pressing that letter while the menu is open picks it:
 
@@ -1109,7 +1103,7 @@ The sheet is not saved. It describes the current view rather than a preference, 
 | The pane's vault introduction | Shown once, to a reader with no vault outside their cloud folders; retired by picking a folder or opening the vault list |
 
 > [!NOTE]
-> `manifest.db` keeps its name from when it held a file index. It no longer does — anything that reads a document reads the disk. What it holds now is the list of folders you called vaults, which is why losing it loses that list.
+> `manifest.db` is the list of folders you called vaults, so losing it loses that list.
 
 ## Next
 

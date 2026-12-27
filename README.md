@@ -6,8 +6,6 @@ Pick a chief of staff to coordinate Claude Code, Codex and Antigravity.
 
 Free · Windows 10+ and macOS Universal · **[Installation help](docs/02-installation.md#install)**
 
-> **Read this if you're on a Mac.** macOS refuses the first launch of any app Apple hasn't been paid to vouch for, and Leaftext is free, so it hasn't. Nothing was scanned and nothing was found. Let it through once — **System Settings → Privacy & Security → Open Anyway** — and it opens normally from then on. [The four clicks, spelled out →](docs/02-installation.md#mac-blocks-the-first-launch)
-
 **[Get started →](docs/03-quickstart.md)** · **[Read the docs →](docs/)** · **[This site on GitHub →](https://github.com/ryanallen/leaftext)**
 
 ## Working together
@@ -43,27 +41,6 @@ Every feature is an app you open in the same window.
 ## How Leaftext compares
 
 [Compare agent apps](docs/05-agent-apps.md) or [compare readers and editors](docs/05-compare.md#the-chart).
-
-## Find it fast
-
-| If you want to… | Go to |
-| --- | --- |
-| Compare agent apps, readers and editors | [How Leaftext compares](#how-leaftext-compares) |
-| Run several AI agents that work together | [Run your agents as a team](#run-your-agents-as-a-team) |
-| Talk to your own bot from Slack, Discord or iMessage | [Your own bot](#your-own-bot) |
-| See what it looks like | [Read your files](#read-your-files) |
-| Read a file without leaving the terminal | [Read it at your prompt too](#read-it-at-your-prompt-too) |
-| Open a Word, Excel or PowerPoint file | [Word, Excel and PowerPoint files](#word-excel-and-powerpoint-files) |
-| Write in the page, not in an editor | [Write where you read](#write-where-you-read) |
-| Search your notes and see how they link | [Keep a library](#keep-a-library) |
-| Work beside AI | [Built to work beside AI](#built-to-work-beside-ai) |
-| Find a word in the document you are reading | [Search everything you've written](#search-everything-youve-written) |
-| Keep your place across long documents | [Move around](#move-around) |
-| Change the look | [Make it yours](#make-it-yours) |
-| Check network access | [Your thoughts stay yours](#your-thoughts-stay-yours) |
-| Install it | [Install it](#install-it) |
-| Learn the whole app | [Learn it](#learn-it) |
-| Build it from source | [Development](#development) |
 
 ## Run your agents as a team
 
@@ -113,7 +90,7 @@ An `.eml` from Gmail, Outlook, or Apple Mail opens as the message it carries: he
 
 ### HTML as the page it is
 
-A saved report, exported note, or hand-written `.html` page opens as the page its own CSS draws — its colors, its type, its layout, its sticky headers — with nothing to press and nothing to turn off. It runs no script and reaches no network address; what it may read is the folder it sits in. Find, the outline, the minimap and the right-click menu all still work on it, and the source view keeps the original file for editing. **[HTML →](docs/01-features/01-rendering.md#html-files)**
+A saved report, exported note, or hand-written `.html` page opens as the page its own CSS draws — its colors, its type, its layout, its sticky headers — with nothing to press and nothing to turn off. In the desktop app its own scripts run too, and nothing on it can reach the app or your other files. Find, the outline, the minimap and the right-click menu all still work on it, and the source view keeps the original file for editing. **[HTML →](docs/01-features/01-rendering.md#html-files)**
 
 ### Plain text, exactly as you typed it
 
@@ -209,15 +186,13 @@ Search notes, follow links, and find free books from Internet Archive, Open Libr
 
 ![The folder sheet open under the folder's name at the top of the window: the vaults down the left, then the path to the folder and the row saying how it is sorted, and the folder's rows with + New over them; the document stays in front under its own tab](imgs/library-v10.png)
 
-A side pane that browses one folder at a time, with a breadcrumb that always says where you are. Name a folder a **vault** and it becomes the thing search and syncing work over; the same switcher over the start screen takes you back from Library. Nothing is crawled, and nothing is written into your folder. **[Library →](docs/01-features/03-library.md#vaults)**
-
-The button that changes where the list is rooted is a caret and a mark, which says nothing on its own — so the first time you open the pane, one small bubble points at it and then never appears again. **[The first-launch bubble →](docs/01-features/03-library.md#the-bubble-on-your-first-launch)**
+The vault picker in the middle of the app bar browses one folder at a time, with the path above it. Name a folder a **vault** and it becomes the thing search and syncing work over. Nothing is crawled, and nothing is written into your folder. **[Library →](docs/01-features/03-library.md#vaults)**
 
 Until you have a vault the start screen offers to add your notes folder, and the pane says once what one buys you. Both go for good the moment there is one. **[Your first vault →](docs/01-features/03-library.md#your-first-vault)**
 
 Put a date on a checkbox and the start screen keeps a box of everything in the vault still open, nearest due first, over Recent and Favorites. Press a row and you land on that checkbox. Move or close Home boxes directly from their headings, or use the small plus below them to add a Web address box; the order stays across launches. **[Home screen →](docs/01-features/02-navigation.md#recent-files)** **[Scheduled tasks →](docs/01-features/03-library.md#scheduled-tasks)**
 
-Open the calendar at the foot of the library and a month of the vault shows which days its documents were changed, made or dated. Pick a day and the pane lists them. **[Calendar →](docs/01-features/03-library.md#calendar)**
+Open **Calendar** in **More** and a month of the vault shows which days its documents were changed, made or dated. Pick a day to list them. **[Calendar →](docs/01-features/03-library.md#calendar)**
 
 ### Browse Project Gutenberg
 
@@ -243,25 +218,15 @@ The [graph view](docs/01-features/03-library.md#graph) maps the links between yo
 
 ### Push a vault to GitHub
 
-![A vault's settings panel showing the connected GitHub repository, and the sync button at the end of the Library row carrying a count of changes waiting to be pushed](imgs/github-sync-v2.png)
+![A vault's settings panel showing the connected GitHub repository, and the sync button at the right of the top bar carrying a count of changes waiting to be pushed](imgs/github-sync-v3.png)
 
-A vault can be a git repository that pushes to GitHub. GitHub sync runs the `git` you installed. A sync button appears on the Library row whenever there's work that hasn't reached GitHub, and one vault can turn on automatic sync, which sends once your changes stop. **[GitHub sync →](docs/01-features/03-library.md#github-sync)**
+A vault can be a git repository that pushes to GitHub. GitHub sync runs the `git` you installed. A sync button appears in the app bar whenever there's work that hasn't reached GitHub, and one vault can turn on automatic sync, which sends once your changes stop. **[GitHub sync →](docs/01-features/03-library.md#github-sync)**
 
 ## Built to work beside AI
 
 ### Have an AI tool make the hard words readable
 
-![A glossary term underlined in a paragraph, with its entry open in a bottom sheet sliding up over the page, the document still visible behind it](imgs/glossary-sheet-v3.png)
-
-Ask the AI tool you already use to write a `GLOSSARY.md` beside a book, a manual or a folder of notes — a heading for each hard term and a short entry under it. Leaftext underlines every one of those terms wherever it appears, in a book's chapters, a Word file or your own notes, and opens its entry in a sheet over the page, so you learn the word without losing your place. **[Write a glossary →](docs/01-features/02-navigation.md#author-a-glossary)**
-
-### One set of words for a whole team
-
-The same file keeps a team's words from drifting. When everybody's notes link one entry, a term means one thing, and whoever reads it — a person or the AI tool that wrote it — reads the same definition.
-
-### Coming next
-
-Leaftext does not yet start outside tool servers through MCP for an agent of its own. It is on the roadmap, and [the chart that sets Leaftext beside Obsidian, Typora and Calibre](#how-leaftext-compares) marks it as coming, with a source for every other check and cross. Highlighting a word in a book and pressing **Define** already has an agent write it into the book's glossary. **[Define a word in a book →](docs/01-features/10-agents.md#define-a-word-in-a-book)** · **[Its sources →](docs/05-compare.md)**
+Ask the AI tool you already use to write a `GLOSSARY.md` beside a book, a manual or a folder of notes — a heading for each hard term and a short entry under it. It works in a book's chapters, a Word file or your own notes. Or highlight a word in a book and press [**Define**](docs/01-features/10-agents.md#define-a-word-in-a-book) to have an agent write it into the book's glossary. **[Write a glossary →](docs/01-features/02-navigation.md#author-a-glossary)**
 
 ## Move around
 
@@ -299,7 +264,7 @@ Write one `GLOSSARY.md` and every mention of a defined term, across every docume
 
 ### Settings you can read, where you need them
 
-There's no settings panel to hunt through. Every control stands where it applies: the palette at the foot of the library pane for [theme and appearance](docs/01-features/06-themes.md#choose), the [graph](docs/01-features/03-library.md#graph)'s own toolbar for how big a map to draw. Leaftext saves settings in a JSON file. **[Settings →](docs/01-features/05-settings.md)**
+There's no settings panel to hunt through. Every control stands where it applies: **Themes** in **More** for [theme and appearance](docs/01-features/06-themes.md#choose), the [graph](docs/01-features/03-library.md#graph)'s own toolbar for how big a map to draw. Leaftext saves settings in a JSON file. **[Settings →](docs/01-features/05-settings.md)**
 
 ## Your thoughts stay yours
 
@@ -307,7 +272,7 @@ See [Privacy](docs/07-privacy.md) for details about network access.
 
 ### What reaches the network
 
-Leaftext checks for updates and loads fonts. Each agent uses its own provider. See [Privacy](docs/07-privacy.md) before sharing files with an agent.
+Each agent uses its own provider, so what you share with one can reach it. Leaftext itself uses the network for:
 
 - **The release check** — it asks GitHub whether a newer version exists.
 - **Updates** download the installer for your computer.
@@ -337,24 +302,15 @@ Leaftext is free. **[Download for Windows](https://github.com/ryanallen/leaftext
 2. Open it. Drag the leaf app onto the **Applications** folder beside it.
 3. Eject the disk image, then open **Leaftext** from Applications.
 
-#### First launch — macOS will refuse it
+#### First launch
 
-![The macOS System Settings Privacy & Security pane scrolled to the Security section, where a line names Leaftext as blocked with an Open Anyway button beside it](imgs/install-mac-open-anyway.png)
-
-Expected. Apple charges a yearly fee to notarize an app; Leaftext is free and isn't enrolled, so macOS blocks anything unnotarized on sight. Nothing was scanned and nothing was found. Let it through once:
-
-1. Double-click **Leaftext**, then click **Done** on the refusal.
-2. Open **System Settings** → **Privacy & Security**.
-3. Scroll to the bottom. Click **Open Anyway** on the line naming Leaftext.
-4. Confirm with Touch ID or your password, then click **Open**.
-
-Every launch after that is an ordinary double-click. On macOS 12 and earlier it's shorter: right-click the app → **Open** → **Open**. If the **Open Anyway** button never appears, open Terminal and run `xattr -cr /Applications/leaftext.app` instead. **[More detail →](docs/02-installation.md#mac-blocks-the-first-launch)**
+Leaftext is signed with its developer's Apple Developer ID and notarized by Apple. The first time you open it, macOS asks once whether to open an app downloaded from the internet: click **Open**. Every launch after that is an ordinary double-click.
 
 ### Windows
 
-![The Windows protected your PC dialog with More info already expanded: leaftext beside App, Unknown publisher beside Publisher, and Run anyway next to Don’t run at the foot](imgs/install-windows-v2.png)
+![Windows' Open File security warning for the downloaded installer, naming Ryan Allen as the publisher, with Run and Cancel buttons](imgs/install-windows-signed.png)
 
-Grab the 64-bit installer and run it. If a full-screen **Windows protected your PC** box appears, click **More info** → **Run anyway** — the installer isn't signed with a paid certificate. It installs just for you, with no admin prompt. Here by default, though **Change...** puts it anywhere you like and updates keep it there:
+Grab the 64-bit installer and run it. The installer and the app are signed, so when Windows asks whether to run a file from the internet, it names Ryan Allen as the publisher: click **Run**. It installs just for you, with no admin prompt. Here by default, though **Change...** puts it anywhere you like and updates keep it there:
 
 ```text
 %LOCALAPPDATA%\Programs\leaftext\bin\leaftext.exe
@@ -390,7 +346,7 @@ New here? The **[Quickstart](docs/03-quickstart.md)** gets you reading in a coup
 | [Themes](docs/01-features/06-themes.md) | The eighteen families and the six earned ones, appearance, fonts, diagram colors |
 | [Editing](docs/01-features/07-editing.md) | Inline editing, the block gutter, the flowchart editor, code view, save |
 | [Relational tables](docs/01-features/08-relational-tables.md) | RDB views, relations, sorting, filtering and optional table descriptions |
-| [Your Grove](docs/01-features/09-progress.md) | The reading record at the library's foot, and the switch that turns it off |
+| [Your Grove](docs/01-features/09-progress.md) | The reading record in **More**, and the switch that turns it off |
 | [Get help](docs/04-help.md) | Where to ask a question, what to say when you ask, and what these pages already answer |
 | [Glossary](docs/GLOSSARY.md) | Every word Leaftext uses for a part of itself |
 

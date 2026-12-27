@@ -44996,6 +44996,7 @@ function setConsoleActivity(id, entry, activity) {
   if (entry.activity === activity) return;
   entry.activity = activity;
   if (activity === 'working') entry.worked = true;
+  drawWispCharacter(id, entry);
   if (!entry.agent) markConsoleTab(id, entry);
   reportConsoleAgent(id, entry);
 }
@@ -51039,7 +51040,7 @@ function wispServiceSaid(id) {
   return { words: 'No key yet.', tone: '' };
 }
 
-function wispServicesHtml() {
+function wispServicesHtml(own = false) {
   const rows = WISP_SERVICES.map(([id, name]) => {
     const said = wispServiceSaid(id);
     const open = wispKeys.open === id;
@@ -51060,7 +51061,7 @@ function wispServicesHtml() {
   const error = wispKeys.error ? `<p class="wisp-empty wisp-service-said is-bad" role="alert">${escapeText(wispKeys.error)}</p>` : '';
   const checking = wispKeys.checking ? ' disabled' : '';
   const check = `<button type="button" class="theme-mode-btn wisp-check-all" data-wisp-service-press="check"${checking}>${wispKeys.checking ? 'Checking…' : 'Check everything'}</button>`;
-  return `<div class="wisp-services">${rows}${wispImessageRowHtml()}</div>${error}${check}`;
+  return `<div class="wisp-services">${rows}${wispImessageRowHtml()}${own ? wispWatchRowHtml() + wispCharacterRowHtml() : ''}</div>${error}${check}`;
 }
 
 function memberFieldHtml(id) {
@@ -51078,6 +51079,50 @@ function wispImessageRowHtml() {
   const guide = '<button type="button" class="theme-mode-btn" data-wisp-service-press="guide" data-wisp-service="imessage">How to set up iMessage</button>';
   return `<div class="wisp-service"><span class="wisp-service-name">iMessage</span><span class="wisp-service-said ${said.tone}">${escapeText(said.words)}</span>${member}${guide}${privacy}${forget}</div>`;
 }
+
+const wispWatch = { state: null, at: 0, ticking: 0 };
+function wispWatchLeft() {
+  const left = Math.max(0, Math.round((wispWatch.state?.seconds || 0) - (Date.now() - wispWatch.at) / 1000));
+  return `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} left`;
+}
+function wispWatchRowHtml() {
+  if (!newMenuHostAnswers('wispWatch')) return '';
+  const state = wispWatch.state || {};
+  const press = (how, words) => `<button type="button" class="theme-mode-btn" data-wisp-service-press="${how}" data-wisp-service="watch">${words}</button>`;
+  const said = (html, tone = '') => `<span class="wisp-service-said${tone}"${tone ? ' role="alert"' : ''}>${html}</span>`;
+  const mono = (words) => `<span class="wisp-person-code">${escapeText(words)}</span>`;
+  const address = press('guide', 'Give it an address');
+  const pair = press('watch-pair', 'Pair a watch');
+  let row = said(escapeText(state.ended || 'No watch yet.')) + address + pair;
+  if (state.error || state.trouble) row = said(escapeText(state.error || state.trouble), ' is-bad') + address + pair;
+  else if (state.code && !state.address) row = said('This computer has no address your watch can reach yet.') + address + press('watch-cancel', 'Cancel');
+  else if (state.code) row = said(`On your watch, type ${mono(state.address)} and ${mono(state.code)} <span data-wisp-watch-left="1">${wispWatchLeft()}</span>`) + press('watch-cancel', 'Cancel');
+  else if (state.paired) row = said(escapeText(state.heard ? `Paired. Last heard ${state.heard}.` : 'Paired.')) + press('watch-forget', 'Forget');
+  return `<div class="wisp-service" data-wisp-watch="1"><span class="wisp-service-name">Apple Watch</span>${row}</div>`;
+}
+
+window.leafWispWatch = (state) => {
+  wispWatch.state = state || null;
+  wispWatch.at = Date.now();
+  const row = wispSheetBody && wispSheetBody.querySelector('[data-wisp-watch]');
+  if (row) row.outerHTML = wispWatchRowHtml();
+  clearInterval(wispWatch.ticking);
+  wispWatch.ticking = state && state.code ? setInterval(tickWispWatch, 1000) : 0;
+};
+function tickWispWatch() {
+  const left = wispSheetBody && wispSheetBody.querySelector('[data-wisp-watch-left]');
+  if (left) left.textContent = wispWatchLeft();
+}
+function askWispWatch(press) {
+  if (newMenuHostAnswers('wispWatch')) send({ command: 'wispWatch', press });
+}
+
+const WISP_WATCH_STEPS = [
+  { title: 'Install Tailscale', words: 'Install Tailscale on this computer and sign in.', presses: [{ words: 'Open Tailscale', url: 'https://tailscale.com/download' }] },
+  { title: 'Allow Funnel', words: 'In Tailscale’s admin page, allow Funnel for this computer.', presses: [{ words: 'Open the admin page', url: 'https://login.tailscale.com/admin/acls' }] },
+  { title: 'Turn it on', words: 'In a terminal, run this:', code: 'tailscale funnel --bg --https=10000 47318' },
+  { title: 'Pair', words: 'Press Pair a watch. The address shows beside the code.' },
+];
 
 const WISP_IMESSAGE_STEPS = [
   { title: 'Why your wisp needs its own Apple ID', words: 'If you text the same Apple ID your Mac’s Messages uses, the wisp’s answers come back to it as your messages and it answers itself. Give it an account of its own, and text that account from your phone.' },
@@ -51099,13 +51144,15 @@ const WISP_DISCORD_STEPS = [
 const WISP_GUIDES = {
   imessage: { title: 'How to set up iMessage', steps: WISP_IMESSAGE_STEPS, mac: true },
   discord: { title: 'Get your Discord bot token', steps: WISP_DISCORD_STEPS, key: 'discord', field: 'Paste the bot token', empty: 'Paste the bot token first.' },
+  watch: { title: 'Give your computer an address your watch can reach', steps: WISP_WATCH_STEPS, note: 'This lets anybody on the internet reach the address. Only your paired watch is answered.' },
 };
 function wispGuideHtml(guide) {
   const press = (one) => one.privacy
     ? `<button type="button" class="theme-mode-btn" data-wisp-guide-privacy="true">${escapeText(one.words)}</button>`
     : `<button type="button" class="theme-mode-btn" data-wisp-guide-url="${escapeAttr(one.url)}">${escapeText(one.words)}</button>`;
-  const steps = guide.steps.map((step) => `<li><p><strong>${escapeText(step.title)}</strong></p><p>${escapeText(step.words)}</p>${(step.presses || []).map(press).join(' ')}</li>`).join('');
-  if (!guide.key) return `<ol>${steps}</ol>`;
+  const steps = guide.steps.map((step) => `<li><p><strong>${escapeText(step.title)}</strong></p><p>${escapeText(step.words)}</p>${step.code ? `<p><span class="wisp-person-code">${escapeText(step.code)}</span></p>` : ''}${(step.presses || []).map(press).join(' ')}</li>`).join('');
+  const note = guide.note ? `<p class="wisp-empty">${escapeText(guide.note)}</p>` : '';
+  if (!guide.key) return `<ol>${steps}</ol>${note}`;
   
   const field = `<input class="wisp-service-key" type="password" autocomplete="off" spellcheck="false" data-wisp-guide-key="${guide.key}" aria-label="${escapeAttr(guide.title)}" placeholder="${escapeAttr(guide.field)}">`;
   const keep = '<button type="button" class="theme-mode-btn" data-wisp-guide-keep="true">Keep</button>';
@@ -51260,6 +51307,10 @@ function onWispServicePress(event) {
     send({ command: 'wispImessagePrivacy' });
   } else if (how === 'guide') {
     openWispGuide(service);
+  } else if (how.startsWith('watch-')) {
+    askWispWatch(how.slice('watch-'.length));
+  } else if (how.startsWith('character-')) {
+    askWispCharacter(how.slice('character-'.length));
   } else if (how === 'forget-member') {
     delete wispKeys.checks[service];
     wisp.members[service] = '';
@@ -51413,7 +51464,7 @@ function onWispPersonPress(event) {
 }
 function wispTabHtml(tab) {
   if (tab === 'people') return wispPeopleHtml();
-  if (tab === 'connections') return wispServicesHtml();
+  if (tab === 'connections') return wispServicesHtml(true);
   return `<p class="wisp-empty">${escapeText(WISP_EMPTY[tab] || '')}</p>`;
 }
 function drawWispSheet() {
@@ -51521,6 +51572,7 @@ function moveWispTo(path) {
 
 window.leafWispConsole = (id, forward) => {
   wisp.console = Number(id) || 0;
+  if (wisp.console && !WISP_CHARACTER.asked) askWispCharacter('state');
   if (forward && wisp.console && !window.leafPressConsoleTab(wisp.console)) send({ command: 'focusConsole', id: wisp.console });
   drawWispChatHeads();
   markWispRow();
@@ -51537,7 +51589,7 @@ function wispChatHeadHtml() {
   const runs = wispRunsWords();
   const folder = wisp.folder ? wispFolderWords(wisp.folder) : 'No folder chosen';
   const before = runs.endsWith(` · ${folder}`) ? runs.slice(0, -folder.length) : `${runs} · `;
-  return `<span class="wisp-chat-mark" aria-hidden="true">✦</span><span class="wisp-chat-name">${escapeText(wispName())}</span><span class="wisp-chat-runs">${escapeText(before.replace(/ · $/, ''))}</span><button type="button" class="wisp-runs-pick" data-wisp-works-in="1" title="${escapeAttr(wisp.folder ? `Works in ${wisp.folder}: press to move it` : 'Choose the folder your wisp works in')}">${escapeText(folder)}</button><button type="button" class="theme-mode-btn" data-wisp-new-chat="1" title="Start the wisp on a fresh conversation">New chat</button><button type="button" class="theme-mode-btn" data-wisp-close="1" title="Stop this chat; the wisp and its chats stay">Close</button><button type="button" class="theme-mode-btn" data-wisp-settings="1">Settings</button>`;
+  return `<span class="wisp-chat-mark" aria-hidden="true">✦</span><span class="wisp-chat-name">${escapeText(wispName())}</span><span class="wisp-chat-runs" title="${escapeAttr(before.replace(/ · $/, ''))}">${escapeText(before.replace(/ · $/, ''))}</span><button type="button" class="wisp-runs-pick" data-wisp-works-in="1" title="${escapeAttr(wisp.folder ? `Works in ${wisp.folder}: press to move it` : 'Choose the folder your wisp works in')}">${escapeText(folder)}</button><button type="button" class="theme-mode-btn" data-wisp-new-chat="1" title="Start the wisp on a fresh conversation">New chat</button><button type="button" class="theme-mode-btn" data-wisp-close="1" title="Stop this chat; the wisp and its chats stay">Close</button><button type="button" class="theme-mode-btn" data-wisp-settings="1">Settings</button>`;
 }
 
 function newWispChat() {
@@ -51549,6 +51601,7 @@ function newWispChat() {
 }
 
 function drawWispChatHead(id, entry) {
+  drawWispCharacter(id, entry);
   const layer = entry.layer;
   if (!layer) return;
   if (!isWispConsole(id)) {
@@ -51614,6 +51667,8 @@ function openWispSheet() {
   dismissGlossary();
   if (wispSheet.hidden) wisp.lastFocus = document.activeElement;
   askWispKeys();
+  askWispWatch('state');
+  askWispCharacter('state');
   
   if (newMenuHostAnswers('agentLaunch')) agentLaunchAsk('state').then(() => drawWisp());
   drawWispSheet();
@@ -51688,6 +51743,241 @@ if (consoleRecentsBand) {
     if (event.target.closest('[data-wisp-open]')) openWispChat();
   });
 }
+
+
+const WISP_CHARACTER = { state: null, asked: false };
+
+const WISP_LASTING_MOODS = ['idle', 'sleep', 'listening', 'thinking', 'sad', 'angry', 'speaking'];
+
+const WISP_CHARACTER_HURRY = 4;
+
+const WISP_SPEAKING_MS = { least: 2000, most: 8000, letter: 50 };
+
+function wispCharacterChosen() {
+  return Boolean(WISP_CHARACTER.state && WISP_CHARACTER.state.name);
+}
+function askWispCharacter(press, path) {
+  if (!newMenuHostAnswers('wispCharacter')) return;
+  WISP_CHARACTER.asked = true;
+  send({ command: 'wispCharacter', press, ...(path ? { path } : {}) });
+}
+
+window.leafWispCharacter = (state) => {
+  WISP_CHARACTER.state = state || null;
+  const row = wispSheetBody && wispSheetBody.querySelector('[data-wisp-character]');
+  if (row) row.outerHTML = wispCharacterRowHtml();
+  drawWispChatHeads();
+};
+window.leafWispCharacterChosen = (path) => {
+  if (path) askWispCharacter('take', path);
+};
+function wispCharacterRowHtml() {
+  if (!newMenuHostAnswers('wispCharacter')) return '';
+  const state = WISP_CHARACTER.state || {};
+  const press = (how, words) => `<button type="button" class="theme-mode-btn" data-wisp-service-press="character-${how}" data-wisp-service="character">${words}</button>`;
+  const words = state.error || state.name || 'No character yet. Your chat shows a star.';
+  const said = `<span class="wisp-service-said${state.error ? ' is-bad' : ''}"${state.error ? ' role="alert"' : ''}>${escapeText(words)}</span>`;
+  const presses = state.name ? press('choose', 'Change') + press('remove', 'Remove') : press('choose', 'Choose a folder');
+  return `<div class="wisp-service" data-wisp-character="1"><span class="wisp-service-name">Character</span>${said}${presses}</div>`;
+}
+
+
+const wispClipName = (clip) => clip.mood + clip.part;
+const wispHasClip = (mood, part) => WISP_CHARACTER.state.clips.includes(mood + part);
+const wispWanted = (act) => act.once || act.lasting;
+function wispWants(act, mood) {
+  if (WISP_LASTING_MOODS.includes(mood)) {
+    act.lasting = mood;
+    act.once = '';
+  } else act.once = mood;
+}
+
+function wispClipBegan(act, clip) {
+  if (clip.mood !== act.once) return;
+  act.once = '';
+  act.lasting = 'idle';
+}
+function wispFirstClip(mood) {
+  const part = ['-in', ''].find((each) => wispHasClip(mood, each));
+  return part === undefined ? null : { mood, part };
+}
+function wispClipAfter(act, clip) {
+  const wanted = wispWanted(act);
+  if (clip.part !== '-out') {
+    if (clip.mood === wanted && WISP_LASTING_MOODS.includes(clip.mood) && wispHasClip(clip.mood, '')) return { mood: clip.mood, part: '' };
+    if (wispHasClip(clip.mood, '-out')) return { mood: clip.mood, part: '-out' };
+  }
+  return wispFirstClip(wanted) || { mood: 'idle', part: '' };
+}
+
+function wispClipHurries(act, clip) {
+  const wanted = wispWanted(act);
+  if (clip.mood === wanted || !wispFirstClip(wanted)) return false;
+  return wanted !== 'idle' || (WISP_LASTING_MOODS.includes(clip.mood) && clip.part === '');
+}
+
+function makeWispCharacter(entry) {
+  const stand = document.createElement('div');
+  stand.className = 'wisp-character-stand';
+  const box = document.createElement('div');
+  box.className = 'wisp-character';
+  box.setAttribute('aria-hidden', 'true');
+  const still = document.createElement('img');
+  still.className = 'wisp-character-clip';
+  still.alt = '';
+  still.src = `${WISP_CHARACTER.state.address}still.png`;
+  box.appendChild(still);
+  stand.appendChild(box);
+  const made = { stand, box, address: WISP_CHARACTER.state.address, still: groveMotionReduced(), videos: [], front: 0, now: null, due: false, seen: false, act: { lasting: 'idle', once: '' }, heard: null, thinking: false, speaking: 0, watch: null };
+  if (!made.still) {
+    for (const at of [0, 1]) made.videos.push(makeWispPlayer(made, at));
+    box.append(...made.videos);
+    
+    made.watch = new IntersectionObserver((entries) => {
+      made.seen = entries[entries.length - 1].isIntersecting;
+      runWispCharacter(made);
+    });
+    made.watch.observe(box);
+  }
+  const view = entry.chatView;
+  view.box.insertBefore(stand, view.box.querySelector('.console-composer'));
+  view.list.classList.add('has-wisp-character');
+  return made;
+}
+function makeWispPlayer(made, at) {
+  const video = document.createElement('video');
+  video.className = 'wisp-character-clip';
+  video.muted = true;
+  video.playsInline = true;
+  video.preload = 'auto';
+  video.disablePictureInPicture = true;
+  video.addEventListener('ended', () => {
+    if (at !== made.front) return;
+    made.due = true;
+    turnWispPlayers(made);
+  });
+  
+  for (const ready of ['canplay', 'seeked']) video.addEventListener(ready, () => turnWispPlayers(made));
+  
+  video.addEventListener('error', () => stopWispPlayers(made));
+  return video;
+}
+function stopWispPlayers(made) {
+  made.still = true;
+  if (made.watch) made.watch.disconnect();
+  for (const video of made.videos) video.remove();
+  made.videos = [];
+}
+function dropWispCharacter(entry) {
+  const made = entry.wispCharacter;
+  if (!made) return;
+  entry.wispCharacter = null;
+  clearTimeout(made.speaking);
+  stopWispPlayers(made);
+  made.stand.remove();
+  if (entry.chatView) entry.chatView.list.classList.remove('has-wisp-character');
+}
+const wispCharacterRuns = (made) => made.seen && !document.hidden && !made.still;
+function loadWispClip(made, video, clip) {
+  const name = wispClipName(clip);
+  if (video.dataset.clip === name) {
+    
+    if (video.currentTime) video.currentTime = 0;
+    return;
+  }
+  video.dataset.clip = name;
+  video.src = `${made.address}${name}.mp4`;
+}
+
+function lineWispCharacter(made) {
+  if (!made.now) return;
+  loadWispClip(made, made.videos[1 - made.front], wispClipAfter(made.act, made.now));
+  made.videos[made.front].playbackRate = wispClipHurries(made.act, made.now) ? WISP_CHARACTER_HURRY : 1;
+}
+function turnWispPlayers(made) {
+  if (!made.due || made.still) return;
+  const clip = wispClipAfter(made.act, made.now);
+  const next = made.videos[1 - made.front];
+  if (next.dataset.clip !== wispClipName(clip) || next.readyState < 2 || next.seeking) return;
+  made.due = false;
+  made.front = 1 - made.front;
+  beginWispClip(made, clip);
+}
+function beginWispClip(made, clip) {
+  made.now = clip;
+  wispClipBegan(made.act, clip);
+  made.videos.forEach((video, at) => video.classList.toggle('is-front', at === made.front));
+  playWispFront(made);
+  lineWispCharacter(made);
+}
+function playWispFront(made) {
+  
+  if (wispCharacterRuns(made)) made.videos[made.front].play()?.catch?.(() => {});
+}
+function runWispCharacter(made) {
+  if (made.still) return;
+  if (!wispCharacterRuns(made)) {
+    for (const video of made.videos) video.pause();
+    return;
+  }
+  if (!made.now) {
+    const clip = { mood: 'idle', part: '' };
+    loadWispClip(made, made.videos[made.front], clip);
+    beginWispClip(made, clip);
+  } else if (!made.due) {
+    playWispFront(made);
+    lineWispCharacter(made);
+  }
+}
+function askWispMood(made, mood) {
+  if (wispWanted(made.act) === mood) return;
+  wispWants(made.act, mood);
+  if (!made.still) lineWispCharacter(made);
+}
+
+function wispLastAnswer(entry) {
+  const last = (entry.chatRecord?.events || []).findLast((event) => ['prompt', 'tool', 'reply'].includes(event.k));
+  return last && last.k === 'reply' && last.last ? last : null;
+}
+
+function followWisp(entry, made) {
+  const answer = wispLastAnswer(entry);
+  const rest = wisp.lit ? 'idle' : 'sleep';
+  if (entry.activity === 'needs') {
+    askWispMood(made, 'listening');
+  } else if (entry.activity === 'working' && !answer) {
+    made.thinking = true;
+    clearTimeout(made.speaking);
+    made.speaking = 0;
+    askWispMood(made, 'thinking');
+  } else if (answer && made.thinking) {
+    made.thinking = false;
+    const once = answer.mood && !WISP_LASTING_MOODS.includes(answer.mood);
+    askWispMood(made, answer.mood || 'speaking');
+    if (!once) {
+      const { least, most, letter } = WISP_SPEAKING_MS;
+      made.speaking = setTimeout(() => {
+        made.speaking = 0;
+        askWispMood(made, wisp.lit ? 'idle' : 'sleep');
+      }, Math.min(most, Math.max(least, String(answer.text || '').length * letter)));
+    }
+  } else if (!made.speaking && !made.act.once) {
+    
+    askWispMood(made, rest);
+  }
+}
+
+function drawWispCharacter(id, entry) {
+  const wanted = isWispConsole(id) && wispCharacterChosen() && entry.chatView;
+  const made = entry.wispCharacter;
+  if (made && (!wanted || made.address !== WISP_CHARACTER.state.address)) dropWispCharacter(entry);
+  if (!wanted) return;
+  if (!entry.wispCharacter) entry.wispCharacter = makeWispCharacter(entry);
+  followWisp(entry, entry.wispCharacter);
+}
+document.addEventListener('visibilitychange', () => {
+  for (const entry of consoleLayers.values()) if (entry.wispCharacter) runWispCharacter(entry.wispCharacter);
+});
 
 var libraryNav = document.getElementById('libraryNav');
 var librarySearchRow = document.getElementById('librarySearchRow');

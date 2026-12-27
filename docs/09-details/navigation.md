@@ -155,7 +155,7 @@ A Mac dialog has no such list, so it shows everything. That gives the same answe
 
 ### Export the page
 
-The export button in the app bar — shown only while a rendered document is in front of you — asks where the file goes, and which kind of file it is. On Windows the save window carries every kind it can write, and the row you choose decides the kind; the ending decides only when you choose All files.
+The export button at the top of the page shows only while a rendered document is in front of you. It asks where the file goes, and which kind of file it is. On Windows the save window carries every kind it can write, and the row you choose decides the kind; the ending decides only when you choose All files.
 
 On a Mac that window shows no format at all, so a short menu asks first and the window then carries the one you picked. Either way the list is the one the app can actually write on the machine you are on.
 
@@ -165,13 +165,13 @@ A page whose [diagrams](../01-features/01-rendering.md#mermaid-diagrams) are not
 
 The reading spinner stands over the page meanwhile: a few seconds for a dozen diagrams, about fifteen for two hundred. The save window opens when it is done.
 
-**PDF document** writes a slide deck with one page per slide. Each page follows the deck?s own shape, growing to fit the tallest slide when needed, and keeps the words, pictures and charts the reading view draws.
+**PDF document** writes a slide deck with one page per slide. Each page follows the deck's own shape, growing to fit the tallest slide when needed, and keeps the words, pictures and charts the reading view draws.
 
 Other documents export as one continuous page: every screen of it, in the theme on screen, with none of the app's controls and the paper ending at the last line.
 
 A document taller than the longest PDF page, about two hundred inches, is still one page. The whole is shrunk to fit rather than cut into sheets, since a drawing cannot be split across a cut.
 
-**PNG picture** writes a deck?s slide pages one under another in a single picture. Other documents export whole as one picture: every screen, in the theme on screen, with none of the app's controls. It is the same document the PDF row writes, at the same width, as pixels.
+**PNG picture** writes a deck's slide pages one under another in a single picture. Other documents export whole as one picture: every screen, in the theme on screen, with none of the app's controls. It is the same document the PDF row writes, at the same width, as pixels.
 
 It is the row to pick for pasting the page into a chat, a slide or a web page, none of which will take a PDF. A long document makes a large file; nothing is scaled down to keep it small, because a twentieth-size picture of a document is not a picture of it.
 
@@ -295,7 +295,7 @@ The page underneath goes blank while the new view builds, and the bar stands ove
 
 **No document, no bar.** The three views show one thing three ways, and the start screen is not that thing. A toggle there would be navigation, which the [library](../01-features/03-library.md) pane already does better.
 
-**All three views are always enterable.** With the bar up there is a document, and a document can be read, edited as source, and mapped — so no view button is ever dead. The graph used to gray out without a [vault](../01-features/03-library.md#vaults); it maps the [open document](../01-features/03-library.md#graph) instead now.
+**All three views are always enterable.** With the bar up there is a document, and a document can be read, edited as source, and mapped — so no view button is ever dead. Without a [vault](../01-features/03-library.md#vaults), the graph maps the [open document](../01-features/03-library.md#graph).
 
 The reading tools do appear and disappear with the reading view, because a control for a view you are not in says nothing.
 
@@ -346,7 +346,7 @@ The reading tools do appear and disappear with the reading view, because a contr
 
   A [console](../01-features/03-library.md#console) goes the same way, its command still running and what it printed still on screen. A window's only tab let go anywhere but another window stays where it is — move the window instead.
 
-  Every window returns after a restart with its own tabs and vault, at its own size and place. A theme picked in one is picked in all.
+  Every window returns after a restart with its own tabs and vault, at its own size and place. A theme picked in one window stays in that window.
 - Clicking a tab while the [Graph view](../01-features/03-library.md#graph) is open flies the graph to that document's node and zooms in on it.
 - Closing the last tab returns to the home screen. So does closing the last page when the only chats left are ones you put away; they keep running, each reachable from its row in **All chats**. A chat still standing in [the chat column](#the-chat-column) takes the window instead.
 
@@ -430,7 +430,7 @@ What folds is the bar running wider than the window. Its buttons go into a chevr
 
 Two never fold — the leaf, which is the way home, and the [library](../01-features/03-library.md#layout) button, which on a narrow window is the only way to reach the library at all. Once a group has gone entirely — Open and Export, or Back, Refresh and Forward — the row closes up over it rather than holding a gap where it stood.
 
-The tabs are never folded away; [New](../01-features/03-library.md#layout), which used to stand at their end, is the first press in the icon rail. Widening the window puts each one back where it came from.
+The tabs are never folded away; [New](../01-features/03-library.md#layout), is the first press in the icon rail. Widening the window puts each one back where it came from.
 
 A button you reached with Tab keeps the keyboard while the window changes width, on the bar or in the open chevron menu. It follows the button when it crosses between them.
 
@@ -521,7 +521,7 @@ The small plus below the boxes adds one back or adds a **Web address** box. Chan
   The headline and the two lines under it come together from one of three voices. One is about palm leaves and the long history of writing on them, one about clear thinking, and one about your files staying yours. You get a different voice each time you return.
 
   Nothing under them moves with it: the buttons, both lists, the help line and the version are the same every time.
-- **The screen is about the [vault](../01-features/03-library.md#vaults) you are standing in.** Recent shows that vault's files alone, the way [Favorites](#favorites) beside it does, and the small word over the headline is the vault's name where it otherwise reads **Leaftext**. Switching vaults from the [library](../01-features/03-library.md#vaults) pane with the home screen up changes both lists and that word with them.
+- **The screen is about the [vault](../01-features/03-library.md#vaults) you are standing in.** Recent shows that vault's files alone, the way [Favorites](#favorites) beside it does, and the small word over the headline is the vault's name where it otherwise reads **Leaftext**. Switching [vaults](../01-features/03-library.md#vaults) with the home screen up changes both lists and that word with them.
 
   Standing outside every vault, both lists show every vault at once, grouped under each vault's name with the files in no vault last.
 - **Scheduled tasks starts above the lists.** Open checkboxes carrying a date show up in a full-width box, nearest due first — see [Scheduled tasks](../01-features/03-library.md#scheduled-tasks). You can move or close this box like the others.
@@ -548,7 +548,7 @@ Recent is a record of where you have been, and anything that fails to open drops
 - **From the home screen.** Every row in the Favorites column carries a filled heart: click it and the file is unfavorited. The row stays for half a minute, dimmed, and clicking the heart again puts it back — so unfavoriting one is never a click you cannot take back.
 - Marking shows straight away and is saved beside the recent list, in the same file.
 - A favorite belongs to the [vault](../01-features/03-library.md#vaults) it was marked inside. Something opened from outside every vault can still be favorited; removing a vault takes its own favorites with it.
-- Outside a vault the column shows every vault's favorites at once, under the vault's name; inside one it shows that vault's alone, with no heading. Switching vaults from the [library](../01-features/03-library.md#vaults) pane with the home screen up changes the column with it, and so does adding, renaming or removing one.
+- Outside a vault the column shows every vault's favorites at once, under the vault's name; inside one it shows that vault's alone, with no heading. Switching [vaults](../01-features/03-library.md#vaults) with the home screen up changes the column with it, and so does adding, renaming or removing one.
 
   A favorite folder opens the [library](../01-features/03-library.md) pane at that folder rather than opening as a document.
 - **A favorite whose file has moved stays, and says so.**
@@ -656,7 +656,7 @@ Replacing in the rendered view is Markdown only; open the source view for the ot
 
 ![The side pane holding the open document's outline: the Outline heading with the count of twenty-one headings, the page's own title as the first row, and the sections indented under it and stepping down in size](../../imgs/outline-v5.png)
 
-Open a document, and the [sidebar](../01-features/03-library.md#the-icon-rail-and-the-side-pane) shows its **Outline** above the chats. Its headings are listed in order, from the page's own title, indented by level, with the one you are reading lit. The lit row moves as you scroll, so the sidebar says where you are as well as what is there.
+Open a document, and the [sidebar](../01-features/03-library.md#the-icon-rail-and-the-side-pane) shows its **Outline**. Its headings are listed in order, from the page's own title, indented by level, with the one you are reading lit. The lit row moves as you scroll, so the sidebar says where you are as well as what is there.
 
 - The **Outline** heading counts the headings at its right — **23 headings** — counted off the rows drawn below, so the number and the list can never disagree. Press it to fold the list away and again to open it; it stays the way you left it.
 - On a published site the outline stands in the pane in place of the files instead, with a back row wearing the folder's name that puts the files back.
@@ -774,9 +774,9 @@ You get it over a link in the document, over a [button written into one](../01-f
 
 The arrow says the opposite: nothing here leaves the page.
 
-It stays an arrow over any control you cannot press right now, most often Back on a session's first document. It also stays over the folder you stand in, the reader's view buttons, the vault picker and the start screen's vault switch. 
+It stays an arrow over any control you cannot press right now, most often Back on a session's first document. It also stays over the folder you stand in, the reader's view buttons, the vault picker and the start screen's vault switch.
 
-  The same holds for menu and popup rows and the app's own bar and rail icons. Those are pane toggle, new document, search, open, export and the window buttons. Two document controls that are not links keep it too: a fold's summary line and a task checkbox.
+The same holds for menu and popup rows and the app's own bar and rail icons. Those are pane toggle, new document, search, open, export and the window buttons. Two document controls that are not links keep it too: a fold's summary line and a task checkbox.
 
 The [minimap](../01-features/04-minimap.md) rail keeps it too, because it is dragged rather than followed.
 
@@ -808,7 +808,7 @@ This works on a link to any document Leaftext reads — the `Another page` hint 
 
 A document that is already open in another tab does not get a second one, and you are not moved to it — you asked to stay where you are.
 
-A link naming a heading in another document lands on that heading, not the top. That holds for `[the rule](../01-features/Note.md#the-rule)` or a [wiki link](../01-features/01-rendering.md#wiki-links) like `[[Note#The rule]]`, clicked or opened behind.
+A link naming a heading in another document lands on that heading, not the top. That holds for `[the rule](Note.md#the-rule)` or a [wiki link](../01-features/01-rendering.md#wiki-links) like `[[Note#The rule]]`, clicked or opened behind.
 
 Where no heading carries the name, a link lands on the first table row whose first cell matches it. That is how a [relation](../01-features/08-relational-tables.md#relations) opens on the row it names.
 
@@ -902,7 +902,7 @@ You can still link a term by hand when you want to — using the heading's slug 
 Keep your place with the [minimap](glossary:minimap).
 ```
 
-The `glossary:` link carries no file path, so the same text works from any page no matter how deeply it is nested. A plain relative link to the file also works — `[minimap](../01-features/GLOSSARY.md#minimap)`, or `[minimap](../GLOSSARY.md#minimap)` from a page one folder down — but you have to count the folders yourself. Both forms open the same sheet as the automatic links.
+The `glossary:` link carries no file path, so the same text works from any page no matter how deeply it is nested. A plain relative link to the file also works — `[minimap](GLOSSARY.md#minimap)`, or `[minimap](../GLOSSARY.md#minimap)` from a page one folder down — but you have to count the folders yourself. Both forms open the same sheet as the automatic links.
 
 > [!TIP]
 > These docs ship their own glossary, with an entry per feature and subfeature. The links in the [Introduction](../01-introduction.md) — like [minimap](../GLOSSARY.md#minimap) — open this set's [GLOSSARY.md](../GLOSSARY.md); click one to see the sheet in action.

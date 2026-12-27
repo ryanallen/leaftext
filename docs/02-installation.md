@@ -18,12 +18,12 @@ For previous versions, see [all releases](https://github.com/ryanallen/leaftext/
 1. Download [the disk image](https://github.com/ryanallen/leaftext/releases/latest/download/leaftext-macos-universal.dmg) and open it.
 2. Drag Leaftext into **Applications**.
 3. Eject the disk image from the Finder sidebar.
-4. Open Leaftext from Applications. If macOS blocks the app, [check the warning](#mac-blocks-the-first-launch).
+4. Open Leaftext from Applications, and click **Open** when macOS asks about an app downloaded from the internet.
 
 ### Windows
 
 1. Download [the installer](https://github.com/ryanallen/leaftext/releases/latest/download/leaftext-windows-x86_64.exe) and run it.
-2. If **Windows protected your PC** appears, [review the warning](#windows-warns-before-it-runs).
+2. When Windows asks whether to run it, check that it names Ryan Allen as the publisher, then click **Run**.
 3. Confirm the destination folder and click **Install**. Leaftext opens when the installer finishes.
 
 After that, open it from the Start Menu.
@@ -34,27 +34,15 @@ Check that you downloaded Leaftext from the release links above. Stop if the war
 
 ### Mac blocks the first launch
 
-![The macOS System Settings Privacy & Security pane scrolled to the Security section, where a line names Leaftext as blocked with an Open Anyway button beside it](../imgs/install-mac-open-anyway.png)
+Leaftext is signed with its developer's Apple Developer ID and notarized by Apple, so macOS only asks once whether to open an app downloaded from the internet. If macOS says it cannot verify the developer, the disk image predates signing: download it again from the link above. If it still refuses, stop and read [Apple’s guidance](https://support.apple.com/en-us/102445).
 
-If macOS cannot verify the developer, review [Apple’s guidance](https://support.apple.com/en-us/102445) before opening the app.
-
-1. Open Leaftext, and click **Done** when macOS refuses.
-2. Open **System Settings → Privacy & Security**.
-3. Scroll to Security and click **Open Anyway** beside Leaftext.
-4. Click **Open Anyway** again in the box that asks.
-5. Enter your password or use Touch ID.
-
-![The macOS confirmation box titled Open “Leaftext”?, saying Apple is not able to verify it is free from malware, with a blue Open Anyway button above a Done button](../imgs/install-mac-open-confirm-v2.png)
-
-On macOS 12 or earlier, right-click the app in Applications and choose **Open** instead.
-
-If the option is missing on a managed Mac, ask your administrator.
+If the app is blocked on a managed Mac, ask your administrator.
 
 ### Windows warns before it runs
 
-![The Windows protected your PC dialog with More info already expanded: leaftext beside App, Unknown publisher beside Publisher, and Run anyway next to Don’t run at the foot](../imgs/install-windows-v2.png)
+![Windows' Open File security warning for the downloaded installer, naming Ryan Allen as the publisher, with Run and Cancel buttons](../imgs/install-windows-signed.png)
 
-Select **More info** to inspect the program. Continue only if you trust the download and your organization allows it.
+The installer and the app are signed, so Windows names Ryan Allen as the publisher when it asks whether to run a file from the internet. Click **Run** if that is the name it shows. Windows can still show a box like this for each new release. If it names another publisher, or no publisher, stop: the file is not the one released here.
 
 ## Where it goes
 
@@ -91,6 +79,8 @@ Press `Ctrl+O` on Windows or `Cmd+O` on macOS to open your first file. The [Quic
 
 Leaftext checks for a new version when it starts. When one is ready, a bell appears in the app bar. The update installs the next time you open the app, or straight away if you press **Restart to update**.
 
+On a Mac, the first signed version may ask again for a folder you had already allowed.
+
 ## Uninstall
 
 - macOS: drag `leaftext.app` from Applications to the Trash.
@@ -102,7 +92,7 @@ Uninstalling leaves your documents and [profile](#where-it-goes) in place.
 
 ### Is the warning a virus alert
 
-Check the exact wording. An unknown publisher warning concerns identity. If your system reports a threat, stop.
+No. The box asking whether to run a file from the internet appears for every downloaded program, and it names Ryan Allen as Leaftext's publisher. If your system reports a threat, stop.
 
 ### Why do I have two Leaftext entries
 

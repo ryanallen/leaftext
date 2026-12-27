@@ -2,7 +2,7 @@
 
 > Choose colors and type for each window
 
-Open the palette to try a theme in light or dark mode. Your choice applies to the page, controls, code and diagrams.
+Open Themes in More to try a theme in light or dark mode. Your choice applies to the page, controls, code and diagrams.
 
 [Choose a theme](#choose) · [Light and dark](#appearance) · [Fonts](#fonts) · [Gallery](#see-them-all)
 
@@ -33,10 +33,6 @@ Random wears a different family each time you open Leaftext, and the picker says
 ## Appearance
 
 Choose Light or Dark, System to follow your computer, or Daylight: light from 9am to 6pm and dark otherwise. [Details →](../09-details/themes.md#appearance)
-
-## Model
-
-A theme is a family and an appearance together. [Details →](../09-details/themes.md#model)
 
 ## Choose
 
@@ -71,10 +67,6 @@ A theme is a plain file of colors and fonts. Add one, and it is checked before i
 ## See them all
 
 Every theme, color, icon and control is on one page at [leaftext.com/gallery.html](https://leaftext.com/gallery.html).
-
-## CSS
-
-A theme cannot inject its own CSS. It sets values, and the app does the drawing. [Details →](../09-details/themes.md#css)
 
 ## Windows
 

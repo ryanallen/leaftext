@@ -30,12 +30,12 @@
 ## Settings
 - Page: https://leaftext.com/docs/01-features/05-settings.html
 - Markdown: https://leaftext.com/docs/01-features/05-settings.md
-- Summary: Adjust each feature where you use it. For example, open the graph to change its size or use the palette to change the theme.
+- Summary: Adjust each feature where you use it. For example, open the graph to change its size or choose Themes in More to change the theme.
 
 ## Themes
 - Page: https://leaftext.com/docs/01-features/06-themes.html
 - Markdown: https://leaftext.com/docs/01-features/06-themes.md
-- Summary: Open the palette to try a theme in light or dark mode. Your choice applies to the page, controls, code and diagrams.
+- Summary: Open Themes in More to try a theme in light or dark mode. Your choice applies to the page, controls, code and diagrams.
 
 ## Editing
 - Page: https://leaftext.com/docs/01-features/07-editing.html

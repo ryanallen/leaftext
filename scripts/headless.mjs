@@ -5,7 +5,7 @@
 // The site's deploy runs `site-thumbnails.mjs` on a Linux runner, so this crosses to the public side with it and imports nothing private.
 
 import { execFile } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -41,7 +41,6 @@ export function findBrowser() {
  */
 export async function openHeadless(url, { width = 1600, height = 1000, browser = findBrowser() } = {}) {
   if (!browser) throw new Error('no Edge or Chrome on this machine');
-  const port = 9333 + Math.floor(process.pid % 400);
   const profile = mkdtempSync(join(tmpdir(), 'leaf-drive-'));
   const child = execFile(browser, [
     '--headless=new',
@@ -51,7 +50,8 @@ export async function openHeadless(url, { width = 1600, height = 1000, browser =
     '--hide-scrollbars',
     // Ubuntu refuses the sandbox the unprivileged user namespaces it needs, and the only pages this ever opens are the site's own.
     ...(process.platform === 'linux' ? ['--no-sandbox'] : []),
-    `--remote-debugging-port=${port}`,
+    // Any free port, which the browser writes into its own profile. A port of our choosing is still held for a moment by the browser closed just before this one, and the next never opens.
+    '--remote-debugging-port=0',
     `--user-data-dir=${profile}`,
     `--window-size=${width},${height}`,
     'about:blank',
@@ -60,6 +60,7 @@ export async function openHeadless(url, { width = 1600, height = 1000, browser =
   let address = null;
   for (let attempt = 0; attempt < 60 && !address; attempt += 1) {
     try {
+      const [port] = readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n');
       const pages = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
       address = pages.find((entry) => entry.type === 'page' && entry.webSocketDebuggerUrl)?.webSocketDebuggerUrl ?? null;
     } catch {

@@ -66,8 +66,6 @@ Lines, quiet fills and code grounds lean toward the same color. The paper itself
 
 **Birch** is the exception it was made to be: black, white and gray. **GitHub** keeps its headings in ink, the way GitHub draws them, with its links blue and its buttons green. No two families in one appearance show the same paper, headings and links.
 
-**Foxglove is gone.** A window that was wearing it opens on Fern in the same appearance, and Random no longer draws it.
-
 ## Previews
 
 Every family rendering the same reference document, split diagonally so the light variant sits above the dark one. These are the previews each family file carries at the top.
@@ -178,7 +176,7 @@ The last entry in the theme picker is **Random**. It is not a palette; it is a p
 
 The draw is a no-repeat cycle: every family shows once before any repeats, and when the cycle resets it avoids immediately repeating the family you just saw. The families already used in the current cycle are remembered across restarts (saved as `theme_random_used` in `settings.json`), so quitting and relaunching keeps the rotation going rather than starting over.
 
-The picker keeps Random selected and says what it drew. The Random card wears that family's colors and font, with a second line such as *Wearing Camellia*. The color bar's thumb sits on Camellia, and the palette button's tooltip reads `Themes — Random: Camellia · Light`.
+The picker keeps Random selected and says what it drew. The Random card wears that family's colors and font, with a second line such as *Wearing Camellia*. The color bar's thumb sits on Camellia, and the **Themes** row's tooltip reads `Themes — Random: Camellia · Light`.
 
 While Random is not your choice and the picker is open, the Random card previews its pool instead. It morphs through every theme's colors and font, one every half second, with only its name staying "Random". The preview rests while [another app is in front](../01-features/02-navigation.md#when-another-app-is-in-front) and resumes when you return with the picker still open.
 
@@ -198,19 +196,6 @@ The homepage fades at sunrise and sunset. The guides and theme gallery fade when
 | Light | Forces the family's light variant |
 | Dark | Forces the family's dark variant |
 | Daylight | Light between 09:00 and 18:00 local time, dark otherwise |
-
-## Model
-
-```mermaid
-flowchart LR
-    A[Family] --> C[Theme source]
-    B[Appearance] --> C
-    C --> D[Semantic tokens]
-    D --> E[Reader UI]
-    D --> F[Code blocks]
-    D --> G[Alerts]
-    D --> H[Minimap]
-```
 
 ## Choose
 
@@ -314,7 +299,7 @@ Switching theme redraws the diagrams on the page: an SVG already drawn holds its
 
 The little pictures on the [flowchart sheet](../01-features/07-editing.md#the-flowchart-editor)'s shape buttons are drawings of the same kind, kept for the session, so they go too. An open sheet draws them again in the new theme; a shut one draws them on its next opening.
 
-Every theme is gated on this. `theme_compiler_gates_diagram_colors_for_every_source` re-derives the pairs a diagram makes across all 22 sources. It requires labels at 4.5:1, arrows at 3:1, and a readable ink for every colored fill. So a palette that would make diagrams unreadable fails `just verify` instead of shipping.
+Every theme is checked before it ships: labels at 4.5:1, arrows at 3:1, and a readable ink on every colored fill.
 
 One known rough edge: a **mindmap** can clip a long node label. Mermaid sizes that box from its own measurement of the text, and it comes out short of the theme's font. The other diagram types are unaffected.
 
@@ -324,19 +309,7 @@ The theme picker links to the project on GitHub for making your own theme. A the
 
 ## See them all
 
-[**leaftext.com/gallery.html**](https://leaftext.com/gallery.html) draws every theme on one page — all 96 colors, every icon, and every part of the interface — with a switcher for the family and for light or dark. It is built from the same files the app is, by `just bundle-gallery`, so it cannot show you a theme the app does not have.
-
-## CSS
-
-The compiled stylesheet is assembled in this order:
-
-1. Compiled `--lt-*` theme mappings (each family's palette, plus its font-family stacks)
-2. The stylesheet's own `:root` block — the radius scale, the type scale, the layout metrics: one value each, whatever theme is on
-3. App CSS for layout and components
-
-Every palette is pure data, compiled from the theme sources; the font *files* still load separately from Google Fonts per the active theme. The ordering keeps one stable semantic layer so the app can swap themes quickly.
-
-The app's own copy carries every family's [icon pack](#icons), since a theme can be changed at any moment. A page [written out as a web page](../01-features/02-navigation.md#export-the-page) pins one theme and has no picker, so the stylesheet beside it carries that theme's drawings alone.
+[**leaftext.com/gallery.html**](https://leaftext.com/gallery.html) draws every theme on one page — all 94 colors, every icon, and every part of the interface — with a switcher for the family and for light or dark. It is built from the same files the app is, so it cannot show you a theme the app does not have.
 
 ## Windows
 

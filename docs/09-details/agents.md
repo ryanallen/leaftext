@@ -13,7 +13,6 @@ Choose a folder and account for each conversation. Use the intercom for a handof
 - Press **New** and select an account, or open a [console in the library](../01-features/03-library.md#console) and enter the agent’s command.
 - Set the provider, model and credentials in the agent’s configuration. The agent sends requests to its provider.
 - Drag accounts into the order you want. Leaftext remembers that order.
-
 - Leaftext lets your terminal run its own startup files, then starts the agent in a new console in the folder named under **New page**.
 - **Starts in** names that folder: the library's own when the **+** opens. Press it to start somewhere else without moving the library.
 - **+ New** in the [vault picker](library.md#the-vault-picker) opens the same menu with no **Starts in**, because it starts everything in the folder shown there.
@@ -48,7 +47,7 @@ The settings button beside each row opens that account's own view in the same me
 - The wisp's row stays selected while its chat is in front. Its chats are listed under it, newest first.
 - Press an earlier chat to pick it up again as the wisp. **New chat** starts a fresh conversation.
 - **Close** stops the chat in front and leaves the wisp and its chats as they are. Use it when the wisp's agent is stuck on a screen of its own.
-- Given a Slack or Discord token, the wisp answers you there the same way. On a Mac it answers your iMessages too.
+- Given a Slack or Discord token, the wisp answers you there the same way. On a Mac it answers your iMessages too, and it answers [a paired Apple Watch](settings.md#your-wisp).
 - For iMessage the wisp needs an Apple ID of its own, signed into Messages on the Mac. Texting the Apple ID Messages already uses would bring its answers back as your own.
 - **How to set up iMessage** on the **iMessage** row walks through making that account, verifying its email and signing Messages in, with a button to each place.
 - Then name your own phone number or Apple ID on the row, press **Let Leaftext read Messages**, and turn Leaftext on under Full Disk Access.
@@ -390,8 +389,9 @@ The settings button beside each row opens that account's own view in the same me
 - Antigravity with the plugin takes it at once in its own conversation, idle or mid-task, through its own agent connection.
 - Antigravity's first ordinary prompt of each conversation asks once to run Leaftext's setup command outside its terminal sandbox, which cannot reach Leaftext.
 - Where that is declined, or the plugin is off, a message waits for the end of that agent's next turn.
-- A message to a Claude Code whose listener is not running is refused, and the sender is told so.
-- Starting Claude Code again in a Leaftext console brings its listener back. A listener stops when its Claude Code ends.
+- A message to a Claude Code that is not listening just then is kept. The sender is told it is waiting, and it arrives once when that Claude Code next listens.
+- Claude Code listens from the moment it opens in a Leaftext console, however long it sits idle, and stops when it ends. Your list of consoles says which agents hear.
+- A message arrives as it is sent, whatever else Leaftext is busy with.
 
 #### An example across two consoles
 
@@ -413,12 +413,10 @@ One agent asks another to fix duplicate pins on a map. The second agent reports 
 
 ### A long message is read whole
 
-- Claude Code shows only about the first 500 characters of a message its listener hands over.
-- A longer message arrives cut at that length. It ends by naming the message's id and `leaftext_pending`, which returns the whole text.
-- Messages waiting together are handed to Claude Code one event at a time, each within that length.
+- Claude Code takes a message whole, and messages waiting together arrive together.
 - `leaftext_pending` with an id returns any message that reached the asking console, not only an unanswered ask. No other console can read it.
 - Leaftext keeps the newest 64 messages each console received, up to 256 KB, while that console's agent is on the channel.
-- Codex and Antigravity take a message as a turn of their own, which carries it whole up to about 32,000 characters. A longer one ends the same way, naming `leaftext_pending`.
+- Codex and Antigravity take a message as a turn of their own, which carries it whole up to about 32,000 characters. A longer one ends by naming the message's id and `leaftext_pending`, which returns the whole text.
 
 ### Stopped chats
 
@@ -434,7 +432,7 @@ One agent asks another to fix duplicate pins on a map. The second agent reports 
 - The agent you start there, with Leaftext's plugin installed on that machine, then asks, sends and answers the agents here as the agent in that console.
 - No port is opened to the network. The tunnel travels inside your own SSH connection.
 - It is made only for a login, never for `ssh` running a single command.
-- Leaftext keeps a record of who joined and which console sent what, never what a message said.
+- Leaftext keeps a record of who joined, which console sent what and which console heard it, never what a message said.
 
 ### A planner, a builder, reviewers and a scout
 
@@ -452,7 +450,7 @@ One agent asks another to fix duplicate pins on a map. The second agent reports 
 ## An agent starts another and waits on it
 
 - `leaftext_start_agent` opens a console beside the asker's, in the same folder and window, and types the command line it was given, such as `codex` or `claude`.
-- It answers once that agent is up and can take a message. For Claude Code, that is once its listener has been heard asking for messages.
+- It answers once that agent is up and can take a message. For Claude Code, that is once it is listening.
 - Where the listener never starts, the call says so rather than answering ready.
 - An Antigravity started this way opens on a first prompt telling it to take its waiting messages, since it hears the channel only after a turn of its own.
 - Its tab is named for its role until it names its job.
@@ -486,7 +484,7 @@ One agent asks another to fix duplicate pins on a map. The second agent reports 
 - **+ New → Desktop Control**, the row under Console, opens a strip at the top of the screen. The agent starts in the folder New starts in.
 - The first time, choose Claude Code, Codex or Antigravity, each on an account already signed in on this computer. Leaftext remembers the last one and starts it next time.
 - The agent runs in a console of its own, behind the window. If it asks something there before it is ready, such as whether to trust the folder, that console comes forward and the strip says so.
-- The agent's name on the strip opens its settings: agent, model, reasoning, click and typing speed, instructions and Jev. A change applies in place.
+- The agent's name on the strip opens its settings: agent, model, reasoning, click and typing speed, instructions and, last, Jev. A change applies in place. Every row in the strip's menu takes a click or Return.
 
 ### Asking
 
@@ -505,7 +503,7 @@ One agent asks another to fix duplicate pins on a map. The second agent reports 
 
 ### Jev and permissions
 
-- **Jev** is optional and off until you connect it. Paste a Vercel AI Gateway key once in the strip's settings, then turn it on for each account that may use it.
+- **Jev** is optional and off until you connect it. Open **+ New → Desktop Control**, press the agent's name on the strip, then **Jev**, the last row, which reads Off. Paste a Vercel AI Gateway key once into **Gateway API key** and press **Connect and enable**; the page reads Connected. Then turn it on for each other account that may use it.
 - On a Mac, macOS asks once for screen recording and Accessibility, and for the microphone the first time Mic is on.
 - Without a permission, the strip names it and keeps your request. A microphone taken away mid-task turns Mic off and keeps the share.
 

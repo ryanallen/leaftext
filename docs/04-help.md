@@ -18,7 +18,7 @@ Choose **Get help** on the start screen to open Discussions in your browser. Sig
 
 | If you are stuck on | Read |
 | --- | --- |
-| macOS refusing the first launch | [Mac blocks the first launch](02-installation.md#mac-blocks-the-first-launch) |
+| A warning on first launch | [The first-launch warnings](02-installation.md#the-first-launch-warnings) |
 | Opening files by double-clicking | [File associations](02-installation.md#file-associations) |
 | Updates | [Settings → Updates](01-features/05-settings.md#updates) |
 | Where your settings are kept | [Settings → Paths](01-features/05-settings.md#paths) |

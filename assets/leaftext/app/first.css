@@ -4968,6 +4968,8 @@
   --lt-white: #ffffff;
   --lt-spectrum-white: #ffffff;
   --lt-spectrum-black: #000000;
+  --lt-wisp-character: 96px;
+  --lt-character-ground: #000000;
   --lt-window-close: #e81123;
   --lt-window-close-foreground: #ffffff;
   --lt-pin-green: #8fcf8f;

@@ -13,7 +13,7 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
 | Any folder as vault | [✅][l-vaults] | [✅][o-vaults] | [✅][t-files] | [❌][c-seen] |
-| Switcher opens on hover | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Vaults beside their folders | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Machine, box, cloud marks | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Switcher lights as one | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Vaults sorted alphabetically | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -30,11 +30,7 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Nothing written into folder | [✅][l-vaults] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Vault registry database | [✅][l-vaults] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Innermost nested vault wins | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Folder, clone, remote kinds | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Signed-in name, stored token | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Named views removed | [✅][l-vaults] | [✅][o-workspaces] | [❌][t-seen] | [❌][c-seen] |
-| Obsidian types found | [✅][l-frontmatter] | [✅][o-props] | [❌][t-seen] | [❌][c-seen] |
-| Per-note type pins | [✅][l-frontmatter] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Folder and clone kinds | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Quotes kept on write | [✅][l-frontmatter] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | CRLF line ends kept | [✅][l-frontmatter] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | List forms kept | [✅][l-frontmatter] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -42,9 +38,7 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Drive-top system folders | [✅][l-skipped] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Symlink loops refused | [✅][l-skipped] | [✅][o-symlinks] | [❌][t-seen] | [❌][c-seen] |
 | Long Windows paths | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Hover-open vault list | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Vault word is switcher | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Opens hover, pins press | [✅][l-vaults] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## First launch and cloud folders
 
@@ -63,7 +57,6 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Restore removed Drive account | [✅][l-cloud] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Late installs found | [✅][l-cloud] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Cloud mark on vaults | [✅][l-cloud] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Client records read | [✅][l-cloud] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## File tree
 
@@ -84,7 +77,6 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Folder remembered | [✅][l-tree] | [✅][o-seen] | [✅][t-files] | [❌][c-seen] |
 | Gone folder falls back | [✅][l-tree] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | One folder per click | [✅][l-tree] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| One-frame folder lists | [✅][l-tree] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Headings replace files | [✅][l-pane-outline] | [❌][o-seen] | [✅][t-outline] | [❌][c-seen] |
 | Folder-named back row | [✅][l-pane-outline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Folder brings files back | [✅][l-pane-outline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -97,7 +89,6 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Empty-folder counts | [✅][l-file-types] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Data files, no links | [✅][l-file-types] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Every folder openable | [✅][l-skipped] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Drive-top folders skipped | [✅][l-skipped] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Broken shortcuts omitted | [✅][l-skipped] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Build folders unsearched | [✅][l-skipped] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Skipped folders named | [✅][l-skipped] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -166,6 +157,7 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Header-read picture sizes | [✅][l-images] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Open window, every file | [✅][l-open] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | New from rename box | [✅][l-folders] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Drag files around | [✅][l-carrying-files-onto-a-folder] | [✅][o-dnd] | [✅][t-files] | [✅][c-gui-device] |
 
 ## Search
 
@@ -217,7 +209,6 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Clear-search cross | [✅][l-search] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Scope menu | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Searching line ring | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Rows never rebuilt | [✅][l-search] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Filters
 
@@ -242,6 +233,7 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Unset fields named | [✅][l-filters] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Field completion | [✅][l-filters] | [✅][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | Live completion | [✅][l-filters] | [✅][o-seen] | [❌][t-seen] | [✅][c-seen] |
+| Clickable tags | [✅][l-tags] | [✅][o-tags] | [❌][t-seen] | [✅][c-seen] |
 
 ## Tasks and calendar
 
@@ -330,7 +322,6 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Create on GitHub | [✅][l-github] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Install git link | [✅][l-github] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Identity warning, fixed | [✅][l-github] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Set who I am | [✅][l-github] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Sign-in warning link | [✅][l-github] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Failure names fix | [✅][l-github] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Clone a repository | [✅][l-clone] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -353,7 +344,6 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Inner repos untouched | [✅][l-nested] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Nested repos named | [✅][l-nested] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Nested .gitignore written | [✅][l-nested] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Ignore in one press | [✅][l-nested] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Rebase conflicts undone | [✅][l-syncing] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Rewrap conflicts merged | [✅][l-syncing] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Inside-repo warning | [✅][l-nested] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -386,7 +376,7 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Lost changes reread | [✅][l-live] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Attribute changes ignored | [✅][l-live] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
-## Launchers and pane
+## More and the pane
 
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
@@ -419,18 +409,16 @@ Check how each app searches files, follows links and keeps folders up to date.
 | Agent prompt pinned | [✅][l-console-prompt] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Step between prompts | [✅][l-console-prompt] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Clicks reach console programs | [✅][l-console] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Tasks launcher | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Favorites launcher | [✅][l-launchers] | [✅][o-bookmarks] | [❌][t-seen] | [❌][c-seen] |
-| Recent launcher | [✅][l-launchers] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Search launcher | [✅][l-launchers] | [✅][o-search] | [✅][t-search] | [❌][c-seen] |
-| Calendar launcher | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Empty launchers hidden | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Scheduled tasks in More | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Favorites in More | [✅][l-launchers] | [✅][o-bookmarks] | [❌][t-seen] | [❌][c-seen] |
+| Recent in More | [✅][l-launchers] | [❌][o-seen] | [✅][t-seen] | [❌][c-seen] |
+| Calendar in More | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Empty More rows hidden | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Lists over document | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Theme icon set | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Chevron when narrow | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Grove row | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Launcher registry | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Palette first launcher | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Grove in More | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Themes in More | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Chevron returns focus | [✅][l-launchers] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Library button stays | [✅][l-layout] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Spring and bounce | [✅][l-layout] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -494,7 +482,7 @@ Check how each app searches files, follows links and keeps folders up to date.
 [l-syncing]: ../01-features/03-library.md#syncing
 [l-nested]: ../01-features/03-library.md#repositories-inside-repositories
 [l-live]: ../01-features/03-library.md#live-updates
-[l-launchers]: ../01-features/03-library.md#where-the-launchers-went
+[l-launchers]: ../01-features/03-library.md#what-more-holds
 [l-console]: ../01-features/03-library.md#console
 [l-console-done]: ../01-features/03-library.md#a-finished-console-says-so
 [l-console-agents]: ../01-features/03-library.md#every-agent-in-one-list
@@ -537,3 +525,7 @@ Check how each app searches files, follows links and keeps folders up to date.
 
 [l-agent-chat]: ../01-features/10-agents.md#the-conversation-as-a-chat
 [l-agent-status]: ../01-features/10-agents.md#the-agents-status-under-its-console
+[l-carrying-files-onto-a-folder]: ../01-features/03-library.md#carrying-files-onto-a-folder
+[o-dnd]: https://obsidian.md/help/drag-and-drop
+[c-gui-device]: https://manual.calibre-ebook.com/gui.html#device
+[l-tags]: ../01-features/03-library.md#tags

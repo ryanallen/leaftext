@@ -15,8 +15,8 @@ Your documents stay in their original folders. Leaftext saves settings, recent f
 - **Desktop Control.** When you share a window, the agent can see its contents. [Jev](09-details/agents.md#jev-and-permissions) is optional and uses your Vercel AI Gateway key.
 - **Fonts.** A theme can download fonts from Google Fonts.
 - **Websites.** Opening a web tab contacts that site and the services it uses.
-- **Speech.** [Read aloud](01-features/05-settings.md#read-aloud) uses the system voice you pick. An ElevenLabs voice sends the passage you chose, and only after you press Continue.
-- **Messages.** Connect [your wisp](01-features/05-settings.md#your-wisp) to Slack or Discord to exchange messages there. On Mac you can also connect iMessage.
+- **Speech.** [Read aloud](01-features/05-settings.md#read-aloud) uses the system voice you pick. An ElevenLabs voice sends the passage you chose, and only after you press Continue. [AI notes](01-features/10-agents.md#ai-notes-transcription) and voice messages to your wisp send their recording to ElevenLabs.
+- **Messages.** Connect [your wisp](01-features/05-settings.md#your-wisp) to Slack or Discord to exchange messages there. On Mac you can also connect iMessage. A paired Apple Watch talks straight to your computer, and nothing it says passes through us.
 
 ## Google Drive
 

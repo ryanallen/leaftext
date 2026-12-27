@@ -69,7 +69,7 @@ Text edits stay in memory until you press **Save**. Ticking a task checkbox save
 | [Color squares](#code-view) | A color written in the source carries a small square of itself in the line beside it — hex, `rgb()` or `hsl()` |
 | [Line numbers](#code-view) | A gutter numbers each source line, staying pinned when long lines wrap |
 | [Wrapped lines](#code-view) | Long lines wrap; the code view never scrolls sideways |
-| [Minimap](../01-features/04-minimap.md#the-code-views-minimap) | The editor's own minimap rail, drawn on the window's chrome beside the page |
+| [Minimap](../01-features/04-minimap.md#the-code-views-minimap) | The editor's own minimap rail beside the page |
 | [Pinned headings](#pinned-headings) | In Markdown source, the headings you are reading under stay at the top edge as you scroll; click one to jump to it |
 | [Editing the source](#editing-the-source) | Type directly; undo/redo, selection, clipboard, and IME all work, and `Tab` indents instead of moving focus. A multi-megabyte file stays responsive |
 | [Typing help](#typing-help) | Monaco's IntelliSense, answered from your own notes: type `[[` to see them, `#` for headings, hover a wikilink for a preview — and broken links get a wavy underline |
@@ -90,7 +90,7 @@ Text edits stay in memory until you press **Save**. Ticking a task checkbox save
 
   On Windows that dialog lists every format the app reads. On a Mac it shows none, so a short menu asks which one first, and the dialog then suggests a name ending in it. Close the dialog without choosing and nothing is written.
 - Once it is saved, the tab, the window title and [Recent files](../01-features/02-navigation.md#recent-files) all take the real name. You can keep typing; the padlock is a setting, and the new name does not reset it.
-- To put the file in a folder you are already looking at, right-click that folder in the library pane and pick [**New file**](../01-features/03-library.md#folders-and-the-space-around-them). It is made on the disk at once, under the name you type, and opens in the tab in front.
+- To put the file in a folder you are already looking at, right-click that folder in the vault picker and pick [**New file**](../01-features/03-library.md#folders-and-the-space-around-them). It is made on the disk at once, under the name you type, and opens in the tab in front.
 
 ## Writing in the page
 
@@ -493,7 +493,7 @@ A total in a table stops being true the moment anything above it changes. The us
 
 ![The same highlighted words on a locked page, with the bar over them holding four buttons only: copy, highlight, annotate and comment](../../imgs/format-bar-locked-v4.png)
 
-Highlight words in a Markdown page and a small bar appears over them. What it holds follows the [padlock](#the-padlock). Four buttons read the words aloud, mark them up or [comment](#comments) on them on any page. The formatting buttons stand in front of those once the page is unlocked.
+Highlight words in a Markdown page and a small bar appears over them. What it holds follows the [padlock](#the-padlock). Four buttons copy the words, highlight them, annotate them or [comment](#comments) on them on any page. The formatting buttons stand in front of those once the page is unlocked.
 
 - **The bar waits for you to let go.** While you hold the button to drag out a highlight, no bar stands over the page. A drag that wanders into the margin keeps only the words you dragged, and the bar rises over them on release.
 - **The bar goes under the words where there is no room above them**, with its point on its top edge. So a highlight on a page's first line is not handed a bar hidden behind the tab strip.
@@ -508,7 +508,7 @@ Highlight words in a Markdown page and a small bar appears over them. What it ho
 - **Link** opens a box for the address, filled in with the link already there if there is one. `Enter` applies it; an empty box takes the link away, and the words stay highlighted. `Escape`, or a press anywhere off the box, leaves the link as it was.
 - **Filled button**, **Outline button** and **Flat button** sit after Link. Each opens the same address box, with its style named beside it. A link or button already under the highlight fills in its address. `Enter` makes the selected words a button linking there. Press the lit style again to turn the button back into a link without losing its address.
 
-  The three styles write `{{{[text](../01-features/address)}}}`, `{{[text](../01-features/address)}}` and `{[text](../01-features/address)}`; later edits to the paragraph keep those braces.
+  The three styles write `{{{[text](address)}}}`, `{{[text](address)}}` and `{[text](address)}`; later edits to the paragraph keep those braces.
 - **Badge** turns the highlighted words into a [badge](../01-features/01-rendering.md#badges-leaf-extension). The bar swaps in a row of tones, each drawn as a badge of its own color, so you choose by looking. A tone pressed on words already in a badge re-tones that badge instead of wrapping it again.
 
   It appears only on an unlocked page, beside the inline formats.
@@ -527,7 +527,7 @@ Highlight words in a Markdown page and a small bar appears over them. What it ho
 - **These three write into the document and wait for Save**, like any other edit. Each goes in as one [Undo](#undo) step, a note's marker and its line included, though they sit at opposite ends of the file. None of them opens a block for typing, which is why they are offered with the padlock shut.
 - `Ctrl+B` / `Cmd+B`, `Ctrl+I` / `Cmd+I` and `Ctrl+K` / `Cmd+K` do bold, italic and the link box without the bar, on an unlocked page. `Escape` dismisses it.
 
-The formatting is written as Markdown: `**bold**`, `*italic*`, `~~strikethrough~~`, `` `code` ``, and `[text](../01-features/address)` for a link. A highlight is `<mark>…</mark>`, and a note is a [footnote](../01-features/01-rendering.md#footnotes). It is saved with the block, by the same splice as any inline edit.
+The formatting is written as Markdown: `**bold**`, `*italic*`, `~~strikethrough~~`, `` `code` ``, and `[text](address)` for a link. A highlight is `<mark>…</mark>`, and a note is a [footnote](../01-features/01-rendering.md#footnotes). It is saved with the block, by the same splice as any inline edit.
 
 **Code holding backticks of its own is fenced with a longer run of them**, so the file still reads as one span. Code with a single backtick is written between two. Code that begins or ends with one takes a space inside each end, which the next render removes.
 
@@ -825,7 +825,7 @@ The pair keeps one document and one Save button.
 
 The toggle is the code-brackets button on the [floating toolbar](../01-features/02-navigation.md#the-floating-toolbar) under the page, beside reading and the [graph](../01-features/03-library.md#graph). Click it and the rendered page is replaced by the file's raw source; click the reading button to come back.
 
-On leaftext.com and Emptyguru, the same button shows the published document's source read-only. The reading button returns to the page held beneath the source view, keeping its reading edits and position.
+On leaftext.com and Emptyguru, the same button shows the published document's source, locked until you open its padlock. The reading button returns to the page held beneath the source view, keeping its reading edits and position.
 
 Opening another document while you are in the source view opens **that** document in the source view. The view is where you are working, not a property of the file you picked.
 
@@ -845,7 +845,7 @@ Opening another document while you are in the source view opens **that** documen
 - **Where it cannot be opened, it says so and gives the document back.** The editor starts the first time you ask for the source. If that fails, the app says so and returns you to the document, at the place you were reading.
 
   Pressing the button again is a fresh attempt rather than the same refusal.
-- The rail on the right is the editor's own [minimap](../01-features/04-minimap.md#the-code-views-minimap): a scaled drawing of the source, with the same viewport box the reading view's rail uses. Drag the box or click the rail to move. It stands on the window's textured chrome, not on the page — the page's right border is the line between them.
+- The rail on the right is the editor's own [minimap](../01-features/04-minimap.md#the-code-views-minimap): a scaled drawing of the source, with the same viewport box the reading view's rail uses. Drag the box or click the rail to move.
 - Toggling keeps your place: the code view opens on the source line of the block you were reading, and toggling back lands the reading view on that same block. Switching to another tab and back does too — a tab left in the code view comes back in the code view, scrolled to where you left it.
 - **Toggling back and forth stays put.** Finding your place in the other view can only be approximate, since the two views wrap the same file to different heights. A position is rounded to the nearest block or line, and rounding twice can drift.
 
@@ -860,13 +860,13 @@ That first toggle spends a moment on the spinner; every one after it is immediat
 - Locked, it still scrolls, selects and copies — it only refuses the typing, and says so in the corner rather than letting the keystroke vanish.
 - Selection, caret movement, undo and redo (`Ctrl+Z` / `Cmd+Z`, `Ctrl+Y` / `Cmd+Shift+Z`), clipboard (`Ctrl+C` / `X` / `V`, `Cmd` on a Mac), and your platform's IME are the editor's own. `Tab` indents at the caret rather than moving focus.
 - Color follows your typing: the source is tokenized as you go, so a construct takes its color the moment you finish typing it.
-- A multi-megabyte file types and scrolls like a short one, because only the lines on screen are ever drawn. Earlier versions carried a hand-built surface to manage that; the editor does it now.
+- A multi-megabyte file types and scrolls like a short one, because only the lines on screen are ever drawn.
 - What reaches the host is the edit, not the file: the offset, how much was removed, and what was typed. Sending a multi-megabyte buffer on every pause in typing cost a fifth of a second of it.
 
   The message carries the buffer's new length too. If the host's copy ever disagreed, it would ask for the whole text again rather than splice into a buffer it no longer understood.
 - Each tab keeps its own edit buffer. Words typed just before another document opens are written into their own document first. Switching tabs, returning to the reading view or closing the window never loses unsaved work.
 
-  Closing carries the words into the [saved session](../01-features/05-settings.md#example), and the next launch puts them back. One undo stands between them and the file as you last saved it. A [new document](#new-document) that never got a file comes back the same way, and its one press of undo takes it back to the empty page it started as.
+  Closing carries the words into the [saved session](settings.md#example), and the next launch puts them back. One undo stands between them and the file as you last saved it. A [new document](#new-document) that never got a file comes back the same way, and its one press of undo takes it back to the empty page it started as.
 
   Where the file has gone from the disk meanwhile, the words return as a note with no file, under the name it had. Undo still stands between them and the last saved file, and nothing is written to the old place unless you choose it.
 
@@ -900,7 +900,7 @@ This is **IntelliSense** — the completion popup, hover card and squiggly under
 
 **`[[` in the reading view.** Type `[[` in a paragraph you are [editing in the page](#inline-editing-the-reading-view), and a list opens under it. Notes that link here come first under **Near this note**, then every note. Keep typing to narrow it, move with the arrow keys and press **Enter** to pick.
 
-The `[[` and what followed it become an ordinary link, such as `[Weir crest](../01-features/Weir%20crest.md)`, a path from this note's folder. So the words read and follow in the page, on a published site and in any editor. **Escape** closes the list and leaves what you typed.
+The `[[` and what followed it become an ordinary link, such as `[Weir crest](Weir%20crest.md)`, a path from this note's folder. So the words read and follow in the page, on a published site and in any editor. **Escape** closes the list and leaves what you typed.
 
 It never interrupts prose: suggestions appear only on those triggers, never as you type ordinary words. The **wand** on the [floating toolbar](../01-features/02-navigation.md#the-floating-toolbar) turns typing help on and off. It sits in the recess above the code view's button, the code view's counterpart to the reading view's [padlock](#the-padlock). On by default, remembered across restarts ([settings](../01-features/05-settings.md#typing-help)).
 
@@ -931,7 +931,7 @@ Saving is always explicit.
 - With no unsaved changes there is no save control at all. From your first keystroke, a green **Save** button appears on the [floating toolbar](../01-features/02-navigation.md#the-floating-toolbar) without moving the view buttons. The tab shows a dot beside its name. Typing in the page counts, with nothing clicked out of.
 
   Take that typing back to where it started and both go out again.
-- On leaftext.com and Emptyguru, every page opens locked. Open the padlock and you can type in the page to try the editor; the edits stay in that tab. **Save** appears once you have typed and downloads the edited file under its own name, and a refresh brings back the published words under a closed padlock.
+- On leaftext.com and Emptyguru, every page opens locked. Open the padlock and you can type in the page to try the editor; the edits stay in that tab. **Save** appears once you have typed and downloads the edited file under its own name. A refresh keeps your words; a new tab starts on the published ones.
 
   A book on a site is typed into one chapter at a time, as in the app. **Save** downloads the whole book with every chapter you typed in. `Ctrl+S` sends no save request for a clean page.
 - Click **Save** or press `Ctrl+S` (`Cmd+S` on macOS) to write the buffer to disk. Whatever you are typing goes in first, so what is written is the words on screen. The button and dot clear on success.
@@ -939,7 +939,7 @@ Saving is always explicit.
 
   A refusal that arrives with no reason attached still raises that message, saying no reason was given, so a save that did not happen is never a silent one.
 - A [new document](#new-document) has no file yet, so its first save asks where to put it before writing anything — and on a Mac which format, since that dialog shows none. That menu opens under the **Save** button whichever way you asked, so the keyboard shortcut and the button land in the same place.
-- Closing the window does not save, and does not throw the edits away either: they travel in the [saved session](../01-features/05-settings.md#example) and are back, with the dot, at the next launch. Only the close carries them — a window left open writes nothing of what you have typed.
+- Closing the window does not save, and does not throw the edits away either: they travel in the [saved session](settings.md#example) and are back, with the dot, at the next launch. Only the close carries them — a window left open writes nothing of what you have typed.
 - A save does not bounce the view: the file watcher recognizes the app's own write and skips the [live reload](../01-features/02-navigation.md#reload) it would otherwise trigger.
 - A file is written in the [encoding it was read in](../01-features/01-rendering.md#file-encodings). A UTF-16 document stays UTF-16; a file with no byte order mark does not gain one.
 
@@ -948,7 +948,7 @@ Saving is always explicit.
 A file can go while its document is open — deleted, its folder moved, a drive unplugged, a permission changed. The first thing you type after that cannot be written, and the app says so rather than letting it look as though it worked.
 
 - **A message in the corner names the file and says nothing was changed**, with the reason beside it. Your words stay on screen: they are the only copy left, and taking them away would lose them.
-- **The dot on the tab, Save and Undo all stay up**, because the app is still holding the edits. A Save button lit over a file nothing reached would be a promise with nothing behind it.
+- **The dot on the tab, Save and Undo go down.** A Save button lit over a file nothing reached would be a promise with nothing behind it.
 - **Pressing Save then says the same thing** rather than answering with silence.
 - **A checkbox says it too, and comes back off.** A box the app cannot write raises the same message, in a list or a table cell. The tick the browser drew on your click is taken back, so the box is not left ticked beside the message.
 

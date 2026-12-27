@@ -12,7 +12,7 @@ Compare type, layout and motion. Preview Leaftext’s [theme gallery](https://le
 
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
-| Fifteen built-in themes | [✅][l-families] | [✅][o-themes] | [✅][t-themes] | [❌][c-seen] |
+| Eighteen built-in themes | [✅][l-families] | [✅][o-themes] | [✅][t-themes] | [❌][c-seen] |
 | Themes earned by use | [✅][l-earned] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Light and dark each | [✅][l-families] | [✅][o-appearance] | [✅][t-dark] | [✅][c-seen] |
 | Family preview pictures | [✅][l-previews] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -48,14 +48,12 @@ Compare type, layout and motion. Preview Leaftext’s [theme gallery](https://le
 | Feature | Leaftext | Obsidian | Typora | Calibre |
 | --- | --- | --- | --- | --- |
 | Typeface per family | [✅][l-fonts] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Fonts cached | [✅][l-fonts] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | GitHub uses system fonts | [✅][l-fonts] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Picker loads fonts briefly | [✅][l-fonts] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | System fallback offline | [✅][l-fonts] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Fonts cached across launches | [✅][l-fonts] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Reading and interface fonts | [✅][l-fonts] | [✅][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | Seven icon sets | [✅][l-icons] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Seven named icon packs | [✅][l-icons] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Drawings in every menu | [✅][l-icons] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Icons shipped inside | [✅][l-icons] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Missing icons fall back | [✅][l-icons] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -127,7 +125,6 @@ Compare type, layout and motion. Preview Leaftext’s [theme gallery](https://le
 | Nub slams home | [✅][l-toolbar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | File type badges | [✅][l-tabs] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Hover-only tab controls | [✅][l-tabs] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Hand only on links | [✅][l-pointer] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Pixel-grid window buttons | [✅][l-windows] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Taskbar preview icon | [✅][l-windows] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Drawn edge resizing | [✅][l-windows] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -146,20 +143,15 @@ Compare type, layout and motion. Preview Leaftext’s [theme gallery](https://le
 | Drag dismissal follows hand | [✅][l-reduce-motion] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Reduce Motion closes instantly | [✅][l-reduce-motion] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Scrim fades with sheet | [✅][l-reduce-motion] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Single overhead light | [✅][l-tokens] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Lighter bands on light | [✅][l-tokens] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Corner buttons light gradually | [✅][l-hover] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Warning buttons deepen | [✅][l-hover] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Tray rubber-bands | [✅][l-toolbar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Pill slides, bounces | [✅][l-toolbar] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Mac-shaped window | [✅][l-macos] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Smooth Mac moves | [✅][l-macos] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Half-strength inactive colors | [✅][l-inactive] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Accent ink checked | [✅][l-tokens] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Borders held 3:1 | [✅][l-tokens] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Striped rows readable | [✅][l-tokens] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Window dims behind | [✅][l-inactive] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
-| Colors at half strength | [✅][l-inactive] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Fifth-second fade | [✅][l-inactive] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Motion setting keeps state | [✅][l-inactive] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Exports full strength | [✅][l-inactive] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |

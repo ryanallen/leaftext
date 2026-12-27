@@ -18,6 +18,9 @@ Check the operating system, offline features and update options before installin
 | No prerequisites | [✅][l-install] | [✅][o-seen] | [❌][t-seen] | [✅][c-seen] |
 | Universal Mac image | [✅][l-install] | [✅][o-install] | [✅][t-seen] | [✅][c-seen] |
 | Windows 10, 11 installer | [✅][l-install] | [✅][o-install] | [✅][t-seen] | [✅][c-seen] |
+| Notarized Mac app | [✅][l-warnings] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
+| Signed Mac disk image | [✅][l-warnings] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Signed Windows app | [✅][l-warnings] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | One-screen installer | [✅][l-install] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Pick install folder | [✅][l-install] | [❌][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | No administrator prompt | [✅][l-admin] | [✅][o-seen] | [✅][t-windows] | [❌][c-seen] |
@@ -96,19 +99,13 @@ Check the operating system, offline features and update options before installin
 | Silent with nothing new | [✅][l-updates] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Never blocks startup | [✅][l-updates] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Always updates | [✅][l-settings-updates] | [❌][o-updates] | [❌][t-seen] | [❌][c-faq] |
-| Checks every launch | [✅][l-settings-updates] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Rechecks every six hours | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Background installer download | [✅][l-settings-updates] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Bad downloads deleted | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Digest checked | [✅][l-settings-updates] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Spinning bell, filling button | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Installs before windows | [✅][l-settings-updates] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | No admin prompt updating | [✅][l-settings-updates] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Restart button | [✅][l-settings-updates] | [✅][o-updates] | [✅][t-seen] | [❌][c-seen] |
-| No boot loop | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Failed install explained | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Quiet when current | [✅][l-settings-updates] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Bell only with news | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | One staged installer | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Staging folder per version | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Size-capped download | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -148,8 +145,6 @@ Check the operating system, offline features and update options before installin
 | Typing help default | [✅][l-typing-help] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Pager, minimap always | [✅][l-pager] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Small launch window | [✅][l-window] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Grows when ready | [✅][l-window] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| First frame early | [✅][l-window] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Reopens at size | [✅][l-window] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Reopens maximized | [✅][l-window] | [✅][o-seen] | [✅][t-seen] | [✅][c-seen] |
 | Laid out before growing | [✅][l-window] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -208,7 +203,6 @@ Check the operating system, offline features and update options before installin
 | Secrets kept off commands | [✅][l-offline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Rate limits respected | [✅][l-offline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | System credential store | [✅][l-github] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Always-show scrollbars read | [✅][l-scrollbars] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 ## Every app command
 
@@ -232,10 +226,6 @@ Check the operating system, offline features and update options before installin
 | Delete a file | [✅][l-delete] | [✅][o-notes] | [✅][t-files] | [❌][c-seen] |
 | Undo a delete | [✅][l-delete] | [❌][o-seen] | [✅][t-files] | [❌][c-seen] |
 | Show file properties | [✅][l-file-actions] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Reveal a picture | [✅][l-picture-actions] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
-| Copy picture's path | [✅][l-picture-actions] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Show picture properties | [✅][l-picture-actions] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Copy a picture | [✅][l-picture-actions] | [✅][o-seen] | [✅][t-seen] | [✅][c-viewer] |
 | Close, switch, move tabs | [✅][l-tabs] | [✅][o-tabs] | [❌][t-seen] | [❌][c-seen] |
 | Open beside by path | [✅][l-split] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Close the beside column | [✅][l-split] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
@@ -266,8 +256,6 @@ Check the operating system, offline features and update options before installin
 | Link a remote | [✅][l-github] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Sync a vault | [✅][l-github] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Automatic sync switch | [✅][l-github] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Ignore nested repositories | [✅][l-github] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Set git identity | [✅][l-github] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Refresh a vault | [✅][l-vaults] | [❌][o-seen] | [✅][t-refresh] | [❌][c-seen] |
 | Open source beside | [✅][l-split] | [✅][o-edit] | [❌][t-seen] | [❌][c-seen] |
 | Save split layout | [✅][l-split] | [✅][o-tabs] | [❌][t-seen] | [❌][c-seen] |
@@ -288,16 +276,12 @@ Check the operating system, offline features and update options before installin
 | Save a document | [✅][l-save] | [✅][o-seen] | [✅][t-keys] | [❌][c-seen] |
 | Complete note names | [✅][l-typing-help] | [✅][o-links] | [❌][t-seen] | [❌][c-seen] |
 | Complete headings | [✅][l-typing-help] | [✅][o-links] | [❌][t-seen] | [❌][c-seen] |
-| Hover a note | [✅][l-typing-help] | [✅][o-preview] | [❌][t-seen] | [❌][c-seen] |
 | Check links | [✅][l-typing-help] | [❌][o-seen] | [❌][t-seen] | [✅][c-check] |
 | Read a table | [✅][l-rdb] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Tick a task | [✅][l-inline] | [✅][o-syntax] | [✅][t-md] | [❌][c-seen] |
 | Edit several blocks | [✅][l-inline] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Manage fields | [✅][l-fields] | [✅][o-props] | [❌][t-seen] | [❌][c-seen] |
 | Move a block | [✅][l-gutter] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Pick a picture | [✅][l-pictures] | [✅][o-seen] | [✅][t-images] | [❌][c-seen] |
-| Export a diagram | [✅][l-flow-export] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Export a picture | [✅][l-images] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Export the page | [✅][l-export] | [✅][o-seen] | [✅][t-export] | [❌][c-seen] |
 | Undo an edit | [✅][l-undo] | [✅][o-shortcuts] | [✅][t-seen] | [✅][c-edit] |
 | Redo an edit | [✅][l-undo] | [✅][o-shortcuts] | [✅][t-seen] | [✅][c-edit] |
@@ -306,6 +290,7 @@ Check the operating system, offline features and update options before installin
 
 [l-install]: ../02-installation.md#install
 [l-admin]: ../02-installation.md#does-it-need-administrator-rights
+[l-warnings]: ../02-installation.md#the-first-launch-warnings
 [l-where]: ../02-installation.md#where-it-goes
 [l-uninstall]: ../02-installation.md#uninstall
 [l-associations]: ../02-installation.md#file-associations

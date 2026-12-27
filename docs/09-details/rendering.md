@@ -276,7 +276,7 @@ A `.diff` or `.patch` file holding a unified diff reads as one diff card per fil
 
 A diff that does not read as a unified diff stays highlighted source. A dotenv file opens under its variant names too, such as `.env.local`, `.env.example` and `.env.production`. That holds unless its last ending names a format, so `.env.json` still opens as JSON. JSON, HTML, XML, YAML, INI, CSS, plain text, and Markdown keep their dedicated reading views.
 
-Source files open when you choose one or follow a link, and stay out of vault search, graphs, and Previous/Next pages. Folder listings leave them out too, except the two known by their whole name — `.env` and `Dockerfile` — which the [library pane](../01-features/03-library.md#file-types) lists beside a `.gitignore`.
+Source files open when you choose one or follow a link, and stay out of vault search, graphs, and Previous/Next pages. Folder listings show them.
 
 ## Reading at a prompt
 
@@ -604,9 +604,9 @@ This one is a Leaftext addition, not standard Markdown. Wrap an ordinary inline 
 
 | Style | Syntax | Looks like |
 | --- | --- | --- |
-| Ghost | `{[Label](../01-features/url)}` | No fill or outline until hover |
-| Outline | `{{[Label](../01-features/url)}}` | Outline, fills on hover |
-| Filled | `{{{[Label](../01-features/url)}}}` | Filled |
+| Ghost | `{[Label](url)}` | No fill or outline until hover |
+| Outline | `{{[Label](url)}}` | Outline, fills on hover |
+| Filled | `{{{[Label](url)}}}` | Filled |
 
 {[Ghost](https://github.com/ryanallen/leaftext)} {{[Outline](https://github.com/ryanallen/leaftext)}} {{{[Filled](https://github.com/ryanallen/leaftext)}}}
 
@@ -614,7 +614,7 @@ This one is a Leaftext addition, not standard Markdown. Wrap an ordinary inline 
 
 A button whose link goes nowhere is drawn as words rather than as a button, so it takes none of that.
 
-Each is just a normal `[label](../01-features/url)` link with braces around the whole thing. The wrapper is braces only — brackets are link syntax, so `[[Label](../01-features/url)]` is a plain link between two square brackets, not a button. The braces must balance: `{{…}` is prose and stays as written.
+Each is just a normal `[label](url)` link with braces around the whole thing. The wrapper is braces only — brackets are link syntax, so `[[Label](url)]` is a plain link between two square brackets, not a button. The braces must balance: `{{…}` is prose and stays as written.
 
 The label may hold inline formatting, and the button follows a link like any other (external URLs open in your browser, relative `.md` paths open in the reader). Written inside code the wrapper stays literal, so this page can show the syntax without turning it into a button.
 
@@ -624,8 +624,8 @@ Several buttons on one line keep room between them at any width. So a pair side 
 
 | Syntax | Looks like |
 | --- | --- |
-| `{{{icon:windows[Download for Windows](../01-features/url)}}}` | The Microsoft four-square, then the label |
-| `{{{icon:apple[Download for macOS](../01-features/url)}}}` | The Apple mark, then the label |
+| `{{{icon:windows[Download for Windows](url)}}}` | The Microsoft four-square, then the label |
+| `{{{icon:apple[Download for macOS](url)}}}` | The Apple mark, then the label |
 
 {{{icon:windows[Download for Windows](https://github.com/ryanallen/leaftext)}}} {{{icon:apple[Download for macOS](https://github.com/ryanallen/leaftext)}}}
 
@@ -651,7 +651,7 @@ The comment goes after the words, touching them. Written first, a comment at a l
 
 Notes written the older way, with the color and words inside braces — `{green: Shipped}` — still draw. Editing a paragraph that holds one writes that badge back in the new spelling, and nothing else in the note is touched.
 
-There are four named colors and no more. The [theme families](../01-features/06-themes.md) each carry one accent, and a fifth named color could not be told from the other four in all of them.
+There are four named colors.
 
 Each takes a color its family already sets, so a badge follows the theme with nothing chosen per family. Every one was measured against every family's page, and each clears the readable floor.
 
@@ -823,13 +823,11 @@ It has four parts, each optional but the frame. `note-frame` goes on the box, `n
 
 Nothing arrives as visible syntax, which is why the drawing is written this way rather than as a fenced block.
 
-**`note-` is the only class a document may name**, and that keeps this safe. Every other class is stripped, so a note can draw a box of its own without wearing any part of the app's interface. A class that leaves the namespace takes the whole attribute with it rather than half-drawing something.
-
-There is no `style` on any tag, ever.
+**A framed figure is drawn by its `note-` classes alone.** HTML with your own classes or a `style` draws in [a box of its own](#inline-html) instead. A class that leaves the namespace takes the whole attribute with it rather than half-drawing something.
 
 **When to write the whole file as HTML instead.** A page with its own typography, grid and palette is better off as an `.html` file. Leaftext draws it exactly as its own stylesheet makes it, in a frame of its own ([HTML files](#html-files)).
 
-That costs what makes a note a note. Only its words can be [typed on in place](../01-features/07-editing.md#editing-an-html-file), its links do not follow into your vault, and no script runs, so its diagrams do not draw. A framed figure is the answer when you want the box *and* the note.
+That costs what makes a note a note. Only its words can be [typed on in place](../01-features/07-editing.md#editing-an-html-file), and its links do not follow into your vault. A framed figure is the answer when you want the box *and* the note.
 
 ### Cards across the page (Leaf extension)
 
@@ -1303,7 +1301,7 @@ The interface is English. Your documents are not: anything valid UTF-8 renders a
 
 | Feature | Behavior |
 | :-- | :-- |
-| Full-text search | Matches on any substring, whatever the script |
+| Full-text search | Finds a word from its start, and a word written without spaces anywhere |
 | Frontmatter | Filters the library by field, whatever the value |
 
 Editing is anchored to byte offsets in the file, so a multi-byte character above the block you are editing never shifts where that block is saved.

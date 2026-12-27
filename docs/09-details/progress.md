@@ -22,8 +22,6 @@ Drag the sheet down, press the cross, press outside it or press Escape to put it
 
 ![Growth shows your level, seeds and recent activity.](../../imgs/grove-sheet-v7.png)
 
-When the library pane is dragged narrow the Grove's words shorten and then go, and the leaf stays. When the pane is shut the Grove goes with it; open the pane to reach it again.
-
 ## What it counts
 
 Each area grows from one kind of thing you already do, whether you do it by hand or an agent does it through Leaftext:
@@ -86,7 +84,7 @@ Foraging stops at level 11, since there are only so many file formats, source la
 
 With the Grove shut, whatever pays XP says so on the Grove row for a few seconds, such as **+1 Leafing**. A thin bar along its foot shows how far that area now is into its level. Pointing at it gives the same words as the area's bar. When one thing you did pays two areas, each takes its turn.
 
-Then the pill goes back to your Grove level. Nothing plays when the app opens.
+Then the row goes back to your Grove level. Nothing plays when the app opens.
 
 With the Grove open, the same things pop in at the foot of the sheet and rise over it, such as **500 words read**, then **+1 Leafing XP**. Each stands a couple of seconds and fades, up to three at a time. Meanwhile the area's card fills, its level rolls over, and the Grove bar takes the same XP.
 
@@ -194,4 +192,4 @@ Open your Grove and press **Keep a record** in the sheet's header. With the reco
 
 Everything you have grown on the page, the title and the extra lore go away while it is off, and a theme you are wearing stays on. Press the switch again to start counting where you left off, with everything you grew back as it was.
 
-The published site and a document embedded in another product keep no record, and show no pill.
+The published site and a document embedded in another product keep no record, and show no Grove.

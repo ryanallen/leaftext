@@ -18,8 +18,6 @@ At a window width of 720 pixels or less, or with the rail [dragged shut](#always
 
 A [console tab](../01-features/03-library.md#console) keeps the rail beside its output. The rail shows lines from the console's scrollback, including lines above the visible screen; its position box follows the terminal viewport, and dragging it scrolls through that output. At a window width of 720 pixels or less, or with the rail [dragged shut](#always-there), the console uses its own scrollbar.
 
-> Take in the whole page at once. A tiny version of your document runs down the side — real text, not abstract bars — with a marker showing where you are. Click to jump to any section; drag the marker to scroll; turn the wheel over the rail and the page scrolls just as it does under the pointer.
-
 ![The minimap rail down the right edge of the window, showing a scaled clone of the document with recognizable headings and dense paragraphs, and the viewport indicator box marking the part currently on screen](../../imgs/minimap-v3.png)
 
 ## Summary
@@ -51,10 +49,6 @@ The minimap clones the rendered document and shrinks it to the rail's width with
 
 The clone is laid out in a box as wide as the reading column, with the same container query. So anything measuring itself against that column wraps in the thumbnail exactly as on the page.
 
-A [wide table](../01-features/01-rendering.md#tables) is the one thing that does. Without that box it measured the whole window, so every wide table was drawn too wide. The picture then wrapped less, ended short of the rail's bottom, and a low click landed further down than it pointed.
-
-What you see in the rail is a real (very small) copy of the page, so the text that is actually there is what shows up.
-
 A picture from your own disk is drawn there from a small copy, at most 384 pixels wide. The system's picture reader makes it away from the window, held to the full picture's box. So a document of full-page screenshots does not hold each twice at full size. The page, the picture sheet, copying and export all use the file.
 
 A picture that cannot be made small — an animation, a damaged file, one too large to read safely — and a picture from the web are drawn from the file itself.
@@ -62,8 +56,6 @@ A picture that cannot be made small — an animation, a damaged file, one too la
 The clone is stripped of links, of the two grips a pointer over a [table](../01-features/01-rendering.md#tables) adds, and of ids. So nothing in it is focusable or duplicated for assistive technology, and the whole copy is inert to the keyboard. A diagram's own ids are kept, since a [Mermaid diagram](../01-features/01-rendering.md#mermaid-diagrams) scopes its colors and arrowheads to its SVG's id.
 
 It inherits the active theme through the shared stylesheet, so switching light/dark needs no rebuild.
-
-The clone's cells carry their texture with them, the page's own keep the pin, and the rail is drawn the same either way.
 
 With [leaf bullets](../01-features/09-progress.md#grow-with-seeds) on, the clone draws its list items without the leaf. At the rail's scale a leaf is under a pixel, and repainting one per item dropped several times the frames on a quick drag.
 
@@ -94,24 +86,6 @@ A further change to the words cancels that and books its own, so the rail never 
 When one block is taller than the whole window, as a long table or a highlighted source block can be, the slice cuts inside it. The cut lines go back inside shallow copies of their original wrappers, so they keep the page's rendering.
 
 Each wrapper keeps whatever else of its own the window reaches. So a table cut near its top still wears the header row the page draws above that place.
-
-The rows the cut reaches are found by halving over where each row ends, which works only where rows stand under one another. A table's lane also holds two corner buttons above the table. Where a lower cut lands the halving on those and finds no rows, the search reads that level's children once and carries on into the table.
-
-Where the window reaches past that block's own edge, the rows on the far side are carried in beside the block, not inside it. So the picture holds both sides of the edge.
-
-A carried row running past the end of what was asked for is cut the same way. Where one long table follows another, the carried row is a whole unseen table. Taking only the part the rail reaches halves the rebuild at that boundary.
-
-The cut stops at a table's own rows. A row's cells sit side by side, so the last row the window touches goes in whole, and the rest of the table stays out.
-
-A side cut that way is measured to what the window asked for, not the carried row's own edge, since most of that row is not in the picture.
-
-Where the window reaches the first or last row, it is measured to the ends of what it was cut from. That means the block's own edges where it cut inside one, and the document's ends otherwise.
-
-Where the window stops at a row short of the holder's end, it is measured to the facing edge of the row left out. The ground between is margin the page draws empty too. So a view starting in the space under a heading is inside the window, not cause for a rebuild at every letter.
-
-The space above the first row and below the last is the holder's own padding, which no clone of rows holds. So sitting at the very top or foot is inside the window and needs no rebuild. A slice claiming the document's ends from inside a block would claim ground it has no rows for, leaving a rail blank forever.
-
-It is still a clone of the real rendering, so the rail shows real text, not a made-up pattern of lines. On a document the rail can show whole, the window is the whole document, so none of this depends on size.
 
 A viewport indicator overlays the portion currently visible; as you scroll, it moves in lockstep. When the document is taller than the rail, the thumbnail itself slides inside the rail (again, like a code editor) so the region around your position stays in view.
 
@@ -243,7 +217,7 @@ In the code view, the editor paints no background there, and the map's drawing s
 
 A document [written out as a web page](../01-features/02-navigation.md#export-the-page) carries the rail with it. That is the copy someone without Leaftext reads. They have none of the other ways to see a document's shape: no library pane, no outline, no tab strip.
 
-The rail works as it does here. The whole document is shrunk down the right edge, with a box marking what is on screen. A click jumps, and a drag scrubs. Its thumbnail dissolves into the page's own color at both ends, without the window chrome's texture.
+The rail works as it does here. The whole document is shrunk down the right edge, with a box marking what is on screen. A click jumps, and a drag scrubs. Its thumbnail dissolves into the page's own color at both ends.
 
 The wheel over it works too, more simply. The browser scrolls the whole page there, not a pane inside it, so a notch over the rail moves the document with nothing of ours in the way.
 
@@ -252,8 +226,6 @@ It is the only thing on that page that runs, and it fetches nothing. There is no
 That copy holds the whole document, not a window of it. A folded section is drawn as the page draws it, its summary line only. So a long chart of folded groups costs the rail no more than its visible lines. Opening a group on the page brings its rows into the rail.
 
 It is rebuilt only when its picture would actually change. The thumbnail's scale is the reading column's width over the rail's. So a rebuild checks whether either width or the document's height has moved. A window that changed only its height reuses the thumbnail and moves just the rail and box.
-
-That is the resize a phone makes every time its address bar slides away, and it used to clone the whole page twice.
 
 The rail needs room, so it stands on a browser window 721 pixels or wider and is absent below that. A phone gets the document and its own scrollbar. Printing the exported page never draws it either, since a rail pinned to the window would come out on every sheet.
 

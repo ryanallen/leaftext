@@ -67,10 +67,6 @@ An AI tool can also write you a glossary. Ask it for a `GLOSSARY.md` beside a bo
 
 Every row in [Coming](06-comparison-chart/10-coming.md) is planned, or built and not yet switched on.
 
-### Outside tools through MCP
-
-Leaftext will start the tool servers you list, for an assistant working inside the app.
-
 ## Next
 
 - [Meet Leaftext](01-introduction.md) for everything it does.

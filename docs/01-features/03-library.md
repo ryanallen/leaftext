@@ -187,7 +187,7 @@ A web address a note links to appears as a ring, labeled by its site. [Details �
 
 ## GitHub sync
 
-![A vault's settings panel showing the connected GitHub repository address with Sync, Sync automatically and Change repo under it, and the sync button at the end of the Library row carrying a count of changes waiting to be pushed](../../imgs/github-sync-v2.png)
+![A vault's settings panel showing the connected GitHub repository address with Sync, Sync automatically and Change repo under it, and the sync button at the right of the top bar carrying a count of changes waiting to be pushed](../../imgs/github-sync-v3.png)
 
 Connect a vault to a GitHub repository, and **Sync** sends your changes there and brings others back. It can also sync by itself. [Details →](../09-details/library.md#github-sync)
 
@@ -215,9 +215,9 @@ A project folder holding other repositories is warned about, so a sync does not 
 
 When a file changes on disk, the pane and search update by themselves. [Details →](../09-details/library.md#live-updates)
 
-## Where the launchers went
+## What More holds
 
-Themes, the Calendar, Scheduled tasks and the Grove live in **More**, at the foot of the icon rail. [Details →](../09-details/library.md#where-the-launchers-went)
+Themes, the Calendar, Scheduled tasks and the Grove live in **More**, at the foot of the icon rail. [Details →](../09-details/library.md#what-more-holds)
 
 ### On a published site
 

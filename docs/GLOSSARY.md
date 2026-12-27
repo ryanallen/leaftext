@@ -16,7 +16,7 @@ Another name a note answers to, listed in its `aliases` [frontmatter](GLOSSARY.m
 
 ## App bar
 
-The strip along the top of the window: the leaf mark, the [library pane](GLOSSARY.md#library-pane) button, Back and Forward, the [tab](GLOSSARY.md#tab) strip, then Open and Export at the right. **New** is the first row of the [library pane](GLOSSARY.md#library-pane). The palette that opens the [theme picker](GLOSSARY.md#theme-picker) is at the foot of the [library pane](GLOSSARY.md#library-pane) rather than up here. There is no Settings button; the [update bell](GLOSSARY.md#update-bell) joins the right-hand group only while there is something to install. It is also the title bar — drag it to move the window, double-click it to maximize or restore — with Leaftext's own window buttons on both: squares at its right end on Windows, three theme-colored dots at its left end on a Mac. What it holds is about the app; what the [floating toolbar](GLOSSARY.md#floating-toolbar) holds is about the document.
+The strip along the top of the window: the leaf mark, the [library pane](GLOSSARY.md#library-pane) button, Back, Refresh and Forward, and the [vault switcher](GLOSSARY.md#vault-switcher) in the middle. The [sync button](GLOSSARY.md#sync-button) and the [update bell](GLOSSARY.md#update-bell) stand at its right only while there is something to send or install. It is also the title bar — drag it to move the window, double-click it to maximize or restore — with Leaftext's own window buttons on both: squares at its right end on Windows, three theme-colored dots at its left end on a Mac. What it holds is about the app; what the [floating toolbar](GLOSSARY.md#floating-toolbar) holds is about the document.
 
 ## Appearance
 
@@ -48,7 +48,7 @@ A panel that slides up over the reading view without taking you off the page —
 
 ## Breadcrumb
 
-On a published site, the page's path across the top of the [library pane](GLOSSARY.md#library-pane) — `Fieldwork › docs › features`. Click any crumb to step back to that level. What does not fit collapses into a `…` menu. The app's own pane opens on its New, Search and Library rows instead.
+On a published site, the page's path across the top of the [library pane](GLOSSARY.md#library-pane) — `Fieldwork › docs › features`. Click any crumb to step back to that level. What does not fit collapses into a `…` menu. In the app, the path stands over the folder in the [vault switcher](GLOSSARY.md#vault-switcher).
 
 ## Bubble
 
@@ -64,7 +64,7 @@ A fenced run of code (```` ``` ````). Tag it with a language for [syntax highlig
 
 ## Code view
 
-The document as its raw source — line-numbered, editable, and colored for Markdown, HTML, XML, YAML, JSON and the XML inside a Word, Excel, PowerPoint or OpenDocument file, with every other format Leaftext reads drawn as plain text here. Reach it from the [floating toolbar](GLOSSARY.md#floating-toolbar). It is [Monaco](GLOSSARY.md#monaco) underneath, and it edits every format Leaftext opens but one: an [EPUB book](01-features/01-rendering.md#epub-books) is made of several source files, so it says so rather than showing one. See [Editing](01-features/07-editing.md#code-view).
+The document as its raw source — line-numbered, editable, and colored for Markdown, HTML, XML, YAML, JSON and the XML inside a Word, Excel, PowerPoint or OpenDocument file, with every other format Leaftext reads drawn as plain text here. Reach it from the [floating toolbar](GLOSSARY.md#floating-toolbar). It is [Monaco](GLOSSARY.md#monaco) underneath, and it opens an [EPUB book](01-features/01-rendering.md#epub-books) one chapter at a time. See [Editing](01-features/07-editing.md#code-view).
 
 ## Collapsible section
 
@@ -124,7 +124,7 @@ How a file spells its characters. Leaftext reads UTF-8, and UTF-16 or UTF-32 by 
 
 ## File tree
 
-The [library pane](GLOSSARY.md#library-pane)'s file list, shown while Library is pressed — one folder at a time, with a row that steps back out. Each click reads exactly one directory, so nothing below what you opened is ever touched.
+The file list in the [vault switcher](GLOSSARY.md#vault-switcher) — one folder at a time, with a row that steps back out. Each click reads exactly one directory, so nothing below what you opened is ever touched.
 
 ## Floating toolbar
 
@@ -180,7 +180,7 @@ The level shared by everything you do in Leaftext. [XP](GLOSSARY.md#xp) from eve
 
 ## Grove pill
 
-The button at the foot of the [library pane](GLOSSARY.md#library-pane) showing your [Grove level](GLOSSARY.md#grove-level). Press it to open the [Grove](GLOSSARY.md#grove) over the document you are reading. See [Your Grove](01-features/09-progress.md#open-your-grove).
+The row of [More](01-features/02-navigation.md#more) showing your [Grove level](GLOSSARY.md#grove-level). Press it to open the [Grove](GLOSSARY.md#grove) over the document you are reading. See [Your Grove](01-features/09-progress.md#open-your-grove).
 
 ## Growth area
 
@@ -196,7 +196,7 @@ A whole set of the drawings the app's controls wear. Seven ship — Leaftext's o
 
 ## Image box
 
-What the image button in the [insert row](GLOSSARY.md#insert-row) opens: **Choose file**, or a field for a web address. A picked file is never copied anywhere — the picture stays where you keep it, and the document records where that is.
+What the image button in the [insert row](GLOSSARY.md#insert-row) opens: **Choose file**, or a field for a web address. A picked file stays where you keep it, and the document records where that is. A pasted picture is saved beside the note.
 
 ## INI file
 
@@ -212,7 +212,7 @@ Raw HTML written in your Markdown. Leaftext keeps a curated set of safe tags —
 
 ## Insert row
 
-The row of block kinds that fans out when you press the plus in the [block gutter](GLOSSARY.md#block-gutter): text, heading, list, quote, code block, table, [image](GLOSSARY.md#image-box), [flowchart](GLOSSARY.md#flowchart-editor), divider. The first four open an empty block rather than writing one — nothing reaches the file until your first keystroke.
+The row of block kinds that fans out when you press the plus in the [block gutter](GLOSSARY.md#block-gutter): text, heading, list, quote, code block, table, [image](GLOSSARY.md#image-box), [flowchart](GLOSSARY.md#flowchart-editor), divider, framed figure, cards, badge and bars. The first four open an empty block rather than writing one — nothing reaches the file until your first keystroke.
 
 ## Kiwix archive
 
@@ -232,7 +232,7 @@ The leaf at the left of the [app bar](GLOSSARY.md#app-bar). Click it to return t
 
 ## Library pane
 
-The pane down the left side: the **New**, **Search** and **Library** rows, the last carrying the [vault switcher](GLOSSARY.md#vault-switcher), then your pinned chats and **All chats**, or the [file tree](GLOSSARY.md#file-tree) while Library is pressed. Vault-wide search is the [find bar](01-features/02-navigation.md#find-in-this-document)'s **All files** scope. Toggle the pane with the panel button in the [app bar](GLOSSARY.md#app-bar). See [Library](01-features/03-library.md).
+The pane beside the icon rail. It shows one list at a time: your conversations, your pinned and recent documents, or the open document's [outline](GLOSSARY.md#outline). Vault-wide search is the [find bar](01-features/02-navigation.md#find-in-this-document)'s **All files** scope. Toggle the pane with the panel button in the [app bar](GLOSSARY.md#app-bar). See [Library](01-features/03-library.md).
 
 ## Library sheet
 
@@ -260,7 +260,7 @@ TeX between `$…$` for inline math and `$$…$$` for a displayed block, rendere
 
 ## Mention
 
-An `@name` in your text, highlighted; inside a Git repository it links to the person or team on GitHub. `#1` and `owner/repo#3` link to issues and pull requests the same way. Bare commit hashes are deliberately not linked.
+An `@name` in your text, highlighted; inside a Git repository it links to the person or team on GitHub. `owner/repo#3` links to an issue or pull request the same way. Bare commit hashes are deliberately not linked.
 
 ## Mermaid diagram
 
@@ -280,11 +280,11 @@ The editor Visual Studio Code is built on, compiled into Leaftext and used for t
 
 ## New document
 
-A blank page in a new [tab](GLOSSARY.md#tab), started with **New** at the top of the [library pane](GLOSSARY.md#library-pane) or on the [home screen](GLOSSARY.md#home-screen). It opens with the reading view's [padlock](GLOSSARY.md#padlock) off and the caret ready, is called [*Untitled*](GLOSSARY.md#untitled) until its first [save](GLOSSARY.md#save), and has no file until then.
+A blank page in a new [tab](GLOSSARY.md#tab), started with **New** at the top of the icon rail or on the [home screen](GLOSSARY.md#home-screen). It opens with the reading view's [padlock](GLOSSARY.md#padlock) off and the caret ready, is called [*Untitled*](GLOSSARY.md#untitled) until its first [save](GLOSSARY.md#save), and has no file until then.
 
 ## Notarization
 
-Apple's paid check that lets macOS vouch for an app. Leaftext is free and not enrolled, so macOS refuses its first launch. Nothing was scanned and nothing was found — let it through once and it opens normally forever after. See [Installation](02-installation.md#mac-blocks-the-first-launch).
+Apple's check that lets macOS vouch for an app. Leaftext is signed with its developer's Apple Developer ID and notarized, so macOS opens it after one ordinary question about an app from the internet. See [Installation](02-installation.md#mac-blocks-the-first-launch).
 
 ## Outline
 
@@ -300,7 +300,7 @@ The lock in the tray behind the [floating toolbar](GLOSSARY.md#floating-toolbar)
 
 ## Pager
 
-The **Previous / Next** bar at the foot of a document, for reading a folder in order. It appears where folders are connected by `README.md` files, and follows the same depth-first walk the docs site uses. On by default; switch it off in [Settings](01-features/05-settings.md#pager).
+The **Previous / Next** bar at the foot of a document, for reading a folder in order. It appears where folders are connected by `README.md` files, and follows the same depth-first walk the docs site uses. It is always on.
 
 ## Pinned headings
 
@@ -348,11 +348,11 @@ What a [Grove level](GLOSSARY.md#grove-level) gives you when you take it. Each l
 
 ## Settings
 
-Leaftext saves your choices in a JSON file. Change the [theme](GLOSSARY.md#theme-family) and [appearance](GLOSSARY.md#appearance) from the palette in the [library pane](GLOSSARY.md#library-pane). Adjust [graph size](GLOSSARY.md#graph-size) in the [graph view](GLOSSARY.md#graph-view) toolbar. See [Settings](01-features/05-settings.md).
+Leaftext saves your choices in a JSON file. Change the [theme](GLOSSARY.md#theme-family) and [appearance](GLOSSARY.md#appearance) from **Themes** in [More](01-features/02-navigation.md#more). Adjust [graph size](GLOSSARY.md#graph-size) in the [graph view](GLOSSARY.md#graph-view) toolbar. See [Settings](01-features/05-settings.md).
 
 ## Sheet
 
-A panel that slides up from the bottom edge over the whole window, dimming the page behind it and standing until you dismiss it: the [glossary](GLOSSARY.md#glossary), the [theme picker](GLOSSARY.md#theme-picker), the start screen's file list, and the flowchart editor with the shape picker inside it. Drag its top edge down to put it away. While one is up a first-launch [bubble](GLOSSARY.md#bubble) steps aside.
+Short for [bottom sheet](GLOSSARY.md#bottom-sheet).
 
 ## Single window
 
@@ -360,7 +360,7 @@ One running Leaftext, however many windows it holds. Opening a file from Explore
 
 ## Skipped folders
 
-The two things browsing leaves out, now that every other folder is listed: the operating system's own folders at the top of a drive, and a shortcut pointing at nothing. Search and the graph also refuse a shortcut, which can point back above itself and make their walk run forever.
+The two things browsing leaves out: the operating system's own folders at the top of a drive, and a shortcut pointing at nothing. Search and the graph also refuse a shortcut, which can point back above itself and make their walk run forever.
 
 ## Slug
 
@@ -376,7 +376,7 @@ A way of reading, toggled from the tray behind the [floating toolbar](GLOSSARY.m
 
 ## Sync button
 
-The button that appears at the end of the [library pane](GLOSSARY.md#library-pane)'s Library row whenever there is work that has not reached GitHub, carrying the count. Absent when there is nothing to send. See [GitHub sync](GLOSSARY.md#github-sync).
+The button that appears at the right of the [app bar](GLOSSARY.md#app-bar) whenever there is work that has not reached GitHub, carrying the count. Absent when there is nothing to send. See [GitHub sync](GLOSSARY.md#github-sync).
 
 ## Syntax highlighting
 
@@ -400,11 +400,11 @@ The XML markup scholarly editions, archives and field records are written in. Le
 
 ## Theme family
 
-A palette plus its type and its [icon pack](GLOSSARY.md#icon-pack) — eleven ship: Amaranth, Arabica, Bloodleaf, Fern, Ginger, GitHub, Goldenrod, Halcyon, Nightshade, Pippin and Sage. Each has a light and a dark variant, chosen by [appearance](GLOSSARY.md#appearance). Its font is fetched from Google Fonts the first time you pick it. See [Themes](01-features/06-themes.md).
+A palette plus its type and its [icon pack](GLOSSARY.md#icon-pack) — eighteen ship free, and six more are earned with [Seeds](GLOSSARY.md#seeds). Each has a light and a dark variant, chosen by [appearance](GLOSSARY.md#appearance). Its font is fetched from Google Fonts the first time you pick it. See [Themes](01-features/06-themes.md).
 
 ## Theme picker
 
-The [bottom sheet](GLOSSARY.md#bottom-sheet) the palette button at the foot of the [library pane](GLOSSARY.md#library-pane) opens. Every [family](GLOSSARY.md#theme-family) is a card wearing its own colors and type, with the [appearance](GLOSSARY.md#appearance) control at the top and [Random](GLOSSARY.md#random) at the end.
+The [bottom sheet](GLOSSARY.md#bottom-sheet) **Themes** in [More](01-features/02-navigation.md#more) opens. Every [family](GLOSSARY.md#theme-family) is a card wearing its own colors and type, with the [appearance](GLOSSARY.md#appearance) control at the top and [Random](GLOSSARY.md#random) at the end.
 
 ## Token contract
 
@@ -416,7 +416,7 @@ Suggestions while you write in the [code view](GLOSSARY.md#code-view), answered 
 
 ## Undo
 
-Stepping back through [inline edits](GLOSSARY.md#inline-editing), one at a time. An **Undo** button sits beside [Save](GLOSSARY.md#save) whenever there is a step to take back. A successful save clears the history, so undo never walks you below saved text. `Ctrl+Z` also answers a file you just deleted, while the message offering it back is still on screen — that one comes out of the Recycle Bin rather than out of the document.
+Stepping back through [inline edits](GLOSSARY.md#inline-editing), one at a time. An **Undo** button sits beside [Save](GLOSSARY.md#save) whenever there is a step to take back, and **Redo** once you have taken one back. A successful save clears the history, so undo never walks you below saved text. `Ctrl+Z` also answers a file you just deleted, while the message offering it back is still on screen — that one comes out of the Recycle Bin rather than out of the document.
 
 ## Unsaved marker
 
@@ -444,7 +444,7 @@ Name and content search across the active [vault](GLOSSARY.md#vault). Name match
 
 ## Vault switcher
 
-The button at the end of the [library pane](GLOSSARY.md#library-pane)'s Library row — a box, or a cloud once the [vault](GLOSSARY.md#vault) syncs. A mouse arriving on it opens the list and a press holds it open; touch and pen open it on the press. It lists your vaults, offers **New vault…** — a page of the kinds of vault: a folder, a cloned repository or a storage service — and opens each one's settings for renaming, repointing, removing, or connecting it to [GitHub](GLOSSARY.md#github-sync).
+The press in the middle of the [app bar](GLOSSARY.md#app-bar), named after the vault you are in. It opens a sheet with your vaults on the left and the folder on the right. It offers **New vault…** — a folder, a cloned repository or Google Drive — and opens each one's settings for renaming, repointing, removing, or connecting it to [GitHub](GLOSSARY.md#github-sync).
 
 ## Viewport indicator
 

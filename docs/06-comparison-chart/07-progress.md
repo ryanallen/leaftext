@@ -17,13 +17,13 @@ Use this table to compare reading history and rewards. In Leaftext you can [turn
 | Daily activity map | [✅][l-open] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | History of what counted | [✅][l-xp] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Rewards unlocked by use | [✅][l-seeds] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
-| Themes earned by use | [✅][l-seeds] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Page ornaments earned | [✅][l-seeds] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Painted margins earned | [✅][l-seeds] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Earned rewards never lost | [✅][l-seeds] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Record stays on device | [✅][l-kept] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Record can be reset | [✅][l-kept] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Record can be off | [✅][l-off] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Agent work counted | [✅][l-counts] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 
 [l-open]: ../01-features/09-progress.md#open-your-grove
 [l-counts]: ../01-features/09-progress.md#what-it-counts

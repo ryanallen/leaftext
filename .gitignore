@@ -22,3 +22,13 @@
 
 # The Discord webhook progress pictures are posted through. A secret, so never committed.
 /.discord-webhook
+
+# Signing files. They live in the owner's signing folder outside both repositories, and none is ever committed: a certificate, its key, its password and the packed notary key.
+*.p12
+*.p8
+*.cer
+*.pem
+*.key
+*.certSigningRequest
+p12-password.txt
+notary-key.json
