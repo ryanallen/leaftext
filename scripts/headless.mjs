@@ -33,7 +33,7 @@ export function findBrowser() {
 }
 
 /**
- * A headless browser opened on `url` with its debugging port attached: `send` speaks the protocol, `evaluate` runs an expression in the page and answers what it came to, `close` ends the browser.
+ * A headless browser opened on `url` with its debugging port attached: `send` speaks the protocol, `evaluate` runs an expression in the page and answers what it came to, `profile` is the browser's own throwaway folder, `close` ends the browser and deletes it.
  *
  * The page comes back with `url` loaded. A browser started on an address lists that address before the tab's empty starting page is replaced, so a reading taken at once read `about:blank` about one time in a hundred; so it starts on `about:blank` and navigates once attached, waiting up to thirty seconds for the document to load.
  *
@@ -70,10 +70,15 @@ export async function openHeadless(url, { width = 1600, height = 1000, browser =
   }
   const close = () => {
     child.kill();
-    try {
-      rmSync(profile, { recursive: true, force: true });
-    } catch {
-      // The browser may still hold a file in it for a moment; the system's own temporary folder clears it later.
+    // The browser holds its profile for about a tenth of a second after it is ended, and Node's own `maxRetries` does not try again on the refusal Windows gives. Callers do not wait on this, so the wait is in here.
+    const pause = new Int32Array(new SharedArrayBuffer(4));
+    for (const until = Date.now() + 5000; ; Atomics.wait(pause, 0, 0, 50)) {
+      try {
+        rmSync(profile, { recursive: true, force: true });
+        break;
+      } catch {
+        if (Date.now() > until) break;
+      }
     }
   };
   if (!address) {
@@ -136,6 +141,7 @@ export async function openHeadless(url, { width = 1600, height = 1000, browser =
   return {
     send,
     evaluate,
+    profile,
     close: () => {
       socket.close();
       close();

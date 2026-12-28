@@ -7,7 +7,7 @@ Jump to [Windows](#windows), [Mac](#macos) or [updates](#updates).
 ## Platforms
 
 - [Download for Windows](https://github.com/ryanallen/leaftext/releases/latest/download/leaftext-windows-x86_64.exe) for 64-bit Windows 10 or later.
-- [Download for macOS](https://github.com/ryanallen/leaftext/releases/latest/download/leaftext-macos-universal.dmg) for Apple silicon or Intel.
+- [Download for macOS](https://github.com/ryanallen/leaftext/releases/latest/download/leaftext-macos-universal.dmg) for macOS 13 or later, on Apple silicon or Intel.
 
 For previous versions, see [all releases](https://github.com/ryanallen/leaftext/releases).
 
@@ -23,7 +23,7 @@ For previous versions, see [all releases](https://github.com/ryanallen/leaftext/
 ### Windows
 
 1. Download [the installer](https://github.com/ryanallen/leaftext/releases/latest/download/leaftext-windows-x86_64.exe) and run it.
-2. When Windows asks whether to run it, check that it names Ryan Allen as the publisher, then click **Run**.
+2. When Windows asks whether to run it, check that the publisher is Ryan Allen, then click **Run**. If it says "Windows protected your PC" instead, [follow these steps](#windows-warns-before-it-runs).
 3. Confirm the destination folder and click **Install**. Leaftext opens when the installer finishes.
 
 After that, open it from the Start Menu.
@@ -42,7 +42,19 @@ If the app is blocked on a managed Mac, ask your administrator.
 
 ![Windows' Open File security warning for the downloaded installer, naming Ryan Allen as the publisher, with Run and Cancel buttons](../imgs/install-windows-signed.png)
 
-The installer and the app are signed, so Windows names Ryan Allen as the publisher when it asks whether to run a file from the internet. Click **Run** if that is the name it shows. Windows can still show a box like this for each new release. If it names another publisher, or no publisher, stop: the file is not the one released here.
+The installer and the app are signed, so Windows names Ryan Allen as the publisher when it asks whether to run a file from the internet. Click **Run** if that is the name it shows.
+
+![Windows protected your PC, saying Microsoft Defender SmartScreen prevented an unrecognized app from starting, with a More info link and a Don't run button](../imgs/install-windows-protected.png)
+
+Windows may say "Windows protected your PC" instead. It does this for signed apps too, until enough people have installed them, so it can come back with a new release. It shows no publisher at first.
+
+1. Click **More info**.
+2. Check that the publisher line ends with Ryan Allen. It gives a place before the name.
+3. Click **Run anyway**.
+
+![The same screen after More info, with leaftext-windows-x86_64.exe as the app, Ryan Allen at the end of the publisher line, and the Run anyway and Don't run buttons](../imgs/install-windows-protected-signed.png)
+
+If either one names another publisher, or still names none after **More info**, stop: the file is not the one released here.
 
 ## Where it goes
 
@@ -92,7 +104,7 @@ Uninstalling leaves your documents and [profile](#where-it-goes) in place.
 
 ### Is the warning a virus alert
 
-No. The box asking whether to run a file from the internet appears for every downloaded program, and it names Ryan Allen as Leaftext's publisher. If your system reports a threat, stop.
+No. Windows asks before it runs a program from the internet, and says "Windows protected your PC" for one that not many people have installed yet. Neither means it found a virus. [Check the publisher](#windows-warns-before-it-runs) before you run it. If your system reports a threat, stop.
 
 ### Why do I have two Leaftext entries
 

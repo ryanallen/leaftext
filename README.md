@@ -310,7 +310,7 @@ Leaftext is signed with its developer's Apple Developer ID and notarized by Appl
 
 ![Windows' Open File security warning for the downloaded installer, naming Ryan Allen as the publisher, with Run and Cancel buttons](imgs/install-windows-signed.png)
 
-Grab the 64-bit installer and run it. The installer and the app are signed, so when Windows asks whether to run a file from the internet, it names Ryan Allen as the publisher: click **Run**. It installs just for you, with no admin prompt. Here by default, though **Change...** puts it anywhere you like and updates keep it there:
+Grab the 64-bit installer and run it. The installer and the app are signed, so when Windows asks whether to run a file from the internet, it names Ryan Allen as the publisher: click **Run**. If it says **Windows protected your PC** instead, click **More info**, check that the publisher is Ryan Allen, then click **Run anyway**. It installs just for you, with no admin prompt. Here by default, though **Change...** puts it anywhere you like and updates keep it there:
 
 ```text
 %LOCALAPPDATA%\Programs\leaftext\bin\leaftext.exe
