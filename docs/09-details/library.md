@@ -1004,7 +1004,7 @@ Each row has a three-dot button that shows when the pointer is over it, and the 
 | **Put under the chat above**, N | On a pinned chat with a chat of its own section above it, sets it under that chat, indented; on a chat already under one it reads **Take out** |
 | **Rename**, R | Changes the chat's name in All chats. For Claude Code and Codex the new name is written where the agent keeps its own, so the agent's own resume list shows it too |
 | **Archive**, A | Takes the chat out of the list. The **Filter** button on the All chats heading picks **Active**, **Archived** or **All** under **Status**; under Archived, **Unarchive** brings one back |
-| **Delete**, D | Asks first, naming the chat, then moves every file the agent keeps for that conversation to the Recycle Bin or the Trash, so it can be brought back from there; a pinned chat's copy that Leaftext keeps goes too |
+| **Delete**, D | Asks first, naming the chat, then moves every file the agent keeps for that conversation to the Recycle Bin or the Trash, so it can be brought back from there. It works for a chat kept under any account you added, and the chat leaves every open window's list; a pinned chat's copy that Leaftext keeps goes too |
 
 **Filter** narrows and orders the list with five rows. **Type** is all, chats or tasks; **Status** is active, archived or all; **Last activity** is all, or the last 1, 3, 7 or 30 days. **Group by** offers date, type, unread, your own sections, agent, or none. **Sort by** offers last activity, date created or name.
 

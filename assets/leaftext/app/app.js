@@ -45325,6 +45325,7 @@ function consoleHoldsAgent(id) {
 }
 
 window.leafConsoleAgents = rows => {
+  consoleAgentsLeft(rows);
   consoleAgentRows = Array.isArray(rows) ? rows : [];
   heldHostAgents();
   drawConsoleRecents();
@@ -49783,6 +49784,8 @@ function askConsoleRecents() {
       consoleRecents.pins = Array.isArray(answer.pins) ? answer.pins.map((section) => ({ name: String(section.name || 'Pinned'), color: CONSOLE_PIN_HUES.includes(section.color) ? section.color : '', folded: section.folded === true, icon: CONSOLE_PIN_ICONS.includes(section.icon) ? section.icon : '', chats: Array.isArray(section.chats) ? section.chats : [] })) : [];
     }
     drawConsoleRecents();
+    
+    if (!consoleRecentsBand.hidden) askConsoleRecents();
   });
 }
 
@@ -49834,6 +49837,14 @@ function consoleRecentsOutOfDate() {
   consoleRecents.stale = true;
   if (consoleRecentsBand && !consoleRecentsBand.hidden && window.__leafStartupSaid) askConsoleRecents();
 }
+
+
+function consoleAgentsLeft(rows) {
+  if (consoleAgentRows.some(row => !(Array.isArray(rows) ? rows : []).some(it => Number(it.id) === Number(row.id)))) consoleRecentsOutOfDate();
+}
+
+
+window.leafRecentChatsChanged = consoleRecentsOutOfDate;
 
 function drawConsoleRecents() {
   
