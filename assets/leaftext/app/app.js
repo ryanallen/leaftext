@@ -51090,7 +51090,7 @@ const WISP_SERVICES = [
   ['discord', 'Discord'],
 ];
 
-const wispKeys = { stored: {}, invites: {}, asked: false, open: null, error: '', checks: {}, checking: false };
+const wispKeys = { stored: {}, invites: {}, asked: false, answered: false, open: null, error: '', checks: {}, checking: false };
 
 const WISP_SLACK_SCOPES = ['channels:history', 'groups:history', 'im:history', 'mpim:history', 'channels:read', 'groups:read', 'im:read', 'mpim:read', 'im:write', 'chat:write', 'files:read', 'files:write'];
 
@@ -51119,6 +51119,8 @@ function wispServiceSaid(id) {
   const check = wispKeys.checks[id];
   if (check) return { words: check.words, tone: check.good ? 'is-good' : check.good === false ? 'is-bad' : '' };
   if (wispKeys.stored[id]) return { words: 'Key kept. Not checked yet.', tone: '' };
+  
+  if (!wispKeys.answered && newMenuHostAnswers('wispKeys')) return { words: 'Looking for a key… your system may ask you first.', tone: '' };
   return { words: 'No key yet.', tone: '' };
 }
 
@@ -51162,39 +51164,78 @@ function wispImessageRowHtml() {
   return `<div class="wisp-service"><span class="wisp-service-name">iMessage</span><span class="wisp-service-said ${said.tone}">${escapeText(said.words)}</span>${member}${guide}${privacy}${forget}</div>`;
 }
 
-const wispWatch = { state: null, at: 0, ticking: 0 };
-function wispWatchLeft() {
-  const left = Math.max(0, Math.round((wispWatch.state?.seconds || 0) - (Date.now() - wispWatch.at) / 1000));
-  return `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} left`;
+const wispWatch = { state: null, digits: '', wanted: false };
+function wispWatchSaid() {
+  const state = wispWatch.state || {};
+  const bad = state.error || state.said || (state.asking ? '' : state.trouble);
+  if (bad && !state.meeting) return { words: bad, bad: true };
+  if (state.meeting) return { words: 'Pairing. If your watch has gone dark, raise your wrist.' };
+  if (state.asking) return { words: 'Type the number on your watch.' };
+  if (!state.paired) return { words: 'No watch yet.' };
+  return { words: state.heard ? `Paired. Last heard ${state.heard}.` : 'Paired.' };
+}
+function wispWatchShown(digits) {
+  return digits.length > 3 ? `${digits.slice(0, 3)} ${digits.slice(3)}` : digits;
 }
 function wispWatchRowHtml() {
   if (!newMenuHostAnswers('wispWatch')) return '';
   const state = wispWatch.state || {};
   const press = (how, words) => `<button type="button" class="theme-mode-btn" data-wisp-service-press="${how}" data-wisp-service="watch">${words}</button>`;
-  const said = (html, tone = '') => `<span class="wisp-service-said${tone}"${tone ? ' role="alert"' : ''}>${html}</span>`;
-  const mono = (words) => `<span class="wisp-person-code">${escapeText(words)}</span>`;
-  const pair = press('watch-pair', 'Pair a watch');
-  let row = said(escapeText(state.ended || 'No watch yet.')) + pair;
-  if (state.error || state.trouble) row = said(escapeText(state.error || state.trouble), ' is-bad') + pair;
-  else if (state.code) row = said(`On your watch, type ${mono(state.code)} <span data-wisp-watch-left="1">${wispWatchLeft()}</span>`) + press('watch-cancel', 'Cancel');
-  else if (state.paired) row = said(escapeText(state.heard ? `Paired. Last heard ${state.heard}.` : 'Paired.')) + press('watch-forget', 'Forget');
-  return `<div class="wisp-service" data-wisp-watch="1"><span class="wisp-service-name">Apple Watch</span>${row}</div>`;
+  const said = wispWatchSaid();
+  const box = state.asking && !state.meeting
+    ? `<input class="wisp-service-key wisp-member" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-wisp-watch-number="1" aria-label="The number on your watch" placeholder="Six digits" value="${wispWatchShown(wispWatch.digits)}">`
+    : '';
+  const presses = state.asking ? press('watch-cancel', 'Cancel') : state.paired && !said.bad ? press('watch-forget', 'Forget') : press('watch-pair', 'Pair a watch');
+  return `<div class="wisp-service" data-wisp-watch="1"><span class="wisp-service-name">Apple Watch</span><span class="wisp-service-said${said.bad ? ' is-bad' : ''}"${said.bad ? ' role="alert"' : ''}>${escapeText(said.words)}</span>${box}${presses}</div>`;
+}
+function wispWatchField() {
+  return wispSheetBody && wispSheetBody.querySelector('[data-wisp-watch-number]');
+}
+
+function focusWispWatch() {
+  const field = wispWatchField();
+  if (!field) return;
+  field.focus();
+  if (field.setSelectionRange) field.setSelectionRange(field.value.length, field.value.length);
 }
 
 window.leafWispWatch = (state) => {
+  const before = wispWatch.state || {};
   wispWatch.state = state || null;
-  wispWatch.at = Date.now();
+  const now = wispWatch.state || {};
+  const back = before.meeting && !now.meeting;
+  if (!now.asking || (back && now.wipe)) wispWatch.digits = '';
   const row = wispSheetBody && wispSheetBody.querySelector('[data-wisp-watch]');
-  if (row) row.outerHTML = wispWatchRowHtml();
-  clearInterval(wispWatch.ticking);
-  wispWatch.ticking = state && state.code ? setInterval(tickWispWatch, 1000) : 0;
+  if (!row) return;
+  const idle = !document.activeElement || document.activeElement === document.body;
+  row.outerHTML = wispWatchRowHtml();
+  if (now.asking && !now.meeting && (wispWatch.wanted || ((back || before.asking) && idle))) focusWispWatch();
+  if (now.asking || now.error) wispWatch.wanted = false;
 };
-function tickWispWatch() {
-  const left = wispSheetBody && wispSheetBody.querySelector('[data-wisp-watch-left]');
-  if (left) left.textContent = wispWatchLeft();
+function askWispWatch(press, number) {
+  if (!newMenuHostAnswers('wispWatch')) return;
+  if (press === 'pair') wispWatch.wanted = true;
+  send(number ? { command: 'wispWatch', press, number } : { command: 'wispWatch', press });
 }
-function askWispWatch(press) {
-  if (newMenuHostAnswers('wispWatch')) send({ command: 'wispWatch', press });
+function sendWispWatchNumber() {
+  if (wispWatch.digits.length === 6) askWispWatch('number', wispWatch.digits);
+}
+
+function onWispWatchTyped(event) {
+  const field = event.target.closest && event.target.closest('[data-wisp-watch-number]');
+  if (!field) return;
+  const typed = String(field.value || '');
+  const digits = typed.replace(/[^0-9]/g, '').slice(0, 6);
+  const fresh = digits !== wispWatch.digits;
+  wispWatch.digits = digits;
+  const shown = wispWatchShown(digits);
+  if (shown !== typed) {
+    const after = typed.slice(0, field.selectionStart ?? typed.length).replace(/[^0-9]/g, '').length;
+    field.value = shown;
+    const at = Math.min(after > 3 ? after + 1 : after, shown.length);
+    if (field.setSelectionRange) field.setSelectionRange(at, at);
+  }
+  if (fresh) sendWispWatchNumber();
 }
 
 const WISP_IMESSAGE_STEPS = [
@@ -51330,6 +51371,7 @@ function askWispKeys() {
 }
 
 window.leafWispKeys = (answer) => {
+  wispKeys.answered = true;
   wispKeys.saving = null;
   wispKeys.stored = (answer && answer.stored) || {};
   wispKeys.invites = (answer && answer.invites) || {};
@@ -51338,7 +51380,11 @@ window.leafWispKeys = (answer) => {
   drawWispServices();
 };
 function drawWispServices() {
-  if (wispSheet && !wispSheet.hidden && wisp.tab === 'connections') drawWispSheet();
+  if (wispSheet && !wispSheet.hidden && wisp.tab === 'connections') {
+    const typing = wispWatchField() && document.activeElement === wispWatchField();
+    drawWispSheet();
+    if (typing) focusWispWatch();
+  }
   if (typeof drawAgentConnections === 'function') drawAgentConnections();
 }
 
@@ -51430,6 +51476,16 @@ function onWispServiceKey(event) {
   if (memberField && event.key === 'Enter') {
     event.preventDefault();
     settleWispMember(memberField);
+    return;
+  }
+  if (event.target.closest && event.target.closest('[data-wisp-watch-number]')) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      sendWispWatchNumber();
+    } else if (event.key === 'Escape') {
+      event.stopPropagation();
+      askWispWatch('cancel');
+    }
     return;
   }
   const field = event.target.closest && event.target.closest('[data-wisp-key]');
@@ -51799,6 +51855,7 @@ if (wispSheet) {
   wispSheetBody.addEventListener('click', onWispPersonPress);
   wispSheetBody.addEventListener('keydown', onWispServiceKey);
   wispSheetBody.addEventListener('input', onWispMemberTyped);
+  wispSheetBody.addEventListener('input', onWispWatchTyped);
   wispSheetBody.addEventListener('change', (event) => {
     const field = event.target.closest && event.target.closest('[data-wisp-member]');
     if (field) settleWispMember(field);

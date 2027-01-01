@@ -258,7 +258,9 @@ Move or close a Home box from the quiet controls on its heading; the small plus 
 - **Whether it listens**: from launch, while it is lit, Slack, Discord and iMessage each write one line to the app's journal. It says the service is listening, or what it lacks, such as nobody named under **Who may talk**. It writes again only when that changes, and a Discord refusal that repeats every minute is written once until it changes or clears.
 - **Apple Watch**: talk to your wisp from your wrist and hear it answer. What you say lands in the wisp's own chat, and each step and answer shows on the watch as it shows here. The watch app is not in the App Store yet.
 
-  Press **Pair a watch** on the **Apple Watch** row of **Connections**. The row shows a code of twelve letters and digits to type on the watch. The code lasts five minutes and pairs one watch. There is nothing else to install on your computer or your phone.
+  Open Leaftext on your watch and it shows six digits. Press **Pair a watch** on the **Apple Watch** row of **Connections** and type them there. Nothing is typed on the watch, and there is nothing else to install on your computer or your phone.
+
+  A number works once. Type a wrong one and the watch shows another. If the watch has gone dark, raise your wrist: the row waits two minutes for it.
 
   Your words travel through a small relay Leaftext runs on Cloudflare. They are locked on the watch and unlocked only on your computer, so the relay cannot read them.
 
@@ -285,7 +287,7 @@ Move or close a Home box from the quiet controls on its heading; the small plus 
 
   Saved as `wisp_people`; codes are never written down
 - Its light is the dot at the sheet's top right and at the end of its row. Unlit on every copy, and while it is unlit your wisp makes no outside call at all; press the dot to turn it on. Saved as `bot_enabled`
-- Its **Connections** tab has a row each for Slack, Discord, your Apple Watch and its character, and on a Mac one for iMessage. **Enter token** on Slack's row, and **Keep** in Discord's **Get token** guide, take a key into the system's credential store — never into `settings.json` — and the row then offers **Forget**.
+- Its **Connections** tab has a row each for Slack, Discord, your Apple Watch and its character, and on a Mac one for iMessage. **Enter token** on Slack's row, and **Keep** in Discord's **Get token** guide, take a key into the system's credential store — never into `settings.json` — and the row then offers **Forget**. While your system is asking you before it hands a kept key over, the rows say they are looking for one.
 
   **Check everything** asks every service at once and writes what each said on its row, giving each ten seconds; while the wisp is unlit it checks nothing
 - **Keep running when you close the window**, the switch under its name, is on by default. Closing the last window hides Leaftext behind its icon in the notification area or menu bar, so your wisp keeps working. Quit on the icon, or the quit key, ends Leaftext. Off, closing the last window quits. Saved as `keep_running`

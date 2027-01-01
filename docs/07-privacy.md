@@ -16,7 +16,7 @@ Your documents stay in their original folders. Leaftext saves settings, recent f
 - **Fonts.** A theme can download fonts from Google Fonts.
 - **Websites.** Opening a web tab contacts that site and the services it uses.
 - **Speech.** [Read aloud](01-features/05-settings.md#read-aloud) uses the system voice you pick. An ElevenLabs voice sends the passage you chose, and only after you press Continue. [AI notes](01-features/10-agents.md#ai-notes-transcription) and voice messages to your wisp send their recording to ElevenLabs.
-- **Messages.** Connect [your wisp](01-features/05-settings.md#your-wisp) to Slack or Discord to exchange messages there. On Mac you can also connect iMessage. A paired Apple Watch reaches your computer through a relay we run on Cloudflare. What you say is locked on the watch and unlocked only on your computer, so we cannot read it, and the relay keeps none of it.
+- **Messages.** Connect [your wisp](01-features/05-settings.md#your-wisp) to Slack or Discord to exchange messages there. On Mac you can also connect iMessage. A paired Apple Watch reaches your computer through a relay we run on Cloudflare. What you say is locked on the watch and unlocked only on your computer, so we cannot read it, and the relay keeps none of it. Pairing tells the relay only the first half of the number you type.
 
 ## Google Drive
 
