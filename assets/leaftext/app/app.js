@@ -19481,7 +19481,7 @@ function applyGraphView() {
 }
 
 function readerViewsStand() {
-  return Boolean(activeDocumentPath() || activeWebTab() || consoleViewsEntry() || savedChatTab());
+  return Boolean(activeDocumentPath() || activeWebTab() || consoleViewsEntry() || savedChatHoldsFront());
 }
 
 function consoleViewsEntry() {
@@ -19504,11 +19504,18 @@ function besideConsoleViewsEntry() {
   const entry = consoleLayers.get(id);
   return entry && consoleAgentIcons[entry.agent] ? entry : null;
 }
+
+function savedChatStarting() {
+  return Boolean(savedChatHandOver) && savedChatShowing();
+}
+function savedChatHoldsFront() {
+  return Boolean(savedChatTab() || (savedChatStarting() && activeConsoleTab(currentState)));
+}
 function consoleViewsKey(entry) {
   const beside = entry ? null : besideConsoleViewsEntry();
   if (beside) return `beside|${chatConsoleId()}|${beside.agent}|${consoleChatLit(beside)}`;
   
-  if (!entry) return savedChatTab() ? 'saved' : chatSavedTab() ? `saved-beside|${chatSavedTab().url}` : '';
+  if (!entry) return savedChatHoldsFront() ? 'saved' : chatSavedTab() ? `saved-beside|${chatSavedTab().url}` : savedChatStarting() ? 'saved-beside|starting' : '';
   return `${consoleFrontId}|${entry.agent}|${consoleChatLit(entry)}`;
 }
 
@@ -19522,13 +19529,13 @@ function renderConsoleViews(entry, saved = false) {
   const besidePage = !shown && !!readerToolbar && !readerToolbar.hidden;
   const beside = besidePage ? besideConsoleViewsEntry() : null;
   
-  const savedBeside = besidePage && !beside && !!chatSavedTab();
+  const savedBeside = besidePage && !beside && (!!chatSavedTab() || savedChatStarting());
   consoleToolbar.hidden = !shown && !beside && !savedBeside;
   consoleToolbar.classList.toggle('is-beside-console', Boolean(beside || savedBeside));
   if (beside) lightConsoleViews(beside);
   if (savedBeside) lightConsoleViews(null);
   
-  savedChatPage?.classList.toggle('has-console-views', saved || savedBeside);
+  savedChatPage?.classList.toggle('has-console-views', saved || savedBeside || (Boolean(entry || beside) && savedChatStarting()));
   
   const holder = entry || beside;
   if (consoleViewsHolder !== holder) {
@@ -19675,7 +19682,7 @@ let heldTrayPress = null;
 
 function renderReaderToolbar(viewsStand) {
   const consoleEntry = viewsStand ? consoleViewsEntry() : null;
-  const savedFront = Boolean(viewsStand && !consoleEntry && savedChatTab());
+  const savedFront = Boolean(viewsStand && !consoleEntry && savedChatHoldsFront());
   
   renderExportPdfAction(viewsStand && !activeWebTab() && !consoleEntry && !savedFront);
   
@@ -56538,6 +56545,7 @@ function savedChatFollowsFront() {
   }
   if (back) keysBackFromSavedChatQuestion();
   keysToLiveBoxAfterStepAside();
+  settleSavedChatEnded();
   
   const lit = shown ? `${savedChat.agent}:${savedChat.conversation}` : '';
   syncConsoleViewsBar();
@@ -56574,6 +56582,49 @@ function savedChatBridging() {
   }
   if (!hand.console || (consoleFrontId !== hand.console && chatConsoleId() !== hand.console) || Date.now() > hand.until) return false;
   return !consoleAgentRows.some((row) => Number(row.id) === hand.console && row.state === 'needs');
+}
+
+
+var savedChatEnded = null;
+
+const SAVED_CHAT_LAST_ROWS = 6;
+
+
+window.leafSavedChatEnded = (id, agent, conversation, name) => {
+  const entry = consoleLayers.get(id);
+  const hand = savedChatHandOver?.console === id ? savedChatHandOver : null;
+  const live = entry?.composer?.field;
+  const at = document.activeElement;
+  const typing = Boolean(hand?.holdingLetters) || Boolean(at && (at === live || (hand && at === savedChat.field) || entry?.host?.contains?.(at)));
+  const words = hand ? [hand.held, savedChat.field?.value || hand.draft, hand.viewed ? live?.value : ''] : [live?.value];
+  const said = [`${name} ended.`];
+  if (hand) {
+    if (entry?.terminal?.buffer?.active.type === 'normal' && consoleModelPrompt(entry, agent).kind === 'unknown') {
+      said.push(...consolePromptRows(entry).filter((row) => row.trim()).slice(-SAVED_CHAT_LAST_ROWS));
+    }
+    releaseSavedChatLetters(hand);
+    savedChatHandOver = null;
+  }
+  savedChatKeysToLive = null;
+  savedChatEnded = { key: `${agent}:${conversation}`, words: words.filter(Boolean).join('\n'), typing, said };
+  
+  savedChat.key = '';
+};
+
+
+function settleSavedChatEnded() {
+  const ended = savedChatEnded;
+  if (!ended || savedChatPage.hidden || savedChat.key !== ended.key || !savedChat.field) return;
+  savedChatEnded = null;
+  savedChat.ended = ended.said;
+  const field = savedChat.field;
+  field.value = ended.words;
+  fitConsoleComposerField(field);
+  if (!ended.typing) return;
+  savedChat.resting = true;
+  field.focus();
+  savedChat.resting = false;
+  field.setSelectionRange?.(field.value.length, field.value.length);
 }
 
 function showSavedChat(tab) {
@@ -56675,7 +56726,7 @@ function savedChatComposer() {
   });
   
   field.addEventListener('focus', () => {
-    if (!dictating) startSavedChat();
+    if (!dictating && !savedChat.resting) startSavedChat();
   });
   field.addEventListener('input', () => {
     fitConsoleComposerField(field);
@@ -56959,6 +57010,7 @@ function drawSavedChat() {
   const nodes = [];
   if (record.earlier) nodes.push(consoleChatOpening(['Earlier turns are in the agent’s own history.']));
   for (const turn of turns) nodes.push(consoleChatTurn(view, turn));
+  if (savedChat.ended) nodes.push(consoleChatOpening(savedChat.ended));
   view.list.replaceChildren(...nodes);
   
   view.nodes = new Map(nodes.map((node, index) => [index, { node }]));

@@ -192,6 +192,7 @@ The settings button beside each row opens that account's own view in the same me
 - Each console keeps its own choice, so a chat that has gone wrong never locks you out of your agent.
 - A console or past chat standing beside a document keeps **Chat** and **Console** in a bar of its own under that column.
 - On a past chat, **Console** starts its agent and opens on the terminal.
+- When a past chat's agent ends, the chat comes back and says the agent ended. Words the agent never received are back in the message box, and typing starts it again.
 
 ### The More menu
 
