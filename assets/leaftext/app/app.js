@@ -45561,26 +45561,6 @@ function holdConsoleMarkers(entry) {
 }
 
 
-function readConsoleScreenOnce(engine, read) {
-  if (!engine || Object.prototype.hasOwnProperty.call(engine, 'getLine')) return read();
-  let screen = null;
-  engine.getLine = function (row) {
-    if (row < 0 || row >= this._rows) return null;
-    if (!screen) {
-      this.update();
-      screen = this.getViewport().map(cell => ({ ...cell }));
-    }
-    const start = row * this._cols;
-    return screen.slice(start, start + this._cols);
-  };
-  try {
-    return read();
-  } finally {
-    delete engine.getLine;
-  }
-}
-
-
 const CONSOLE_AGENT_QUIET_MS = 16;
 
 
@@ -45707,6 +45687,7 @@ function fitConsoleTerminal(id, entry) {
     entry.resizeTimer = 0;
     const settled = entry.fit.proposeDimensions();
     if (settled && (settled.cols !== terminal.cols || settled.rows !== terminal.rows)) resizeConsoleEmpty(id, entry, settled.cols, settled.rows);
+    else sendConsoleSize(id, entry);
   }, CONSOLE_RESIZE_SETTLE_MS);
 }
 
@@ -45745,7 +45726,7 @@ function resizeConsoleEmpty(id, entry, columns, rows) {
     if (columns !== terminal.cols || rows !== terminal.rows) terminal.resize(columns, rows);
     for (const marker of [...entry.markers]) marker.dispose();
     entry.decoder = new TextDecoder();
-    send({ command: 'consoleRefill', id });
+    send({ command: 'consoleRefill', id, columns: terminal.cols, rows: terminal.rows });
     sendConsoleSize(id, entry);
   });
 }
@@ -45765,7 +45746,7 @@ function refreshConsoleGrid(id, entry) {
   const renderer = terminal.renderer;
   if (renderer.measureFont !== measureConsoleFont) {
     fitConsoleTerminal(id, entry);
-    sendConsoleSize(id, entry);
+    sendSettledConsoleSize(id, entry);
     return;
   }
   const scale = window.devicePixelRatio || 1;
@@ -45781,6 +45762,12 @@ function refreshConsoleGrid(id, entry) {
   }
   fitConsoleTerminal(id, entry);
   if (changed && !entry.layer.hidden) renderer.render(terminal.wasmTerm, true, terminal.viewportY, terminal);
+  sendSettledConsoleSize(id, entry);
+}
+
+
+function sendSettledConsoleSize(id, entry) {
+  if (entry.resizeTimer || (entry.replayAwaited && entry.engineHolds)) return;
   sendConsoleSize(id, entry);
 }
 
@@ -45995,8 +45982,9 @@ function makeConsoleLayer(id) {
       if (layer.hidden) { entry.drawOwed = true; return; }
       
       try {
-        readConsoleScreenOnce(args[0], () => render(...args));
+        if (consoleDrawDue(entry, terminal.renderer, args)) readConsoleScreenOnce(args[0], () => render(...args));
       } catch (error) {
+        entry.shown = null;
         const tab = (currentState.tabs || []).find(tab => tab.kind === 'console' && tab.webId === id);
         journalReport(`Console draw failed in ${tab?.title || 'console ' + id}: ${journalDescribe(error)}`);
         
@@ -46559,7 +46547,10 @@ window.leafConsoleOutput = (id, encoded) => {
   if (!entry.terminal) {
     entry.pending.push(bytes);
     entry.pendingBytes += bytes.length;
-    while (entry.pendingBytes > 1_048_576 && entry.pending.length > 1) entry.pendingBytes -= entry.pending.shift().length;
+    
+    const replayed = entry.pendingReplay || 0;
+    const oldest = replayed ? 1 : 0;
+    while (entry.pendingBytes - replayed > 1_048_576 && entry.pending.length > oldest + 1) entry.pendingBytes -= entry.pending.splice(oldest, 1)[0].length;
     return;
   }
   
@@ -46598,7 +46589,7 @@ function writeConsoleOutput(id, entry, text) {
     entry.terminal.write(text, () => {
       entry.mapOutputPending = true;
       consoleWritten(id, entry);
-      if (consoleFrontId === id) scheduleMinimapPreviewUpdate();
+      scheduleConsoleRail(id, entry);
       scheduleChatRail(id);
       holdConsoleEngineMemory(id, entry);
     });
@@ -46628,6 +46619,7 @@ window.leafConsoleReplay = (id, encoded, columns, rows) => {
   entry.oscOpen = false;
   entry.pending = [bytes];
   entry.pendingBytes = bytes.length;
+  entry.pendingReplay = bytes.length;
   entry.replaySize = Number.isInteger(columns) && columns > 0 && columns <= 65535 && Number.isInteger(rows) && rows > 0 && rows <= 65535 ? [columns, rows] : null;
   if (!entry.terminal) return;
   entry.pending = [];
@@ -46812,25 +46804,6 @@ window.leafConsoleLines = (id, count) => {
   });
 };
 
-window.leafConsolePrune = tabs => {
-  for (const [id, entry] of consoleLayers) {
-    if (tabs.some(tab => tab.kind === 'console' && tab.webId === id)) continue;
-    closeConsoleModel(entry);
-    if (entry.frame) cancelAnimationFrame(entry.frame);
-    if (entry.scrollFrame) cancelAnimationFrame(entry.scrollFrame);
-    if (entry.quietTimer) clearTimeout(entry.quietTimer);
-    if (entry.agentTimer) clearTimeout(entry.agentTimer);
-    if (entry.statusTimer) clearTimeout(entry.statusTimer);
-    if (entry.observer) entry.observer.disconnect();
-    if (entry.scaleChange) window.removeEventListener('resize', entry.scaleChange);
-    teardownConsolePin(entry);
-    if (entry.mouseRelease) document.removeEventListener('mouseup', entry.mouseRelease);
-    if (entry.terminal) entry.terminal.dispose();
-    entry.layer.remove();
-    consoleLayers.delete(id);
-  }
-};
-
 function consoleEngineError(error) {
   return error?.name === 'RuntimeError' || (error?.name === 'RangeError' && /Invalid code point/.test(String(error.message)));
 }
@@ -46878,6 +46851,97 @@ window.leafConsoleEngineFailure = error => {
     });
   }
 };
+
+
+const CONSOLE_CALLS = new Set(['leafConsoleOutput', 'leafConsoleReplay', 'leafConsoleRefill', 'leafConsoleProgramEnded', 'leafConsoleStatus', 'leafConsoleLaunched']);
+
+const consolesTakenAway = new Set();
+let consolesNamed = new Set();
+
+
+function hearConsoleMessage(event) {
+  let call;
+  try { call = JSON.parse(event.data); } catch (_) { return; }
+  if (!Array.isArray(call)) return;
+  const [name, id, ...values] = call;
+  if (!CONSOLE_CALLS.has(name) || !Number.isInteger(id)) return;
+  if (consolesTakenAway.has(id)) {
+    
+    if (name !== 'leafConsoleReplay') return;
+    consolesTakenAway.delete(id);
+  }
+  const stood = consoleLayers.has(id);
+  window[name]?.(id, ...values);
+  const entry = consoleLayers.get(id);
+  if (entry && !stood) entry.unnamed = !consolesNamed.has(id);
+}
+
+window.leafConsolePrune = tabs => {
+  const named = new Set(tabs.filter(tab => tab.kind === 'console').map(tab => tab.webId));
+  consolesNamed = named;
+  for (const id of named) consolesTakenAway.delete(id);
+  for (const [id, entry] of consoleLayers) {
+    if (named.has(id)) {
+      entry.unnamed = false;
+      continue;
+    }
+    
+    if (entry.unnamed) continue;
+    consolesTakenAway.add(id);
+    closeConsoleModel(entry);
+    if (entry.frame) cancelAnimationFrame(entry.frame);
+    if (entry.scrollFrame) cancelAnimationFrame(entry.scrollFrame);
+    if (entry.quietTimer) clearTimeout(entry.quietTimer);
+    if (entry.agentTimer) clearTimeout(entry.agentTimer);
+    if (entry.statusTimer) clearTimeout(entry.statusTimer);
+    if (entry.railTimer) clearTimeout(entry.railTimer);
+    if (entry.observer) entry.observer.disconnect();
+    if (entry.scaleChange) window.removeEventListener('resize', entry.scaleChange);
+    teardownConsolePin(entry);
+    if (entry.mouseRelease) document.removeEventListener('mouseup', entry.mouseRelease);
+    const screens = [...entry.layer.querySelectorAll('canvas')];
+    if (entry.terminal) entry.terminal.dispose();
+    
+    for (const screen of screens) screen.width = screen.height = 0;
+    entry.layer.remove();
+    consoleLayers.delete(id);
+  }
+};
+
+window.chrome?.webview?.addEventListener?.('message', hearConsoleMessage);
+
+function consoleDrawDue(entry, renderer, [engine, whole, place, , bar]) {
+  if (!engine?.isRowDirty) return true;
+  const cursor = engine.getCursor();
+  const selection = renderer.selectionManager;
+  const shown = JSON.stringify([place, bar, cursor.x, cursor.y, cursor.visible, renderer.cursorVisible, renderer.cursorStyle, renderer.hoveredHyperlinkId, renderer.hoveredLinkRange, selection?.hasSelection() ? selection.getSelectionCoords() : null, renderer.canvas?.width, renderer.canvas?.height, renderer.devicePixelRatio]);
+  const same = shown === entry.shown;
+  entry.shown = shown;
+  if (!same || whole || engine.needsFullRedraw?.() || selection?.getDirtySelectionRows().size) return true;
+  const { rows } = engine.getDimensions();
+  for (let row = 0; row < rows; row += 1) if (engine.isRowDirty(row)) return true;
+  return false;
+}
+
+
+function readConsoleScreenOnce(engine, read) {
+  if (!engine || Object.prototype.hasOwnProperty.call(engine, 'getLine')) return read();
+  let screen = null;
+  engine.getLine = function (row) {
+    if (row < 0 || row >= this._rows) return null;
+    if (!screen) {
+      this.update();
+      screen = this.getViewport().map(cell => ({ ...cell }));
+    }
+    const start = row * this._cols;
+    return screen.slice(start, start + this._cols);
+  };
+  try {
+    return read();
+  } finally {
+    delete engine.getLine;
+  }
+}
 
 const CONSOLE_BOX_ARMS = ('0101 0202 1010 2020 0101:3 0202:3 1010:3 2020:3 0101:4 0202:4 1010:4 2020:4 0110 0210 0120 0220 0011 0012 0021 0022 1100 1200 2100 2200 1001 1002 2001 2002 '
   + '1110 1210 2110 1120 2120 2210 1220 2220 1011 1012 2011 1021 2021 2012 1022 2022 0111 0112 0211 0212 0121 0122 0221 0222 1101 1102 1201 1202 2101 2102 2201 2202 '
@@ -65994,6 +66058,32 @@ function minimapClaimedWrapper(wrappers, toFoot) {
   while (at > 0 && !(toFoot ? wrappers[at].nextElementSibling : wrappers[at].previousElementSibling)) at -= 1;
   return wrappers[at];
 }
+
+const CONSOLE_RAIL_HOLD_MS = 250;
+
+const CONSOLE_RAIL_STEADY_HOLD_MS = 1000;
+const CONSOLE_RAIL_STEADY_DRAWS = 8;
+
+function scheduleConsoleRail(id, entry) {
+  if (consoleFrontId !== id || entry.railTimer) return;
+  const draw = () => {
+    entry.railDrawnAt = performance.now();
+    scheduleMinimapPreviewUpdate();
+  };
+  const hold = (entry.railHeld || 0) < CONSOLE_RAIL_STEADY_DRAWS ? CONSOLE_RAIL_HOLD_MS : CONSOLE_RAIL_STEADY_HOLD_MS;
+  const wait = hold - (performance.now() - (entry.railDrawnAt ?? -Infinity));
+  if (wait <= 0) {
+    entry.railHeld = 0;
+    draw();
+    return;
+  }
+  entry.railTimer = setTimeout(() => {
+    entry.railTimer = 0;
+    entry.railHeld = (entry.railHeld || 0) + 1;
+    if (consoleFrontId === id && consoleLayers.get(id) === entry) draw();
+  }, wait);
+}
+
 function updateConsoleMinimapPreview(track, content, minimap) {
   const entry = frontConsoleEntry();
   if (!entry?.terminal) return;
@@ -66046,11 +66136,13 @@ function drawConsoleMinimapPreview(entry, track, content, minimap) {
   const lineText = index => buffer.getLine(index)?.translateToString(true) || '';
   const type = entry.terminal.buffer.active.type;
   const cols = entry.terminal.cols;
-  const lineNode = index => {
-    const line = document.createElement('div');
-    line.className = 'console-minimap-line';
+  
+  const lineNode = (index, used) => {
+    const line = used || document.createElement('div');
+    if (!used) line.className = 'console-minimap-line';
     line.style.height = `${lineHeight}px`;
-    line.textContent = lineText(index);
+    const text = lineText(index);
+    if (!used || line.textContent !== text) line.textContent = text;
     return line;
   };
   
@@ -66074,7 +66166,11 @@ function drawConsoleMinimapPreview(entry, track, content, minimap) {
   if (canKeep) {
     held.frame.style.height = `${metrics.scrollHeight}px`;
     if (grows) {
-      for (let index = held.last; index < length; index++) held.lines.appendChild(lineNode(index));
+      for (let index = held.last; index < length; index++) {
+        const full = index - held.first >= heldSpan;
+        held.lines.appendChild(lineNode(index, full ? held.lines.firstElementChild : null));
+        if (full) held.first++;
+      }
       held.last = length;
       while (held.last - held.first > heldSpan) {
         held.lines.firstElementChild?.remove();
@@ -66109,7 +66205,8 @@ function drawConsoleMinimapPreview(entry, track, content, minimap) {
   const lines = document.createElement('div');
   lines.className = 'console-minimap-lines';
   lines.style.top = `${first * lineHeight}px`;
-  for (let index = first; index < last; index++) lines.appendChild(lineNode(index));
+  const used = held?.lines ? [...held.lines.children] : [];
+  for (let index = first; index < last; index++) lines.appendChild(lineNode(index, used[index - first]));
   preview.appendChild(lines);
   frame.appendChild(preview);
   content.replaceChildren(frame);

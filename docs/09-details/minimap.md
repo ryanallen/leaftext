@@ -18,6 +18,8 @@ At a window width of 720 pixels or less, or with the rail [dragged shut](#always
 
 A [console tab](../01-features/03-library.md#console) keeps the rail beside its output. The rail shows lines from the console's scrollback, including lines above the visible screen; its position box follows the terminal viewport, and dragging it scrolls through that output. At a window width of 720 pixels or less, or with the rail [dragged shut](#always-there), the console uses its own scrollbar.
 
+While a program prints, the rail is redrawn up to four times a second. When the printing keeps going, that drops to about once a second. The rail always ends on the last line printed.
+
 ![The minimap rail down the right edge of the window, showing a scaled clone of the document with recognizable headings and dense paragraphs, and the viewport indicator box marking the part currently on screen](../../imgs/minimap-v3.png)
 
 ## Summary
