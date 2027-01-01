@@ -258,14 +258,20 @@ Move or close a Home box from the quiet controls on its heading; the small plus 
 - **Whether it listens**: from launch, while it is lit, Slack, Discord and iMessage each write one line to the app's journal. It says the service is listening, or what it lacks, such as nobody named under **Who may talk**. It writes again only when that changes, and a Discord refusal that repeats every minute is written once until it changes or clears.
 - **Apple Watch**: talk to your wisp from your wrist and hear it answer. What you say lands in the wisp's own chat, and each step and answer shows on the watch as it shows here. The watch app is not in the App Store yet.
 
-  The watch reaches this computer through [Tailscale Funnel](https://tailscale.com/kb/1223/funnel), which you turn on yourself. **Give it an address** on the **Apple Watch** row of **Connections** shows the steps. It lets anybody on the internet reach that one address, and only your paired watch is answered.
+  Press **Pair a watch** on the **Apple Watch** row of **Connections**. The row shows a code of twelve letters and digits to type on the watch. The code lasts five minutes and pairs one watch. There is nothing else to install on your computer or your phone.
 
-  Then press **Pair a watch**. The row shows an address and an eight-character code to type on the watch. The code lasts five minutes, and five wrong tries end it. One watch is paired at a time, and **Forget** ends it at once. The watch is heard only while the wisp is lit.
+  Your words travel through a small relay Leaftext runs on Cloudflare. They are locked on the watch and unlocked only on your computer, so the relay cannot read them.
+
+  This computer is paired with one watch at a time, and **Forget** ends that at once. The watch is heard only while the wisp is lit.
+
+  A watch can be paired with several computers. Touch and hold your wisp on the watch, then tap **Pair another computer**. The watch talks to the first one where Leaftext is open, Windows before Mac, and shows its name under the wisp. When that one goes off it moves to the next.
 
   An answer to words said on the watch is spoken aloud there. If the wisp is stopped on a question at the computer, the watch says so. Give the wisp another agent or folder while a message is still waiting, and the watch asks you to send it again.
 
-  Saved as `wisp_watch`, a fingerprint of the watch's key that cannot be turned back into the key
+  Saved as `wisp_watch`, a fingerprint of the watch's key that cannot be turned back into the key. The key itself is in `wisp-watch.json` in Leaftext's data folder
 - **A character**: a folder of short clips your wisp acts with, standing over its message box and on the watch. Press **Choose a folder** on the **Character** row. It rests, listens, thinks and speaks as the wisp does, and wears the feeling an answer ends on. **Remove** brings the star back, and the folder is never changed.
+
+  Leaftext remembers the last twelve folders you gave it. On a paired watch, touch and hold your wisp to see them and tap the one to wear. The chat on your computer changes with it. Saved as `wisp_characters`.
 
   The folder needs `idle.mp4`. Every other clip is optional and named after what it acts out: `sleep`, `listening`, `thinking`, `speaking`, `happy`, `laughing`, `love`, `sad`, `angry`, `surprised`, `celebrating`, `tapped` and `error`. A mood may have a way in and a way out, such as `thinking-in.mp4` and `thinking-out.mp4`. `still.png` is shown instead when your computer asks for less motion. Saved as `wisp_character`
 - **Voice notes**: a voice note you send your wisp in Slack or Discord is turned into words by ElevenLabs' speech-to-text, using the key you gave **Read aloud**. The wisp answers *Heard:* and the words, then answers them. With no key kept it says so and runs nothing.

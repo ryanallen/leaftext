@@ -51173,12 +51173,10 @@ function wispWatchRowHtml() {
   const press = (how, words) => `<button type="button" class="theme-mode-btn" data-wisp-service-press="${how}" data-wisp-service="watch">${words}</button>`;
   const said = (html, tone = '') => `<span class="wisp-service-said${tone}"${tone ? ' role="alert"' : ''}>${html}</span>`;
   const mono = (words) => `<span class="wisp-person-code">${escapeText(words)}</span>`;
-  const address = press('guide', 'Give it an address');
   const pair = press('watch-pair', 'Pair a watch');
-  let row = said(escapeText(state.ended || 'No watch yet.')) + address + pair;
-  if (state.error || state.trouble) row = said(escapeText(state.error || state.trouble), ' is-bad') + address + pair;
-  else if (state.code && !state.address) row = said('This computer has no address your watch can reach yet.') + address + press('watch-cancel', 'Cancel');
-  else if (state.code) row = said(`On your watch, type ${mono(state.address)} and ${mono(state.code)} <span data-wisp-watch-left="1">${wispWatchLeft()}</span>`) + press('watch-cancel', 'Cancel');
+  let row = said(escapeText(state.ended || 'No watch yet.')) + pair;
+  if (state.error || state.trouble) row = said(escapeText(state.error || state.trouble), ' is-bad') + pair;
+  else if (state.code) row = said(`On your watch, type ${mono(state.code)} <span data-wisp-watch-left="1">${wispWatchLeft()}</span>`) + press('watch-cancel', 'Cancel');
   else if (state.paired) row = said(escapeText(state.heard ? `Paired. Last heard ${state.heard}.` : 'Paired.')) + press('watch-forget', 'Forget');
   return `<div class="wisp-service" data-wisp-watch="1"><span class="wisp-service-name">Apple Watch</span>${row}</div>`;
 }
@@ -51198,13 +51196,6 @@ function tickWispWatch() {
 function askWispWatch(press) {
   if (newMenuHostAnswers('wispWatch')) send({ command: 'wispWatch', press });
 }
-
-const WISP_WATCH_STEPS = [
-  { title: 'Install Tailscale', words: 'Install Tailscale on this computer and sign in.', presses: [{ words: 'Open Tailscale', url: 'https://tailscale.com/download' }] },
-  { title: 'Allow Funnel', words: 'In Tailscale’s admin page, allow Funnel for this computer.', presses: [{ words: 'Open the admin page', url: 'https://login.tailscale.com/admin/acls' }] },
-  { title: 'Turn it on', words: 'In a terminal, run this:', code: 'tailscale funnel --bg --https=10000 47318' },
-  { title: 'Pair', words: 'Press Pair a watch. The address shows beside the code.' },
-];
 
 const WISP_IMESSAGE_STEPS = [
   { title: 'Why your wisp needs its own Apple ID', words: 'If you text the same Apple ID your Mac’s Messages uses, the wisp’s answers come back to it as your messages and it answers itself. Give it an account of its own, and text that account from your phone.' },
@@ -51226,7 +51217,6 @@ const WISP_DISCORD_STEPS = [
 const WISP_GUIDES = {
   imessage: { title: 'How to set up iMessage', steps: WISP_IMESSAGE_STEPS, mac: true },
   discord: { title: 'Get your Discord bot token', steps: WISP_DISCORD_STEPS, key: 'discord', field: 'Paste the bot token', empty: 'Paste the bot token first.' },
-  watch: { title: 'Give your computer an address your watch can reach', steps: WISP_WATCH_STEPS, note: 'This lets anybody on the internet reach the address. Only your paired watch is answered.' },
 };
 function wispGuideHtml(guide) {
   const press = (one) => one.privacy
