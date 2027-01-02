@@ -21933,7 +21933,21 @@ function isNewerVersion(candidate, current) {
   return false;
 }
 const UPDATE_ASSET_SUFFIX = typeof window.__leafUpdateAsset === 'string' ? window.__leafUpdateAsset : '';
-const UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
+const UPDATE_CHECK_INTERVAL_MS = 15 * 60 * 1000;
+
+const UPDATE_CHECKED_KEY = 'leaftext.updateCheckedAt';
+function updateCheckedAt() {
+  let shared = 0;
+  try {
+    shared = Number(window.localStorage?.getItem(UPDATE_CHECKED_KEY)) || 0;
+  } catch {}
+  return Math.max(updateState.checkedAt || 0, shared > Date.now() ? 0 : shared);
+}
+function noteUpdateChecked() {
+  try {
+    window.localStorage?.setItem(UPDATE_CHECKED_KEY, String(Date.now()));
+  } catch {}
+}
 
 const UPDATE_RELEASES_API = LEAF_REPOSITORY && `https://api.github.com/repos/${LEAF_REPOSITORY.owner}/${LEAF_REPOSITORY.name}/releases/latest`;
 
@@ -22044,7 +22058,7 @@ async function checkForUpdate(force) {
   }
 
   
-  if (!force && updateState.checkedAt && Date.now() - updateState.checkedAt < UPDATE_CHECK_INTERVAL_MS) {
+  if (!force && Date.now() - updateCheckedAt() < UPDATE_CHECK_INTERVAL_MS) {
     return;
   }
 
@@ -22058,6 +22072,7 @@ async function checkForUpdate(force) {
     });
     if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
     const data = await res.json();
+    noteUpdateChecked();
     const tag = data && data.tag_name;
     const newer = Boolean(tag) && isNewerVersion(tag, LEAF_VERSION);
     send({ command: 'updateChecked', version: newer ? String(tag) : '' });
@@ -22101,7 +22116,7 @@ function updaterWindowActivityChanged(active) {
 }
 everyWhileShown(() => {
   if (!document.body.classList.contains('is-window-inactive')) checkForUpdate();
-}, 30 * 60 * 1000);
+}, 5 * 60 * 1000);
 initializeMinimapState();
 const READER_SCROLL_SETTLE_MS = 120;
 
@@ -51090,7 +51105,13 @@ const WISP_SERVICES = [
   ['discord', 'Discord'],
 ];
 
-const wispKeys = { stored: {}, invites: {}, asked: false, answered: false, open: null, error: '', checks: {}, checking: false };
+const wispKeys = { stored: {}, invites: {}, asked: false, answered: false, open: null, error: '', checks: {}, checking: 0 };
+
+const WISP_CHECK_LIMIT_MS = 15000;
+function endWispCheck() {
+  clearTimeout(wispKeys.checking);
+  wispKeys.checking = 0;
+}
 
 const WISP_SLACK_SCOPES = ['channels:history', 'groups:history', 'im:history', 'mpim:history', 'channels:read', 'groups:read', 'im:read', 'mpim:read', 'im:write', 'chat:write', 'files:read', 'files:write'];
 
@@ -51113,9 +51134,12 @@ function wispSetup(id) {
   if (id === 'discord' && wispKeys.invites.discord) return { words: 'Add it to your server', address: wispKeys.invites.discord };
   return null;
 }
+const wispCheckingSaid = () => ({ words: 'Checking…', tone: '', busy: true });
+const wispSaidHtml = (said) => `<span class="wisp-service-said ${said.tone}">${said.busy ? '<span class="lt-spinner wisp-service-spinner" aria-hidden="true"></span>' : ''}${escapeText(said.words)}</span>`;
 function wispServiceSaid(id) {
   
   if (wispKeys.saving === id) return { words: 'Keeping the key… your system may ask you first.', tone: '' };
+  if (wispKeys.checking && wispKeys.stored[id]) return wispCheckingSaid();
   const check = wispKeys.checks[id];
   if (check) return { words: check.words, tone: check.good ? 'is-good' : check.good === false ? 'is-bad' : '' };
   if (wispKeys.stored[id]) return { words: 'Key kept. Not checked yet.', tone: '' };
@@ -51140,7 +51164,7 @@ function wispServicesHtml(own = false) {
     const member = asks && wispKeys.stored[id] ? `<input class="wisp-service-key wisp-member" type="text" autocomplete="off" spellcheck="false" data-wisp-member="${id}" aria-label="${escapeAttr(asks.label)}" placeholder="${escapeAttr(asks.placeholder)}" value="${escapeAttr(wisp.members[id])}">` : '';
     const setup = wispSetup(id);
     const made = setup && hostAnswers('openExternal') ? `<button type="button" class="theme-mode-btn" data-wisp-service-press="setup" data-wisp-setup="${id}">${escapeText(setup.words)}</button>` : '';
-    return `<div class="wisp-service"><span class="wisp-service-name">${escapeText(name)}</span><span class="wisp-service-said ${said.tone}">${escapeText(said.words)}</span>${field}${member}${made}${press}</div>`;
+    return `<div class="wisp-service"><span class="wisp-service-name">${escapeText(name)}</span>${wispSaidHtml(said)}${field}${member}${made}${press}</div>`;
   }).join('');
   const error = wispKeys.error ? `<p class="wisp-empty wisp-service-said is-bad" role="alert">${escapeText(wispKeys.error)}</p>` : '';
   const checking = wispKeys.checking ? ' disabled' : '';
@@ -51156,12 +51180,12 @@ function memberFieldHtml(id) {
 function wispImessageRowHtml() {
   if (!isMacPlatform) return '';
   const check = wispKeys.checks.imessage;
-  const said = check ? { words: check.words, tone: check.good ? 'is-good' : check.good === false ? 'is-bad' : '' } : { words: wisp.members.imessage ? 'Press Check everything to see whether Leaftext may read Messages.' : 'Name who may talk: your phone number or Apple ID.', tone: '' };
+  const said = wispKeys.checking && wisp.members.imessage ? wispCheckingSaid() : check ? { words: check.words, tone: check.good ? 'is-good' : check.good === false ? 'is-bad' : '' } : { words: wisp.members.imessage ? 'Press Check everything to see whether Leaftext may read Messages.' : 'Name who may talk: your phone number or Apple ID.', tone: '' };
   const member = memberFieldHtml('imessage');
   const privacy = '<button type="button" class="theme-mode-btn" data-wisp-service-press="privacy" data-wisp-service="imessage">Let Leaftext read Messages</button>';
   const forget = wisp.members.imessage ? '<button type="button" class="theme-mode-btn" data-wisp-service-press="forget-member" data-wisp-service="imessage">Forget</button>' : '';
   const guide = '<button type="button" class="theme-mode-btn" data-wisp-service-press="guide" data-wisp-service="imessage">How to set up iMessage</button>';
-  return `<div class="wisp-service"><span class="wisp-service-name">iMessage</span><span class="wisp-service-said ${said.tone}">${escapeText(said.words)}</span>${member}${guide}${privacy}${forget}</div>`;
+  return `<div class="wisp-service"><span class="wisp-service-name">iMessage</span>${wispSaidHtml(said)}${member}${guide}${privacy}${forget}</div>`;
 }
 
 const wispWatch = { state: null, digits: '', wanted: false };
@@ -51345,7 +51369,7 @@ function onWispGuideKey(event) {
 }
 
 window.leafWispChecked = (answer) => {
-  wispKeys.checking = false;
+  endWispCheck();
   wispKeys.error = (answer && answer.error) || '';
   if (answer && answer.checks) wispKeys.checks = answer.checks;
   drawWispServices();
@@ -51418,7 +51442,9 @@ function onWispServicePress(event) {
     const setup = wispSetup(press.dataset.wispSetup);
     if (setup) send({ command: 'openExternal', url: setup.address });
   } else if (how === 'check') {
-    wispKeys.checking = true;
+    endWispCheck();
+    wispKeys.error = '';
+    wispKeys.checking = setTimeout(() => window.leafWispChecked({ error: 'No answer came. Press it again.' }), WISP_CHECK_LIMIT_MS);
     drawWispServices();
     send({ command: 'wispCheckAll' });
   } else if (how === 'privacy') {

@@ -289,7 +289,9 @@ Move or close a Home box from the quiet controls on its heading; the small plus 
 - Its light is the dot at the sheet's top right and at the end of its row. Unlit on every copy, and while it is unlit your wisp makes no outside call at all; press the dot to turn it on. Saved as `bot_enabled`
 - Its **Connections** tab has a row each for Slack, Discord, your Apple Watch and its character, and on a Mac one for iMessage. **Enter token** on Slack's row, and **Keep** in Discord's **Get token** guide, take a key into the system's credential store — never into `settings.json` — and the row then offers **Forget**. While your system is asking you before it hands a kept key over, the rows say they are looking for one.
 
-  **Check everything** asks every service at once and writes what each said on its row, giving each ten seconds; while the wisp is unlit it checks nothing
+  **Check everything** asks every service at once and writes what each said on its row, giving each ten seconds. While the wisp is unlit it checks nothing.
+
+  A row being checked shows a small spinner. With no answer in fifteen seconds, it stops and says to press it again
 - **Keep running when you close the window**, the switch under its name, is on by default. Closing the last window hides Leaftext behind its icon in the notification area or menu bar, so your wisp keeps working. Quit on the icon, or the quit key, ends Leaftext. Off, closing the last window quits. Saved as `keep_running`
 
 ### Pager
@@ -301,7 +303,7 @@ Move or close a Home box from the quiet controls on its heading; the small plus 
 ### Updates
 
 - **Updating is not a setting.** It always happens, and it means what it says: **quit and reopen, and the app you get is the new one.** There is nothing to click and nothing to switch off
-- **Every launch asks GitHub for the latest release**, unthrottled — opening the app is when you expect it to know whether it is current. A window left open re-checks at most every six hours while active; returning from another app checks if that time has passed.
+- **Every launch asks GitHub for the latest release**, unthrottled — opening the app is when you expect it to know whether it is current. A window left open re-checks every fifteen minutes while active, and every open window shares that one check; returning from another app checks if that time has passed.
 
   `update_last_checked` records when it last did, so a long session does not spend requests against the rate limit
 - When a newer release exists, its installer downloads in the background — the same `.dmg` or `.exe` published for hand-installing, since a release carries nothing else. A download that arrives short or oversized is deleted rather than kept, and the digest of what did land is recorded so the installer can be re-checked before it runs

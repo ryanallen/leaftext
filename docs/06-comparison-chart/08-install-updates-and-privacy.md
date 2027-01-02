@@ -99,7 +99,7 @@ Check the operating system, offline features and update options before installin
 | Silent with nothing new | [✅][l-updates] | [✅][o-seen] | [✅][t-seen] | [❌][c-seen] |
 | Never blocks startup | [✅][l-updates] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Always updates | [✅][l-settings-updates] | [❌][o-updates] | [❌][t-seen] | [❌][c-faq] |
-| Rechecks every six hours | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
+| Rechecks every fifteen minutes | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Bad downloads deleted | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Digest checked | [✅][l-settings-updates] | [✅][o-seen] | [❌][t-seen] | [❌][c-seen] |
 | Spinning bell, filling button | [✅][l-settings-updates] | [❌][o-seen] | [❌][t-seen] | [❌][c-seen] |

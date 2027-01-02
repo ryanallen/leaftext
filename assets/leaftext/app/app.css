@@ -20940,6 +20940,17 @@ p.shelf-foot {
 .wisp-service { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lt-space-8) var(--lt-space-12); padding: var(--lt-space-10) 0; border-bottom: var(--lt-stroke-1) solid var(--lt-border); }
 .wisp-service-name { flex: 0 0 12ch; color: var(--lt-foreground); font-size: var(--lt-text-13); font-weight: var(--lt-weight-400); }
 .wisp-service-said { flex: 1 1 16ch; min-width: 0; color: var(--lt-muted-foreground); font-size: var(--lt-text-12); }
+
+.wisp-service-spinner {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: var(--lt-space-6);
+  border-width: var(--lt-stroke-1);
+  border-color: color-mix(in srgb, var(--lt-muted-foreground) 30%, transparent);
+  border-top-color: var(--lt-muted-foreground);
+  vertical-align: -1px;
+}
 .wisp-service-said.is-good { color: var(--lt-foreground); }
 .wisp-service-said.is-bad { color: var(--lt-danger); }
 .wisp-service-key { flex: 1 1 20ch; min-width: 0; padding: var(--lt-space-4) var(--lt-space-8); border: var(--lt-stroke-1) solid var(--lt-border); border-radius: var(--lt-radius-sm); background: var(--lt-surface-elevated); color: var(--lt-foreground); font-family: var(--app-font); font-size: var(--lt-text-12); }
