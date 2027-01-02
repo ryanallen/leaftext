@@ -51188,18 +51188,22 @@ function wispImessageRowHtml() {
   return `<div class="wisp-service"><span class="wisp-service-name">iMessage</span>${wispSaidHtml(said)}${member}${guide}${privacy}${forget}</div>`;
 }
 
-const wispWatch = { state: null, digits: '', wanted: false };
+const wispWatch = { state: null, code: '', wanted: false };
+
+function wispWatchCode(typed) {
+  return typed.toUpperCase().replace(/[^0-9QWERTASDFGZXCVB]/g, '');
+}
 function wispWatchSaid() {
   const state = wispWatch.state || {};
   const bad = state.error || state.said || (state.asking ? '' : state.trouble);
   if (bad && !state.meeting) return { words: bad, bad: true };
   if (state.meeting) return { words: 'Pairing. If your watch has gone dark, raise your wrist.' };
-  if (state.asking) return { words: 'Type the number on your watch.' };
+  if (state.asking) return { words: 'Type the code on your watch.' };
   if (!state.paired) return { words: 'No watch yet.' };
   return { words: state.heard ? `Paired. Last heard ${state.heard}.` : 'Paired.' };
 }
-function wispWatchShown(digits) {
-  return digits.length > 3 ? `${digits.slice(0, 3)} ${digits.slice(3)}` : digits;
+function wispWatchShown(code) {
+  return code.length > 3 ? `${code.slice(0, 3)} ${code.slice(3)}` : code;
 }
 function wispWatchRowHtml() {
   if (!newMenuHostAnswers('wispWatch')) return '';
@@ -51207,7 +51211,7 @@ function wispWatchRowHtml() {
   const press = (how, words) => `<button type="button" class="theme-mode-btn" data-wisp-service-press="${how}" data-wisp-service="watch">${words}</button>`;
   const said = wispWatchSaid();
   const box = state.asking && !state.meeting
-    ? `<input class="wisp-service-key wisp-member" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-wisp-watch-number="1" aria-label="The number on your watch" placeholder="Six digits" value="${wispWatchShown(wispWatch.digits)}">`
+    ? `<input class="wisp-service-key wisp-member" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" data-wisp-watch-number="1" aria-label="The code on your watch" placeholder="Six letters and numbers" value="${wispWatchShown(wispWatch.code)}">`
     : '';
   const presses = state.asking ? press('watch-cancel', 'Cancel') : state.paired && !said.bad ? press('watch-forget', 'Forget') : press('watch-pair', 'Pair a watch');
   return `<div class="wisp-service" data-wisp-watch="1"><span class="wisp-service-name">Apple Watch</span><span class="wisp-service-said${said.bad ? ' is-bad' : ''}"${said.bad ? ' role="alert"' : ''}>${escapeText(said.words)}</span>${box}${presses}</div>`;
@@ -51228,7 +51232,7 @@ window.leafWispWatch = (state) => {
   wispWatch.state = state || null;
   const now = wispWatch.state || {};
   const back = before.meeting && !now.meeting;
-  if (!now.asking || (back && now.wipe)) wispWatch.digits = '';
+  if (!now.asking || (back && now.wipe)) wispWatch.code = '';
   const row = wispSheetBody && wispSheetBody.querySelector('[data-wisp-watch]');
   if (!row) return;
   const idle = !document.activeElement || document.activeElement === document.body;
@@ -51242,19 +51246,19 @@ function askWispWatch(press, number) {
   send(number ? { command: 'wispWatch', press, number } : { command: 'wispWatch', press });
 }
 function sendWispWatchNumber() {
-  if (wispWatch.digits.length === 6) askWispWatch('number', wispWatch.digits);
+  if (wispWatch.code.length === 6) askWispWatch('number', wispWatch.code);
 }
 
 function onWispWatchTyped(event) {
   const field = event.target.closest && event.target.closest('[data-wisp-watch-number]');
   if (!field) return;
   const typed = String(field.value || '');
-  const digits = typed.replace(/[^0-9]/g, '').slice(0, 6);
-  const fresh = digits !== wispWatch.digits;
-  wispWatch.digits = digits;
-  const shown = wispWatchShown(digits);
+  const code = wispWatchCode(typed).slice(0, 6);
+  const fresh = code !== wispWatch.code;
+  wispWatch.code = code;
+  const shown = wispWatchShown(code);
   if (shown !== typed) {
-    const after = typed.slice(0, field.selectionStart ?? typed.length).replace(/[^0-9]/g, '').length;
+    const after = wispWatchCode(typed.slice(0, field.selectionStart ?? typed.length)).length;
     field.value = shown;
     const at = Math.min(after > 3 ? after + 1 : after, shown.length);
     if (field.setSelectionRange) field.setSelectionRange(at, at);

@@ -258,9 +258,9 @@ Move or close a Home box from the quiet controls on its heading; the small plus 
 - **Whether it listens**: from launch, while it is lit, Slack, Discord and iMessage each write one line to the app's journal. It says the service is listening, or what it lacks, such as nobody named under **Who may talk**. It writes again only when that changes, and a Discord refusal that repeats every minute is written once until it changes or clears.
 - **Apple Watch**: talk to your wisp from your wrist and hear it answer. What you say lands in the wisp's own chat, and each step and answer shows on the watch as it shows here. The watch app is not in the App Store yet.
 
-  Open Leaftext on your watch and it shows six digits. Press **Pair a watch** on the **Apple Watch** row of **Connections** and type them there. Nothing is typed on the watch, and there is nothing else to install on your computer or your phone.
+  Open Leaftext on your watch and it shows a code of six letters and numbers, such as `4F7 Q2X`. Press **Pair a watch** on the **Apple Watch** row of **Connections** and type it there, in capitals or not. Nothing is typed on the watch, and there is nothing else to install on your computer or your phone.
 
-  A number works once. Type a wrong one and the watch shows another. If the watch has gone dark, raise your wrist: the row waits two minutes for it.
+  A code works once. Type a wrong one and the watch shows another. If the watch has gone dark, raise your wrist: the row waits two minutes for it.
 
   Your words travel through a small relay Leaftext runs on Cloudflare. They are locked on the watch and unlocked only on your computer, so the relay cannot read them.
 
